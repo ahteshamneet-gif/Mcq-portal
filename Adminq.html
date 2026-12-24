@@ -1,165 +1,798 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MBBS Admin Command Center</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#002147">
+<title>MBBS Admin Command Center — FMGE Edition</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{background:#090d16;color:#f1f5f9;padding:16px 10px}.wrap{max-width:1100px;margin:auto;background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:20px}header,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #1e293b;padding-bottom:14px;margin-bottom:18px}h1,h2{color:#38bdf8}h1{font-size:1.2rem}h2{font-size:1rem}.sub{font-size:.75rem;color:#94a3b8;margin-top:4px}.nav{display:flex;gap:6px;flex-wrap:wrap}.nb,button{border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}.nb{background:#1e293b;color:#cbd5e1}.nb.on,.btn{background:#0284c7;color:white}.sec{display:none;flex-direction:column;gap:14px}.sec.on{display:flex}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:block;color:#94a3b8;font-size:.72rem;font-weight:700;text-transform:uppercase;margin-bottom:5px}input[type=text],input[type=password],select,textarea{width:100%;background:#050811;border:1px solid #334155;color:white;padding:10px;border-radius:8px}textarea{resize:vertical}.btn{background:#0284c7}.gr{background:#334155;color:white}.green{background:#059669;color:white}.red{background:#e11d48;color:white}.sm{padding:6px 9px;font-size:.75rem}.stat,.card{background:#050811;border:1px solid #1e293b;border-radius:10px;padding:14px}.stat{text-align:center}.stat b{display:block;font-size:1.5rem;color:#38bdf8}.stat span{font-size:.72rem;color:#94a3b8}.drop{border:2px dashed #334155;border-radius:10px;padding:22px;text-align:center;color:#94a3b8;cursor:pointer}.opt{display:flex;align-items:center;gap:8px;margin:6px 0}.opt input[type=text]{flex:1}.tag{background:#1e293b;color:#7dd3fc;border-radius:5px;padding:2px 6px;font-size:.72rem}.tw{overflow:auto;max-height:520px;border:1px solid #1e293b;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{padding:9px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:top}th{color:#94a3b8;background:#050811;text-transform:uppercase;font-size:.7rem}#log,#status{display:none;padding:12px;background:#050811;border:1px solid #1e293b;border-radius:8px;white-space:pre-wrap;font-size:.8rem;line-height:1.5}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #38bdf8;padding:10px 16px;border-radius:8px;display:none;z-index:9;max-width:95vw}.dup{border-color:#f59e0b!important}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}.modal>div{background:#0f172a;padding:20px;border:1px solid #334155;border-radius:12px;width:min(420px,100%)}@media(max-width:600px){.wrap{padding:13px}.row>*{min-width:120px}}
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f4f6f9;color:#0f172a;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .cs::-webkit-scrollbar{width:5px;height:5px}
+  .cs::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+  .side-on{background:#002147;color:#fff}
+  .side-off{color:#475569}
+  .side-off:hover{background:#f1f5f9;color:#0f172a}
+  .tab-on{color:#002147;font-weight:700}
+  .tab-off{color:#64748b}
+  .chip{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;border:1px solid}
+  .sec{display:none}
+  .sec.on{display:flex;flex-direction:column;gap:16px}
+  .dup{border-color:#f59e0b!important;background:#fffbeb!important}
+  input[type=text],input[type=password],input[type=number],select,textarea{background:#fff;border:1px solid #cbd5e1;color:#0f172a;border-radius:.75rem;outline:0;transition:border-color .15s}
+  input:focus,select:focus,textarea:focus{border-color:#165494;box-shadow:0 0 0 3px rgba(22,84,148,.1)}
+  .btn{border-radius:.75rem;padding:.55rem 1rem;font-size:.75rem;font-weight:700;transition:all .15s;cursor:pointer}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .b1{background:#002147;color:#fff}.b1:hover{background:#165494}
+  .b2{background:#fff;border:1px solid #cbd5e1;color:#334155}.b2:hover{background:#f8fafc}
+  .bg{background:#047857;color:#fff}.bg:hover{background:#065f46}
+  .br{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}.br:hover{background:#fee2e2}
+  .ba{background:#d97706;color:#fff}.ba:hover{background:#b45309}
+  .sm{padding:.35rem .65rem;font-size:.7rem;border-radius:.5rem}
+  #log,#status{display:none;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:.75rem;white-space:pre-wrap;font-size:.75rem;line-height:1.5}
+  .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#002147;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:60;font-size:.75rem;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:92vw}
+  @media(min-width:768px){.toast{bottom:20px}}
 </style>
 </head>
-<body><main class="wrap">
-<header><div><h1>MBBS Command Center</h1><p class="sub">AI question import · Question bank · Supabase REST</p></div><nav class="nav" id="nav">
-<button class="nb on" data-tab="dash">Dashboard</button><button class="nb" data-tab="importer">AI Importer</button><button class="nb" data-tab="bank">Question Bank</button><button class="nb" data-tab="curriculum">Subjects</button><button class="nb" data-tab="audits">Audits</button><button class="nb" data-tab="students">Students</button><button class="nb" data-tab="settings">Settings</button>
-</nav></header>
-<section id="tab-dash" class="sec on"><div class="grid"><div class="stat"><b id="st-q">–</b><span>Questions</span></div><div class="stat"><b id="st-s">–</b><span>Submissions</span></div><div class="stat"><b id="st-st">–</b><span>Students</span></div><div class="stat"><b id="st-a">–</b><span>Average accuracy</span></div><div class="stat"><b id="st-c">–</b><span>Connection</span></div></div><h2>Questions per subject</h2><div class="grid" id="st-sub"></div><button class="btn gr" data-act="refreshDash">Refresh dashboard</button></section>
-<section id="tab-importer" class="sec"><div class="grid"><div><label>Target subject</label><select id="sel-subject"></select></div><div><label>Default sub-topic (editable per question)</label><input id="txt-subtopic" type="text" placeholder="e.g. Lower Limb"></div><div><label>Default difficulty (editable per question)</label><select id="sel-diff"><option>Medium</option><option>Easy</option><option>Hard</option></select></div></div>
-<div class="card" style="display:flex;flex-direction:column;gap:10px">
-<h2>Generate MCQs from a topic</h2>
-<p class="sub">Enter a topic and choose a difficulty. Gemini will create new MCQs matching those settings, then add them to the review preview. Verify answers before saving.</p>
-<div class="grid">
-  <div><label>Topic for generated MCQs</label><input id="gen-topic" type="text" placeholder="e.g. Brachial plexus, cardiac cycle, anemia"></div>
-  <div><label>Number of MCQs</label><input id="gen-count" type="number" min="1" max="25" value="5"></div>
-  <div><label>Difficulty</label><select id="gen-diff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+<!-- ==================== TABLET / PC SIDEBAR ==================== -->
+<aside class="hidden md:flex md:w-60 lg:w-64 shrink-0 bg-white border-r border-slate-200 flex-col justify-between sticky top-0 h-screen">
+  <div>
+    <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-200">
+      <div class="w-9 h-9 rounded-xl bg-[#002147] text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <div class="text-sm font-bold text-slate-900 leading-none">MBBS Admin</div>
+        <div class="text-[10px] font-semibold text-[#165494] mt-1">FMGE Command Center</div>
+      </div>
+    </div>
+    <nav class="p-3 space-y-1 text-xs font-semibold" id="side-nav">
+      <button data-tab="dash" class="side-on w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-chart-simple w-4"></i>Dashboard</button>
+      <button data-tab="importer" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-wand-magic-sparkles w-4"></i>AI &amp; JSON Importer</button>
+      <button data-tab="bank" class="side-off w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-database w-4"></i>Question Bank</span>
+        <span id="side-q-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold mono">–</span>
+      </button>
+      <button data-tab="reports" class="side-off w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-flag w-4"></i>Error Reports</span>
+        <span id="side-r-badge" class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 text-[10px] font-bold mono">0</span>
+      </button>
+      <button data-tab="students" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-users w-4"></i>Students &amp; Trials</button>
+      <button data-tab="audits" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-clipboard-check w-4"></i>Audits</button>
+      <button data-tab="curriculum" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-book-medical w-4"></i>Subjects</button>
+      <button data-tab="settings" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-gear w-4"></i>Settings</button>
+    </nav>
+  </div>
+  <div class="p-4 border-t border-slate-200">
+    <div id="conn-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+      <div>
+        <div class="text-[10px] font-bold uppercase text-slate-500">Supabase REST</div>
+        <div id="st-c-side" class="text-xs font-bold text-slate-700 mt-0.5">Checking…</div>
+      </div>
+      <span id="st-c-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+    </div>
+  </div>
+</aside>
+
+<!-- ==================== MAIN COLUMN ==================== -->
+<div class="flex-1 flex flex-col min-w-0 min-h-screen">
+
+  <!-- MOBILE HEADER -->
+  <header class="md:hidden bg-[#002147] text-white px-4 py-3.5 flex items-center justify-between">
+    <div>
+      <div class="text-[10px] uppercase tracking-wide text-slate-300 font-semibold">FMGE (+1 / 0)</div>
+      <div class="text-sm font-bold">MBBS Admin Center</div>
+    </div>
+    <button data-tab="reports" class="px-2.5 py-1 rounded-full bg-red-500/25 border border-red-300/40 text-red-100 text-[10px] font-bold">
+      <i class="fa-solid fa-flag mr-1"></i><span id="mob-r-badge">0</span> Flags
+    </button>
+  </header>
+
+  <!-- DESKTOP TOPBAR -->
+  <header class="hidden md:flex h-16 bg-white border-b border-slate-200 px-6 items-center justify-between shrink-0">
+    <div class="text-sm font-bold text-slate-900" id="desk-title">Dashboard</div>
+    <div class="flex items-center gap-2">
+      <button data-tab="importer" class="btn b1"><i class="fa-solid fa-plus mr-1.5"></i>Add / Import MCQs</button>
+      <button data-tab="students" class="btn b2"><i class="fa-solid fa-bolt mr-1 text-amber-600"></i>New Trial ID</button>
+    </div>
+  </header>
+
+  <!-- ==================== BODY ==================== -->
+  <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
+
+    <!-- 1. DASHBOARD -->
+    <section id="tab-dash" class="sec on">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Questions</div>
+          <div id="st-q" class="text-2xl font-bold text-[#002147] mono mt-1">–</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Submissions</div>
+          <div id="st-s" class="text-2xl font-bold text-slate-900 mono mt-1">–</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Students</div>
+          <div id="st-st" class="text-2xl font-bold text-slate-900 mono mt-1">–</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg. Accuracy</div>
+          <div id="st-a" class="text-2xl font-bold text-emerald-700 mono mt-1">–</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm col-span-2 lg:col-span-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Connection</div>
+          <div id="st-c" class="text-lg font-bold text-slate-700 mt-1.5">–</div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-bold text-slate-900">Questions per Subject</h2>
+          <button class="btn b2 sm" data-act="refreshDash"><i class="fa-solid fa-rotate mr-1"></i>Refresh</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="st-sub"></div>
+      </div>
+    </section>
+
+    <!-- 2. AI & JSON IMPORTER -->
+    <section id="tab-importer" class="sec">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Target Subject</label><select id="sel-subject" class="w-full px-3 py-2.5 font-semibold"></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Sub-topic</label><input id="txt-subtopic" type="text" placeholder="e.g. Lower Limb" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Difficulty</label><select id="sel-diff" class="w-full px-3 py-2.5 font-semibold"><option>Medium</option><option>Easy</option><option>Hard</option></select></div>
+        </div>
+      </div>
+
+      <!-- Gemini Generator -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-wand-magic-sparkles text-[#165494] mr-1.5"></i>Generate MCQs with Gemini</h2>
+            <p class="text-xs text-slate-500">Creates FMGE-style MCQs and loads them into the staging preview below.</p>
+          </div>
+          <label class="btn b2 sm cursor-pointer">
+            <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON
+            <input id="json-file" type="file" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="md:col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic</label><input id="gen-topic" type="text" placeholder="e.g. Brachial plexus, cardiac cycle, anemia" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Number of MCQs</label><input id="gen-count" type="number" min="1" max="25" value="5" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty</label><select id="gen-diff" class="w-full px-3 py-2.5 font-semibold"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+        </div>
+        <div class="text-xs"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Extra Instructions (optional)</label><input id="gen-notes" type="text" placeholder="e.g. FMGE style clinical vignettes, focus on diagnosis" class="w-full px-3 py-2.5"></div>
+        <button class="btn b1" id="generate" data-act="generateMcqs"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Generate MCQs</button>
+      </div>
+
+      <!-- PDF Dropzone + Raw Text -->
+      <div class="drop bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-[#165494] transition" id="drop">
+        <input id="pdf" type="file" accept="application/pdf" hidden>
+        <i class="fa-solid fa-file-pdf text-2xl text-[#165494] mb-1.5"></i>
+        <div id="pdf-label" class="text-xs font-bold text-slate-900">Click or drag a searchable PDF here</div>
+        <p class="text-[11px] text-slate-500 mt-1">PDF text is extracted locally in your browser.</p>
+        <button class="btn br sm mt-2" id="remove-pdf" data-act="clearPdf" style="display:none">Remove PDF</button>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3 text-xs">
+        <label class="block text-[10px] font-bold uppercase text-slate-500">Or paste questions / text</label>
+        <textarea id="raw" rows="4" placeholder="Paste MCQs, answer keys, or syllabus text…" class="w-full p-3"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn b1" id="extract" data-act="extract"><i class="fa-solid fa-microchip mr-1.5"></i>Run AI Extraction</button>
+          <button class="btn b2" data-act="addBlank">+ Add Question Manually</button>
+        </div>
+      </div>
+
+      <div id="log"></div>
+
+      <!-- Staged Preview -->
+      <div id="stage" style="display:none;flex-direction:column;gap:12px" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <h2 class="text-sm font-bold text-slate-900">Preview (<span id="q-count">0</span>)</h2>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn b2 sm" data-act="bulkTag">Bulk Tag</button>
+            <button class="btn b2 sm" data-act="clearStage">Clear All</button>
+            <button class="btn b2 sm" data-act="dlJson">Download JSON</button>
+            <button class="btn bg sm" id="save" data-act="save"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Save to Supabase</button>
+          </div>
+        </div>
+        <div id="q-list" class="space-y-3 max-h-[620px] overflow-y-auto cs"></div>
+      </div>
+    </section>
+
+    <!-- 3. QUESTION BANK -->
+    <section id="tab-bank" class="sec">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap gap-2 items-end text-xs">
+        <div class="w-full sm:w-48"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject</label><select id="bk-subject" class="w-full px-3 py-2 font-semibold"></select></div>
+        <div class="flex-1 min-w-[180px]"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search</label><input id="bk-search" type="text" placeholder="Search question text…" class="w-full px-3 py-2"></div>
+        <button class="btn b1" data-act="loadBank">Load</button>
+        <button class="btn b2" data-act="dlBankCsv"><i class="fa-solid fa-download mr-1"></i>CSV</button>
+      </div>
+      <p id="bk-info" class="text-xs text-slate-500 px-1">Click Load to fetch questions.</p>
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-auto max-h-[540px] cs">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] sticky top-0">
+            <tr><th class="p-3">#</th><th class="p-3">Question</th><th class="p-3">Subject</th><th class="p-3">Topic</th><th class="p-3">Level</th><th class="p-3">Ans</th><th class="p-3 text-right">Action</th></tr>
+          </thead>
+          <tbody id="bk-rows" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. ERROR REPORTS -->
+    <section id="tab-reports" class="sec">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Student Error Reports</h2>
+          <p class="text-xs text-slate-500">Questions flagged with "Report typo" inside the student portal.</p>
+        </div>
+        <button class="btn b2 sm" data-act="loadReports"><i class="fa-solid fa-rotate mr-1"></i>Refresh</button>
+      </div>
+      <div id="reports-list" class="space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">Click Refresh to load error reports.</div>
+      </div>
+    </section>
+
+    <!-- 5. SUBJECTS -->
+    <section id="tab-curriculum" class="sec">
+      <div class="flex justify-between items-center">
+        <div><h2 class="text-sm font-bold text-slate-900">Manage Subjects</h2><p class="text-xs text-slate-500">Synced locally in this browser.</p></div>
+        <button class="btn b1 sm" data-act="addSubject">+ Add Subject</button>
+      </div>
+      <div id="subject-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 6. AUDITS -->
+    <section id="tab-audits" class="sec">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap gap-2 items-end text-xs">
+        <div class="flex-1 min-w-[180px]"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Filter student / test</label><input id="au-search" type="text" placeholder="Filter submissions…" class="w-full px-3 py-2"></div>
+        <button class="btn b1" data-act="loadAudits">Refresh</button>
+        <button class="btn b2" data-act="dlAuditCsv"><i class="fa-solid fa-download mr-1"></i>CSV</button>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-auto max-h-[540px] cs">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] sticky top-0">
+            <tr><th class="p-3">Student</th><th class="p-3">ID</th><th class="p-3">Test</th><th class="p-3">Score (+1/0)</th><th class="p-3">Accuracy</th><th class="p-3">Time</th></tr>
+          </thead>
+          <tbody id="audit-rows" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. STUDENTS -->
+    <section id="tab-students" class="sec">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Students &amp; Trial IDs</h2>
+          <p class="text-xs text-slate-500">Add students or generate expiring demo trial IDs for the student portal.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Student ID</label><input id="st-id" type="text" placeholder="STU-101" class="w-full px-3 py-2 mono"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Name</label><input id="st-name" type="text" placeholder="Student name" class="w-full px-3 py-2"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Passkey</label><input id="st-key" type="text" placeholder="e.g. 482915" class="w-full px-3 py-2 mono"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Trial Days</label><input id="st-days" type="number" value="3" min="1" class="w-full px-3 py-2"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn b1" data-act="addStudent">+ Add Student</button>
+          <button class="btn ba" data-act="addDemo"><i class="fa-solid fa-bolt mr-1"></i>Create Demo Trial ID</button>
+          <button class="btn b2" data-act="loadStudents">Refresh</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-auto max-h-[460px] cs">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] sticky top-0">
+            <tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Passkey</th><th class="p-3">Type</th><th class="p-3">Expires</th><th class="p-3">Status</th><th class="p-3 text-right">Actions</th></tr>
+          </thead>
+          <tbody id="stu-rows" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <details class="bg-white border border-slate-200 rounded-2xl p-4 text-xs">
+        <summary class="font-bold text-[#002147] cursor-pointer">One-time Database Setup (SQL)</summary>
+        <p class="text-slate-500 mt-2 mb-2">Run once in Supabase SQL Editor to create <code>students</code>, <code>submissions</code>, <code>error_reports</code>, access policies, and <code>DEMO-001 / demo123</code>.</p>
+        <textarea id="sql" rows="8" readonly class="w-full p-3 mono text-[11px] bg-slate-50"></textarea>
+        <button class="btn b2 sm mt-2" data-act="copySql">Copy SQL</button>
+      </details>
+    </section>
+
+    <!-- 8. SETTINGS -->
+    <section id="tab-settings" class="sec">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Gemini API Key(s) (one per line or comma-separated)</label>
+          <textarea id="set-key" rows="3" placeholder="Paste Gemini API keys" class="w-full p-3 mono"></textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Primary Model</label>
+            <select id="set-model" class="w-full px-3 py-2.5">
+              <option value="gemini-3.8-flash">gemini-3.8-flash (recommended)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            </select>
+          </div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Student Portal URL (for 1-click links)</label><input id="set-portal" type="text" placeholder="https://your-portal.pages.dev/" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Questions Table</label><input id="set-tq" type="text" class="w-full px-3 py-2.5 mono"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Submissions Table</label><input id="set-ts" type="text" class="w-full px-3 py-2.5 mono"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Supabase REST URL</label><input id="set-url" type="text" class="w-full px-3 py-2.5 mono"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Supabase Publishable / Anon Key</label><input id="set-anon" type="password" class="w-full px-3 py-2.5 mono"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn b1" data-act="saveSettings">Save Settings</button>
+          <button class="btn b2" data-act="testConn">Test Connections</button>
+        </div>
+        <div id="status"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-1 py-2 flex justify-around text-[10px] font-bold z-20" style="padding-bottom:max(.5rem,env(safe-area-inset-bottom))">
+    <button data-tab="dash" class="tab-on flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-chart-simple text-sm"></i>Dash</button>
+    <button data-tab="importer" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i>AI</button>
+    <button data-tab="bank" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-database text-sm"></i>Bank</button>
+    <button data-tab="students" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-users text-sm"></i>Students</button>
+    <button data-tab="settings" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-gear text-sm"></i>Config</button>
+  </nav>
 </div>
-<div><label>Extra instructions (optional)</label><input id="gen-notes" type="text" placeholder="e.g. NEET-PG style, clinical vignettes, focus on diagnosis"></div>
-<button class="btn" id="generate" data-act="generateMcqs" style="align-self:flex-start">Generate MCQs for this topic</button>
+
+<!-- TOAST & MODAL -->
+<div class="toast" id="toast"></div>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 w-full max-w-md shadow-xl">
+    <h2 id="mt" class="text-sm font-bold text-slate-900">Confirm</h2>
+    <p id="mm" class="text-xs text-slate-600 my-3 whitespace-pre-wrap"></p>
+    <input id="mi" type="text" class="hidden w-full px-3 py-2 text-xs mb-3">
+    <div class="flex justify-end gap-2 mt-4">
+      <button class="btn b2 sm" id="mc">Cancel</button>
+      <button class="btn b1 sm" id="mok">Confirm</button>
+    </div>
+  </div>
 </div>
-<div class="drop" id="drop"><input id="pdf" type="file" accept="application/pdf" hidden><b id="pdf-label">Click or drag a searchable PDF here</b><p class="sub">PDF text is extracted locally in your browser. Scanned PDFs need OCR first.</p><button class="gr sm" id="remove-pdf" data-act="clearPdf" style="display:none;margin-top:8px">Remove PDF</button></div>
-<div><label>Or paste questions / text</label><textarea id="raw" rows="5" placeholder="Paste MCQs, answer keys, or syllabus text..."></textarea></div><div class="row" style="justify-content:flex-start"><button class="btn" id="extract" data-act="extract">Run AI extraction</button><button class="gr" data-act="addBlank">+ Add question manually</button></div><div id="log"></div>
-<div id="stage" style="display:none;flex-direction:column;gap:12px"><div class="row"><h2>Preview (<span id="q-count">0</span>)</h2><button class="gr sm" data-act="clearStage">Clear all</button><button class="gr sm" data-act="dlJson">Download JSON</button><button class="green" id="save" data-act="save">Save to Supabase</button></div><div id="q-list" style="display:flex;flex-direction:column;gap:10px;max-height:650px;overflow:auto"></div></div></section>
-<section id="tab-bank" class="sec"><div class="row"><div><label>Subject</label><select id="bk-subject"></select></div><div><label>Search</label><input id="bk-search" type="text" placeholder="Search question text"></div><button class="btn" data-act="loadBank">Load</button><button class="gr" data-act="dlBankCsv">Export CSV</button></div><p id="bk-info" class="sub">Click Load to fetch questions.</p><div class="tw"><table><thead><tr><th>#</th><th>Question</th><th>Subject</th><th>Topic</th><th>Level</th><th>Answer</th><th>Action</th></tr></thead><tbody id="bk-rows"></tbody></table></div></section>
-<section id="tab-curriculum" class="sec"><div class="row"><div><h2>Manage subjects</h2><p class="sub">Stored in this browser.</p></div><button class="btn" data-act="addSubject">+ Add subject</button></div><div id="subject-list" style="display:flex;flex-direction:column;gap:8px"></div></section>
-<section id="tab-audits" class="sec"><div class="row"><div><label>Filter student / test</label><input id="au-search" type="text" placeholder="Filter submissions"></div><button class="btn" data-act="loadAudits">Refresh</button><button class="gr" data-act="dlAuditCsv">Export CSV</button></div><div class="tw"><table><thead><tr><th>Student</th><th>ID</th><th>Test</th><th>Score</th><th>Accuracy</th><th>Time</th></tr></thead><tbody id="audit-rows"></tbody></table></div></section>
-<section id="tab-students" class="sec"><h2>Students &amp; trial IDs</h2><p class="sub">Add students, or create a demo trial ID that expires automatically. Students log in on the portal with ID + passkey.</p>
-<div class="grid"><div><label>Student ID</label><input id="st-id" type="text" placeholder="STU-101"></div><div><label>Name</label><input id="st-name" type="text" placeholder="Student name"></div><div><label>Passkey</label><input id="st-key" type="text" placeholder="e.g. 482915"></div><div><label>Trial days (demo)</label><input id="st-days" type="number" value="3" min="1"></div></div>
-<div class="row"><button class="btn" data-act="addStudent">+ Add student</button><button class="gr" data-act="addDemo">⚡ Create demo trial ID</button><button class="btn" data-act="loadStudents">Refresh</button></div>
-<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Passkey</th><th>Type</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead><tbody id="stu-rows"></tbody></table></div>
-<details style="margin-top:14px"><summary>One-time database setup (SQL)</summary><p class="sub">Run once in Supabase SQL Editor: creates students and submissions tables, access policies and DEMO-001 / demo123.</p><textarea id="sql" rows="9" readonly></textarea><button class="gr" data-act="copySql">Copy SQL</button></details></section>
-<section id="tab-settings" class="sec"><div><label>Gemini API key(s) (one per line or comma-separated)</label><textarea id="set-key" rows="3" placeholder="Paste Gemini API keys"></textarea><p class="sub">For production, do not expose keys in browser code. Use a server-side proxy.</p></div><div class="grid"><div><label>Primary model</label><select id="set-model"><option value="gemini-3.8-flash">gemini-3.8-flash (recommended)</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-2.5-flash">gemini-2.5-flash</option><option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option></select></div><div><label>Questions table</label><input id="set-tq" type="text"></div><div><label>Submissions table</label><input id="set-ts" type="text"></div><div><label>Supabase REST URL</label><input id="set-url" type="text"></div><div><label>Supabase publishable / anon key</label><input id="set-anon" type="password"></div></div><div class="row" style="justify-content:flex-start"><button class="btn" data-act="saveSettings">Save settings</button><button class="gr" data-act="testConn">Test connections</button></div><div id="status"></div></section>
-</main><div class="toast" id="toast"></div><div class="modal" id="modal"><div><h2 id="mt">Confirm</h2><p id="mm" style="margin:12px 0"></p><input id="mi" type="text" style="display:none"><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="gr" id="mc">Cancel</button><button class="btn" id="mok">Confirm</button></div></div></div>
+
 <script>
-(()=>{"use strict";
-const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DEF={url:"https://iafqcssktvejitssqawi.supabase.co/rest/v1",anon:"sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C",model:"gemini-3.8-flash",tq:"questions",ts:"submissions"};
-const store={get(k,d=""){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const cleanKey=k=>String(k||"").replace(/["'`]/g,"").trim();
-const keys=()=>store.get("gemini_key").split(/[\n,;]+/).map(cleanKey).filter(k=>k.length>10);
-const cfg=()=>({keys:keys(),model:store.get("g_model",DEF.model),url:store.get("sb_url",DEF.url).replace(/\/+$/,""),anon:store.get("sb_anon",DEF.anon),tq:store.get("t_q",DEF.tq),ts:store.get("t_s",DEF.ts)});
-let subjects=["Anatomy","Physiology","Biochemistry","Pharmacology","Pathology"],staged=[],bankRows=[],auditRows=[],pdfFile=null;
-try{const s=JSON.parse(store.get("sub_list","null"));if(Array.isArray(s)&&s.length)subjects=s}catch{}
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",3500)}
-function log(s,color="#38bdf8"){$("log").style.display="block";$("log").style.color=color;$("log").textContent=s}
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-function dialog(title,msg,prompt=false,def=""){return new Promise(resolve=>{const m=$("modal"),i=$("mi");$("mt").textContent=title;$("mm").textContent=msg;i.style.display=prompt?"block":"none";i.value=def;m.style.display="flex";const done=v=>{m.style.display="none";$("mc").onclick=$("mok").onclick=null;i.onkeydown=null;resolve(v)};$("mc").onclick=()=>done(null);$("mok").onclick=()=>done(prompt?i.value:true);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}})}
-async function sb(path,opt={}){const c=cfg();const r=await fetch(c.url+"/"+path,{method:opt.method||"GET",headers:{apikey:c.anon,Authorization:"Bearer "+c.anon,"Content-Type":"application/json",...(opt.headers||{})},body:opt.body});if(!r.ok)throw Error("Supabase "+r.status+": "+(await r.text()).slice(0,250));return r}
-async function countOf(t){const r=await sb(t+"?select=*&limit=1",{headers:{Prefer:"count=exact"}});return +(r.headers.get("content-range")||"").split("/")[1]||0}
-function setTab(n){document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="tab-"+n));if(n==="dash")refreshDash();if(n==="students")loadStudents();if(n==="bank")loadBank();if(n==="audits")loadAudits();if(n==="curriculum")renderSubjects();if(n==="settings")fillSettings()}
-function fillSubjects(){$("sel-subject").innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");$("bk-subject").innerHTML='<option value="">All subjects</option>'+subjects.map(s=>`<option>${esc(s)}</option>`).join("")}
-function renderSubjects(){$("subject-list").innerHTML=subjects.map((s,i)=>`<div class="card row"><b>${esc(s)}</b><button class="red sm" data-act="delSubject" data-i="${i}">Delete</button></div>`).join("")}
-function saveSubs(){store.set("sub_list",JSON.stringify(subjects));fillSubjects();renderSubjects()}
-function fillSettings(){const c=cfg();$("set-key").value=store.get("gemini_key");$("set-model").value=c.model;$("set-tq").value=c.tq;$("set-ts").value=c.ts;$("set-url").value=c.url;$("set-anon").value=c.anon}
-function saveSettings(){store.set("gemini_key",$("set-key").value.trim());store.set("g_model",$("set-model").value);store.set("t_q",$("set-tq").value.trim()||DEF.tq);store.set("t_s",$("set-ts").value.trim()||DEF.ts);store.set("sb_url",$("set-url").value.trim()||DEF.url);store.set("sb_anon",$("set-anon").value.trim()||DEF.anon);fillSettings();toast("Settings saved")}
-async function sendGemini(key,model,payload){const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;return fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:payload})}
-const MODELS=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-2.5-flash","gemini-2.5-flash-lite"];
-async function gemini(text){const c=cfg();if(!c.keys.length)throw Error("Add a Gemini API key in Settings first.");const prompt=`Extract multiple-choice questions from the source into ONLY a valid JSON array. Each item must be {"question":"...","options":["A text","B text","C text","D text"],"correct":0,"explanation":"brief rationale","subtopic":"specific topic this question tests","difficulty":"Easy or Medium or Hard"}. Exactly four options. Judge difficulty yourself: Easy = recall, Medium = understanding/application, Hard = clinical reasoning. correct is integer 0-3. If answer is not supplied, infer it only when confident; otherwise use 0 and state uncertainty in explanation. Do not invent questions.\nSOURCE:\n${text}`;
-const payload=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.1,responseMimeType:"application/json"}});
-let last="No request completed.";const models=[c.model,...MODELS].filter((m,i,a)=>a.indexOf(m)===i);
-for(let ki=0;ki<c.keys.length;ki++){const key=c.keys[ki];for(const model of models){let retryable=true;for(let attempt=0;attempt<3;attempt++){try{log(`Requesting ${model} (key ${ki+1}/${c.keys.length}, attempt ${attempt+1}/3)…`);const res=await sendGemini(key,model,payload);if(res.ok){const data=await res.json();const txt=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";if(!txt)throw Error("Gemini returned empty content.");return parseJson(txt)}let body={};try{body=await res.json()}catch{}const msg=body.error?.message||`HTTP ${res.status}`;last=`${model} / key ${ki+1}: HTTP ${res.status} — ${msg}`;if(res.status===429||res.status===503||res.status===500||res.status===502){if(attempt<2){const delay=Math.min(1000*2**attempt,5000)+Math.random()*400;log(`${res.status} from ${model}. Retrying in ${(delay/1000).toFixed(1)}s…`,"#f59e0b");await wait(delay);continue}break}if(res.status===404||res.status===400||res.status===401||res.status===403){retryable=false;break}break}catch(e){last=e.message;if(attempt<2){await wait(800*2**attempt);continue}break}}log(`Trying next supported model after: ${last}`,"#f59e0b");if(!retryable)continue}}
-throw Error("All Gemini model/key attempts failed. Last error: "+last+"\nA 503 is a temporary capacity/service error; retries and fallback can help but cannot guarantee availability. Check model access and quota in AI Studio.") }
-function parseJson(s){s=s.replace(/```(?:json)?/gi,"").replace(/```/g,"").trim();try{return JSON.parse(s)}catch{const a=s.indexOf("[");const b=s.lastIndexOf("]");if(a>=0&&b>a)return JSON.parse(s.slice(a,b+1));throw Error("Could not parse the AI response as JSON.")}}
-function normalize(q){let opts=Array.isArray(q.options)?q.options.slice(0,4).map(x=>String(x??"").replace(/^\s*[A-Da-d1-4][).:]\s*/,"").trim()):[];while(opts.length<4)opts.push("");let c=q.correct;if(typeof c==="string"&&!/^\d+$/.test(c.trim()))c="ABCD".indexOf(c.trim().toUpperCase()[0]);c=Number(c);if(!Number.isInteger(c)||c<0||c>3)c=0;return{question:String(q.question||"").trim(),options:opts,correct:c,explanation:String(q.explanation||"").trim(),subject:$("sel-subject").value,subtopic:String(q.subtopic||q.topic||$("txt-subtopic").value||"").trim(),difficulty:fixDiff(q.difficulty)||$("sel-diff").value}}
-function fixDiff(d){d=String(d||"").toLowerCase();return d.includes("easy")?"Easy":d.includes("hard")?"Hard":d.includes("med")?"Medium":""}
-function keyQ(q){return q.question.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,120)}
-function renderStage(){ $("stage").style.display=staged.length?"flex":"none";$("q-count").textContent=staged.length;const seen=new Set();$("q-list").innerHTML=staged.map((q,i)=>{const k=keyQ(q),dup=seen.has(k);seen.add(k);return `<div class="card ${dup?"dup":""}"><div class="row"><b>Q${i+1}</b>${dup?'<span class="tag">Potential duplicate</span>':""}<span style="flex:1"></span><button class="red sm" data-act="delStage" data-i="${i}">Remove</button></div><div class="row" style="gap:8px"><select data-f="subject" data-i="${i}">${(subjects.includes(q.subject)?subjects:[...subjects,q.subject].filter(Boolean)).map(x=>`<option ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("")}</select><input type="text" data-f="subtopic" data-i="${i}" value="${esc(q.subtopic||"")}" placeholder="Topic / sub-topic" style="flex:1;min-width:140px"><select data-f="difficulty" data-i="${i}">${["Easy","Medium","Hard"].map(x=>`<option ${x===q.difficulty?"selected":""}>${x}</option>`).join("")}</select></div><textarea rows="2" data-f="question" data-i="${i}">${esc(q.question)}</textarea>${q.options.map((o,j)=>`<div class="opt"><input type="radio" name="correct${i}" data-f="correct" data-i="${i}" data-j="${j}" ${q.correct===j?"checked":""}><b>${"ABCD"[j]}</b><input type="text" data-f="opt" data-i="${i}" data-j="${j}" value="${esc(o)}" placeholder="Option ${"ABCD"[j]}"></div>`).join("")}<textarea rows="2" data-f="explanation" data-i="${i}" placeholder="Explanation">${esc(q.explanation)}</textarea></div>`}).join("")}
-$("q-list").addEventListener("input",e=>{const t=e.target;if(!t.dataset.f)return;const q=staged[+t.dataset.i];if(!q)return;if(t.dataset.f==="opt")q.options[+t.dataset.j]=t.value;else q[t.dataset.f]=t.value});
-$("q-list").addEventListener("change",e=>{const t=e.target;if(t.dataset.f==="correct"){staged[+t.dataset.i].correct=+t.dataset.j;renderStage()}});
-async function extract(){const btn=$("extract");btn.disabled=true;try{let text=$("raw").value.trim();if(pdfFile){if(!window.pdfjsLib)throw Error("PDF.js failed to load. Check your internet connection.");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const doc=await pdfjsLib.getDocument({data:await pdfFile.arrayBuffer()}).promise;let parts=[];for(let i=1;i<=doc.numPages;i++){log(`Reading PDF page ${i}/${doc.numPages}…`);const p=await doc.getPage(i);parts.push((await p.getTextContent()).items.map(x=>x.str).join(" "))}text=parts.join("\n")+"\n"+text}if(text.length<20)throw Error("Upload a searchable PDF or paste at least 20 characters.");const chunks=[];for(let i=0;i<text.length;i+=12000)chunks.push(text.slice(i,i+12000));let got=[];for(let i=0;i<chunks.length;i++){log(`Extracting batch ${i+1}/${chunks.length}…`);try{const r=await gemini(chunks[i]);if(Array.isArray(r))got.push(...r.map(normalize));else throw Error("AI response was not a JSON array.")}catch(e){log(`Batch ${i+1} failed: ${e.message}`,"#f43f5e");if(i===chunks.length-1&&!got.length)throw e}if(i<chunks.length-1)await wait(1000)}got=got.filter(q=>q.question.length>5);if(!got.length)throw Error("No questions extracted. Try a smaller batch or text-based PDF.");staged.push(...got);renderStage();log(`Extracted ${got.length} questions. Review answers before saving.`,"#4ade80")}catch(e){log("Extraction failed: "+e.message,"#f43f5e")}finally{btn.disabled=false}}
-async function generateMcqs(){
- const topic=$("gen-topic").value.trim();
- if(topic.length<2){toast("Enter a topic for the MCQs first.");$("gen-topic").focus();return}
- const count=Math.max(1,Math.min(25,parseInt($("gen-count").value,10)||5));
- const difficulty=$("gen-diff").value;
- const subject=$("sel-subject").value;
- const notes=$("gen-notes").value.trim();
- const btn=$("generate");btn.disabled=true;
- try{
-  const prompt=`Create exactly ${count} original medical exam MCQs for MBBS students.
-Subject: ${subject}
-Topic: ${topic}
-Difficulty: ${difficulty}
-Additional instructions: ${notes||"None"}.
-Return ONLY a valid JSON array. Every item must be:
-{"question":"Clear single-best-answer question","options":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Concise educational rationale explaining why the correct answer is best.","subtopic":"specific topic tested","difficulty":"${difficulty}"}
-Rules:
-- Exactly four plausible options, no option prefixes.
-- correct must be integer 0=A, 1=B, 2=C, 3=D.
-- Match the requested difficulty. Easy = core recall; Medium = application/understanding; Hard = advanced reasoning or clinical vignette appropriate to MBBS.
-- Stay tightly within the given topic and subject.
-- Avoid duplicate questions and ambiguous questions.
-- Do not claim a guideline-specific fact unless broadly established; keep medical details accurate.
-- Do not include markdown or text outside the JSON array.`;
-  const result=await gemini(prompt);
-  if(!Array.isArray(result)||!result.length)throw Error("The AI did not return an MCQ array.");
-  const qs=result.map(normalize).filter(q=>q.question.length>5);
-  if(!qs.length)throw Error("No usable MCQs were returned.");
-  qs.forEach(q=>{q.subtopic=topic;q.difficulty=difficulty});staged.push(...qs);renderStage();
-  log(`Generated ${qs.length} MCQ(s) for "${topic}" at ${difficulty} difficulty. Review the questions and answers before saving.`,"#4ade80");
-  $("stage").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){log("MCQ generation failed: "+e.message,"#f43f5e")}
- finally{btn.disabled=false}
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const DEF = { url:"https://iafqcssktvejitssqawi.supabase.co/rest/v1", anon:"sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C", model:"gemini-3.8-flash", tq:"questions", ts:"submissions" };
+const store = { get(k, d=""){ try{ return localStorage.getItem(k) ?? d; }catch{ return d; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch{} } };
+const cleanKey = k => String(k || "").replace(/["'`]/g, "").trim();
+const keys = () => store.get("gemini_key").split(/[\n,;]+/).map(cleanKey).filter(k => k.length > 10);
+const cfg = () => ({ keys:keys(), model:store.get("g_model", DEF.model), url:store.get("sb_url", DEF.url).replace(/\/+$/, ""), anon:store.get("sb_anon", DEF.anon), tq:store.get("t_q", DEF.tq), ts:store.get("t_s", DEF.ts) });
+
+let subjects = ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Pathology"];
+let staged = [], bankRows = [], auditRows = [], stuRows = [], reportRows = [], pdfFile = null;
+try { const s = JSON.parse(store.get("sub_list", "null")); if (Array.isArray(s) && s.length) subjects = s; } catch {}
+
+function toast(s) { $("toast").textContent = s; $("toast").style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").style.display = "none", 3400); }
+function log(s, color="#002147") { $("log").style.display = "block"; $("log").style.color = color; $("log").textContent = s; }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function dialog(title, msg, prompt=false, def="") {
+  return new Promise(resolve => {
+    const m = $("modal"), i = $("mi");
+    $("mt").textContent = title; $("mm").textContent = msg;
+    i.style.display = prompt ? "block" : "none"; i.value = def;
+    m.classList.remove("hidden");
+    const done = v => { m.classList.add("hidden"); $("mc").onclick = $("mok").onclick = null; i.onkeydown = null; resolve(v); };
+    $("mc").onclick = () => done(null);
+    $("mok").onclick = () => done(prompt ? i.value : true);
+    i.onkeydown = e => { if (e.key === "Enter") done(i.value); if (e.key === "Escape") done(null); };
+  });
 }
-async function save(){
- const bad=staged.findIndex(q=>q.question.trim().length<5||q.options.some(o=>!o.trim()));
- if(bad>=0)return toast(`Q${bad+1} needs question text and all four options.`);
- const seen=new Set(),rows=[];
- for(const q of staged){const k=keyQ(q);if(seen.has(k))continue;seen.add(k);rows.push({...q,subject:q.subject||$("sel-subject").value,subtopic:(q.subtopic||$("txt-subtopic").value||"").trim()||"General",difficulty:q.difficulty||$("sel-diff").value})}
- const b=$("save");b.disabled=true;
- // Try common Supabase question-table layouts (correct_answer vs correct,
- // JSON options vs option_a/option_b/option_c/option_d).
- const layouts=[
-  r=>({subject:r.subject,sub_topic:r.subtopic||"General",subtopic:r.subtopic||"General",difficulty:r.difficulty,question:r.question,options:r.options,answer:"ABCD"[r.correct]||"A",correct_answer:"ABCD"[r.correct]||"A",explanation:r.explanation||""})
- ];
- try{
-  let savedLayout=-1,lastError=null;
-  for(let li=0;li<layouts.length;li++){
-   try{
-    const payload=rows.map(layouts[li]);
-    for(let i=0;i<payload.length;i+=30)await sb(cfg().tq,{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(payload.slice(i,i+30))});
-    savedLayout=li;break;
-   }catch(e){
-    lastError=e;
-    if(!/PGRST204|Could not find the .* column|schema cache/i.test(e.message))throw e;
-   }
+
+async function sb(path, opt={}) {
+  const c = cfg();
+  const r = await fetch(c.url + "/" + path, {
+    method: opt.method || "GET",
+    headers: { apikey: c.anon, Authorization: "Bearer " + c.anon, "Content-Type": "application/json", ...(opt.headers || {}) },
+    body: opt.body
+  });
+  if (!r.ok) throw Error("Supabase " + r.status + ": " + (await r.text()).slice(0, 220));
+  return r;
+}
+async function countOf(t) {
+  const r = await sb(t + "?select=*&limit=1", { headers: { Prefer: "count=exact" } });
+  return +(r.headers.get("content-range") || "").split("/")[1] || 0;
+}
+
+const TAB_NAMES = { dash:"Dashboard", importer:"AI & JSON Importer", bank:"Question Bank", reports:"Error Reports", curriculum:"Subjects", audits:"Audits", students:"Students & Trials", settings:"Settings" };
+function setTab(n) {
+  document.querySelectorAll("#side-nav [data-tab]").forEach(b => {
+    const on = b.dataset.tab === n;
+    b.className = (on ? "side-on" : "side-off") + " w-full flex items-center " + ((b.dataset.tab === "bank" || b.dataset.tab === "reports") ? "justify-between" : "gap-3") + " px-3.5 py-2.5 rounded-xl transition";
+  });
+  document.querySelectorAll("#mob-nav [data-tab]").forEach(b => {
+    b.className = (b.dataset.tab === n ? "tab-on" : "tab-off") + " flex flex-col items-center gap-0.5 px-2";
+  });
+  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === "tab-" + n));
+  $("desk-title").textContent = TAB_NAMES[n] || "Dashboard";
+  if (n === "dash") refreshDash();
+  if (n === "students") loadStudents();
+  if (n === "bank") loadBank();
+  if (n === "reports") loadReports();
+  if (n === "audits") loadAudits();
+  if (n === "curriculum") renderSubjects();
+  if (n === "settings") fillSettings();
+}
+
+function fillSubjects() {
+  $("sel-subject").innerHTML = subjects.map(s => `<option>${esc(s)}</option>`).join("");
+  $("bk-subject").innerHTML = '<option value="">All subjects</option>' + subjects.map(s => `<option>${esc(s)}</option>`).join("");
+}
+function renderSubjects() {
+  $("subject-list").innerHTML = subjects.map((s, i) => `
+    <div class="bg-white border border-slate-200 rounded-xl p-4 flex justify-between items-center shadow-sm">
+      <b class="text-xs text-slate-900">${esc(s)}</b>
+      <button class="btn br sm" data-act="delSubject" data-i="${i}">Delete</button>
+    </div>`).join("");
+}
+function saveSubs() { store.set("sub_list", JSON.stringify(subjects)); fillSubjects(); renderSubjects(); }
+
+function fillSettings() {
+  const c = cfg();
+  $("set-key").value = store.get("gemini_key");
+  $("set-model").value = c.model;
+  $("set-tq").value = c.tq;
+  $("set-ts").value = c.ts;
+  $("set-url").value = c.url;
+  $("set-anon").value = c.anon;
+  $("set-portal").value = store.get("portal_url", "");
+}
+function saveSettings() {
+  store.set("gemini_key", $("set-key").value.trim());
+  store.set("g_model", $("set-model").value);
+  store.set("t_q", $("set-tq").value.trim() || DEF.tq);
+  store.set("t_s", $("set-ts").value.trim() || DEF.ts);
+  store.set("sb_url", $("set-url").value.trim() || DEF.url);
+  store.set("sb_anon", $("set-anon").value.trim() || DEF.anon);
+  store.set("portal_url", $("set-portal").value.trim());
+  fillSettings();
+  toast("Settings saved");
+}
+
+/* ---------- GEMINI AI ---------- */
+const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
+async function sendGemini(key, model, payload) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  return fetch(url, { method:"POST", headers:{ "Content-Type":"application/json", "x-goog-api-key":key }, body:payload });
+}
+async function gemini(text) {
+  const c = cfg();
+  if (!c.keys.length) throw Error("Add a Gemini API key in Settings first.");
+  const prompt = `Extract multiple-choice questions from the source into ONLY a valid JSON array. Each item must be {"question":"...","options":["A text","B text","C text","D text"],"correct":0,"explanation":"brief rationale","subtopic":"specific topic","difficulty":"Easy or Medium or Hard"}. Exactly four options. correct is integer 0-3.\nSOURCE:\n${text}`;
+  const payload = JSON.stringify({ contents:[{ parts:[{ text:prompt }] }], generationConfig:{ temperature:.1, responseMimeType:"application/json" } });
+  let last = "No request completed.";
+  const models = [c.model, ...MODELS].filter((m, i, a) => a.indexOf(m) === i);
+  for (let ki = 0; ki < c.keys.length; ki++) {
+    for (const model of models) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          log(`Requesting ${model} (key ${ki+1}/${c.keys.length}, attempt ${attempt+1}/3)…`);
+          const res = await sendGemini(c.keys[ki], model, payload);
+          if (res.ok) {
+            const data = await res.json();
+            const txt = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+            if (!txt) throw Error("Empty response from Gemini.");
+            return parseJson(txt);
+          }
+          let body = {}; try { body = await res.json(); } catch {}
+          last = `${model} / key ${ki+1}: HTTP ${res.status} — ${body.error?.message || ""}`;
+          if ([429,500,502,503].includes(res.status) && attempt < 2) { await wait(Math.min(1000 * 2 ** attempt, 5000)); continue; }
+          break;
+        } catch (e) { last = e.message; if (attempt < 2) { await wait(800 * 2 ** attempt); continue; } break; }
+      }
+    }
   }
-  if(savedLayout<0)throw lastError||Error("No compatible questions-table layout found.");
-  toast(`Saved ${rows.length} questions.`);
-  staged=[];renderStage();$("raw").value="";clearPdf();
- }catch(e){log("Save failed: "+e.message+"\\nThe app tried common question-table layouts. If this persists, check the actual questions columns and Supabase RLS INSERT policy.","#f43f5e")}
- finally{b.disabled=false}
+  throw Error("All Gemini attempts failed. Last error: " + last);
 }
-async function refreshDash(){countStudents();try{$("st-q").textContent=await countOf(cfg().tq);try{$("st-s").textContent=await countOf(cfg().ts)}catch{$("st-s").textContent="0"}$("st-c").textContent="Online";$("st-c").style.color="#4ade80";const rows=await(await sb(cfg().tq+"?select=subject&limit=5000")).json(),m={};rows.forEach(r=>m[r.subject||"Unknown"]=(m[r.subject||"Unknown"]||0)+1);$("st-sub").innerHTML=Object.entries(m).sort().map(([s,n])=>`<div class="stat"><b>${n}</b><span>${esc(s)}</span></div>`).join("")||'<p class="sub">No questions found.</p>';try{const a=await(await sb(cfg().ts+"?select=accuracy&limit=200")).json(),v=a.map(x=>parseFloat(x.accuracy)).filter(Number.isFinite);$("st-a").textContent=v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length)+"%":"–"}catch{$("st-a").textContent="–"}}catch(e){$("st-c").textContent="Error";$("st-c").style.color="#f43f5e";toast("Dashboard: "+e.message)}}
-async function testConn(){const s=$("status");s.style.display="block";s.textContent="Testing…";const lines=[];try{await countOf(cfg().tq);lines.push("✅ Supabase REST connected")}catch(e){lines.push("❌ Supabase: "+e.message)}const c=cfg();if(!c.keys.length)lines.push("⚠️ No Gemini API key saved.");else{const ping=JSON.stringify({contents:[{parts:[{text:"Reply with OK"}]}],generationConfig:{maxOutputTokens:8}});let ok=false;for(let i=0;i<c.keys.length;i++){let result="";for(const model of [c.model,...MODELS].filter((x,j,a)=>a.indexOf(x)===j)){try{const r=await sendGemini(c.keys[i],model,ping);if(r.ok){result=`✅ Gemini key ${i+1}: ${model} available`;ok=true;break}let d={};try{d=await r.json()}catch{}result=`${model}: HTTP ${r.status} ${d.error?.message||""}`;if(r.status===503||r.status===429){await wait(900);continue}if(r.status===404||r.status===400||r.status===401||r.status===403)continue}catch(e){result=e.message}}lines.push(result);if(ok)break}}s.textContent=lines.join("\n")}
-async function loadBank(){const sub=$("bk-subject").value;let path=cfg().tq+"?select=*&limit=1000";if(sub)path+="&subject=eq."+encodeURIComponent(sub);$("bk-info").textContent="Loading…";try{let r;try{r=await sb(path+"&order=id.desc")}catch(e){r=await sb(path)}const d=await r.json();bankRows=Array.isArray(d)?d:[]}catch(x){bankRows=[];$("bk-info").textContent="Could not load: "+x.message;$("bk-rows").innerHTML='<tr><td colspan="7">'+esc(x.message)+'</td></tr>';return}renderBank();if(!bankRows.length)$("bk-info").textContent="0 questions returned. If you know questions exist, Supabase RLS is blocking SELECT (add a read policy for anon)."}
-function renderBank(){const q=$("bk-search").value.toLowerCase(),rows=bankRows.filter(r=>String(r.question||"").toLowerCase().includes(q));$("bk-info").textContent=`Showing ${rows.length} of ${bankRows.length} loaded questions.`;$("bk-rows").innerHTML=rows.map((r,i)=>{let a=r.correct??r.correct_answer??r.answer??"";if(typeof a==="string"&&/^[A-D]$/i.test(a.trim()))a="ABCD".indexOf(a.trim().toUpperCase());return `<tr><td>${i+1}</td><td>${esc(String(r.question||"").slice(0,220))}</td><td>${esc(r.subject||"")}</td><td>${esc(r.sub_topic||r.subtopic||"")}</td><td>${esc(r.difficulty||"")}</td><td>${"ABCD"[Number(a)]||String(r.correct_answer||r.answer||"")}</td><td><button class="btn sm" data-act="editBank" data-id="${esc(r.id)}">Edit</button> <button class="red sm" data-act="delBank" data-id="${esc(r.id)}">Delete</button></td></tr>`}).join("")||'<tr><td colspan="7">No questions found.</td></tr>'}
-async function delBank(id){if(!await dialog("Delete question","Delete this question permanently?"))return;try{await sb(cfg().tq+"?id=eq."+encodeURIComponent(id),{method:"DELETE"});bankRows=bankRows.filter(r=>String(r.id)!==String(id));renderBank();toast("Question deleted")}catch(e){toast(e.message)}}
-const auditMap=r=>[r.student_name||r.student||r.name||"Anonymous",(r.student_id||r.user_id||"–")+(r.is_demo?" (trial)":""),r.test_title||r.test_name||r.test||"–",r.net_score!=null?`${r.net_score}/${r.max_score??"–"}`:(r.score??"–"),r.accuracy!=null?r.accuracy+"%":"–",r.created_at?new Date(r.created_at).toLocaleString():(r.time_taken||r.time||"–")];
-async function loadAudits(){let d=null,err=null;for(const q of ["?select=*&limit=200&order=created_at.desc","?select=*&limit=200"]){try{d=await(await sb(cfg().ts+q)).json();err=null;break}catch(e){err=e}}if(err){auditRows=[];const miss=/PGRST205|404/.test(err.message);$("audit-rows").innerHTML='<tr><td colspan="6">'+(miss?"Submissions table '"+esc(cfg().ts)+"' does not exist yet. Create it in Supabase (or set the correct table name in Settings).":esc(err.message))+'</td></tr>';return}auditRows=Array.isArray(d)?d:[];renderAudits()}
-function renderAudits(){const s=$("au-search").value.toLowerCase(),rows=auditRows.filter(r=>auditMap(r).join(" ").toLowerCase().includes(s));$("audit-rows").innerHTML=rows.map(r=>`<tr>${auditMap(r).map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="6">No submissions found.</td></tr>'}
-function clearPdf(){pdfFile=null;$("pdf").value="";$("pdf-label").textContent="Click or drag a searchable PDF here";$("remove-pdf").style.display="none"}
-function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-const csv=rows=>rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+function parseJson(s) {
+  s = s.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+  try { return JSON.parse(s); } catch {
+    const a = s.indexOf("["), b = s.lastIndexOf("]");
+    if (a >= 0 && b > a) return JSON.parse(s.slice(a, b + 1));
+    throw Error("Could not parse JSON array.");
+  }
+}
+function fixDiff(d) { d = String(d || "").toLowerCase(); return d.includes("easy") ? "Easy" : d.includes("hard") ? "Hard" : d.includes("med") ? "Medium" : ""; }
+function normalize(q) {
+  let opts = Array.isArray(q.options) ? q.options.slice(0, 4).map(x => String(x ?? "").replace(/^\s*[A-Da-d1-4][).:]\s*/, "").trim()) : [];
+  while (opts.length < 4) opts.push("");
+  let c = q.correct;
+  if (typeof c === "string" && !/^\d+$/.test(c.trim())) c = "ABCD".indexOf(c.trim().toUpperCase()[0]);
+  c = Number(c); if (!Number.isInteger(c) || c < 0 || c > 3) c = 0;
+  return {
+    question: String(q.question || "").trim(),
+    options: opts,
+    correct: c,
+    explanation: String(q.explanation || "").trim(),
+    subject: q.subject || $("sel-subject").value,
+    subtopic: String(q.subtopic || q.sub_topic || q.topic || $("txt-subtopic").value || "").trim(),
+    difficulty: fixDiff(q.difficulty) || $("sel-diff").value
+  };
+}
+const keyQ = q => q.question.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 120);
 
-const SETUP_SQL=`-- MBBS CBT: one-time setup. Run the whole script in Supabase > SQL Editor.
+function renderStage() {
+  $("stage").style.display = staged.length ? "flex" : "none";
+  $("q-count").textContent = staged.length;
+  const seen = new Set();
+  $("q-list").innerHTML = staged.map((q, i) => {
+    const k = keyQ(q), dup = seen.has(k); seen.add(k);
+    const subOpts = (subjects.includes(q.subject) ? subjects : [...subjects, q.subject].filter(Boolean)).map(x => `<option ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("");
+    return `
+      <div class="border border-slate-200 bg-slate-50 rounded-xl p-4 space-y-2.5 text-xs ${dup?"dup":""}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2"><b class="text-slate-900">Q${i+1}</b>${dup?'<span class="chip text-amber-800 bg-amber-100 border-amber-300">Duplicate</span>':'<span class="chip text-emerald-800 bg-emerald-50 border-emerald-200">Ready</span>'}</div>
+          <button class="btn br sm" data-act="delStage" data-i="${i}">Remove</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select data-f="subject" data-i="${i}" class="px-2.5 py-1.5">${subOpts}</select>
+          <input type="text" data-f="subtopic" data-i="${i}" value="${esc(q.subtopic||"")}" placeholder="Topic" class="px-2.5 py-1.5">
+          <select data-f="difficulty" data-i="${i}" class="px-2.5 py-1.5">${["Easy","Medium","Hard"].map(x=>`<option ${x===q.difficulty?"selected":""}>${x}</option>`).join("")}</select>
+        </div>
+        <textarea rows="2" data-f="question" data-i="${i}" class="w-full p-2.5">${esc(q.question)}</textarea>
+        <div class="space-y-1.5">${q.options.map((o,j)=>`<div class="flex items-center gap-2"><input type="radio" name="correct${i}" data-f="correct" data-i="${i}" data-j="${j}" ${q.correct===j?"checked":""}><b class="w-4">${"ABCD"[j]}</b><input type="text" data-f="opt" data-i="${i}" data-j="${j}" value="${esc(o)}" class="flex-1 px-2.5 py-1.5"></div>`).join("")}</div>
+        <textarea rows="2" data-f="explanation" data-i="${i}" placeholder="Explanation" class="w-full p-2.5">${esc(q.explanation)}</textarea>
+      </div>`;
+  }).join("");
+}
 
--- 1) Students (login + demo/trial IDs)
+$("q-list").addEventListener("input", e => {
+  const t = e.target; if (!t.dataset.f) return;
+  const q = staged[+t.dataset.i]; if (!q) return;
+  if (t.dataset.f === "opt") q.options[+t.dataset.j] = t.value;
+  else q[t.dataset.f] = t.value;
+});
+$("q-list").addEventListener("change", e => {
+  const t = e.target; if (t.dataset.f === "correct") { staged[+t.dataset.i].correct = +t.dataset.j; renderStage(); }
+});
+
+async function extract() {
+  const btn = $("extract"); btn.disabled = true;
+  try {
+    let text = $("raw").value.trim();
+    if (pdfFile) {
+      if (!window.pdfjsLib) throw Error("PDF.js failed to load.");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const doc = await pdfjsLib.getDocument({ data: await pdfFile.arrayBuffer() }).promise;
+      let parts = [];
+      for (let i = 1; i <= doc.numPages; i++) { log(`Reading PDF page ${i}/${doc.numPages}…`); const p = await doc.getPage(i); parts.push((await p.getTextContent()).items.map(x => x.str).join(" ")); }
+      text = parts.join("\n") + "\n" + text;
+    }
+    if (text.length < 20) throw Error("Upload a searchable PDF or paste at least 20 characters.");
+    const chunks = []; for (let i = 0; i < text.length; i += 12000) chunks.push(text.slice(i, i + 12000));
+    let got = [];
+    for (let i = 0; i < chunks.length; i++) {
+      log(`Extracting batch ${i+1}/${chunks.length}…`);
+      const r = await gemini(chunks[i]);
+      if (Array.isArray(r)) got.push(...r.map(normalize));
+      if (i < chunks.length - 1) await wait(900);
+    }
+    got = got.filter(q => q.question.length > 5);
+    staged.push(...got); renderStage();
+    log(`Extracted ${got.length} questions. Review before saving.`, "#047857");
+  } catch (e) { log("Extraction failed: " + e.message, "#b91c1c"); }
+  finally { btn.disabled = false; }
+}
+
+async function generateMcqs() {
+  const topic = $("gen-topic").value.trim();
+  if (topic.length < 2) return toast("Enter a topic first.");
+  const count = Math.max(1, Math.min(25, parseInt($("gen-count").value, 10) || 5));
+  const diff = $("gen-diff").value, sub = $("sel-subject").value, notes = $("gen-notes").value.trim();
+  const btn = $("generate"); btn.disabled = true;
+  try {
+    const prompt = `Create exactly ${count} original FMGE-style medical MCQs for MBBS students.\nSubject: ${sub}\nTopic: ${topic}\nDifficulty: ${diff}\nNotes: ${notes||"None"}.\nReturn ONLY a valid JSON array of {"question":"...","options":["A","B","C","D"],"correct":0,"explanation":"...","subtopic":"${topic}","difficulty":"${diff}"}.`;
+    const r = await gemini(prompt);
+    const qs = (Array.isArray(r) ? r : []).map(normalize).filter(q => q.question.length > 5);
+    qs.forEach(q => { q.subtopic = topic; q.difficulty = diff; });
+    staged.push(...qs); renderStage();
+    log(`Generated ${qs.length} MCQs for "${topic}".`, "#047857");
+    $("stage").scrollIntoView({ behavior:"smooth" });
+  } catch (e) { log("Generation failed: " + e.message, "#b91c1c"); }
+  finally { btn.disabled = false; }
+}
+
+async function save() {
+  const bad = staged.findIndex(q => q.question.trim().length < 5 || q.options.some(o => !o.trim()));
+  if (bad >= 0) return toast(`Q${bad+1} needs question text and all 4 options.`);
+  const seen = new Set(), rows = [];
+  for (const q of staged) {
+    const k = keyQ(q); if (seen.has(k)) continue; seen.add(k);
+    rows.push({
+      subject: q.subject || $("sel-subject").value,
+      sub_topic: (q.subtopic || $("txt-subtopic").value || "General").trim(),
+      subtopic: (q.subtopic || $("txt-subtopic").value || "General").trim(),
+      difficulty: q.difficulty || $("sel-diff").value,
+      question: q.question,
+      options: q.options,
+      answer: "ABCD"[q.correct] || "A",
+      correct_answer: "ABCD"[q.correct] || "A",
+      explanation: q.explanation || ""
+    });
+  }
+  const b = $("save"); b.disabled = true;
+  try {
+    for (let i = 0; i < rows.length; i += 30) {
+      await sb(cfg().tq, { method:"POST", headers:{ Prefer:"return=minimal" }, body:JSON.stringify(rows.slice(i, i + 30)) });
+    }
+    toast(`Saved ${rows.length} questions!`);
+    staged = []; renderStage(); $("raw").value = ""; clearPdf();
+  } catch (e) { log("Save failed: " + e.message, "#b91c1c"); }
+  finally { b.disabled = false; }
+}
+
+/* ---------- DASHBOARD / BANK / AUDITS / REPORTS ---------- */
+async function refreshDash() {
+  try { $("st-st").textContent = await countOf("students"); } catch { $("st-st").textContent = "–"; }
+  try {
+    const qc = await countOf(cfg().tq);
+    $("st-q").textContent = qc; $("side-q-badge").textContent = qc;
+    try { $("st-s").textContent = await countOf(cfg().ts); } catch { $("st-s").textContent = "0"; }
+    $("st-c").textContent = "Online"; $("st-c").style.color = "#047857";
+    $("st-c-side").textContent = "Connected"; $("st-c-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-600";
+    const rows = await (await sb(cfg().tq + "?select=subject&limit=5000")).json(), m = {};
+    rows.forEach(r => m[r.subject || "Unknown"] = (m[r.subject || "Unknown"] || 0) + 1);
+    $("st-sub").innerHTML = Object.entries(m).sort().map(([s, n]) => `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs text-slate-500 font-medium">${esc(s)}</div><div class="text-xl font-bold text-[#002147] mono mt-1">${n}</div></div>`).join("") || '<p class="text-xs text-slate-400">No questions yet.</p>';
+    try {
+      const a = await (await sb(cfg().ts + "?select=accuracy&limit=200")).json();
+      const v = a.map(x => parseFloat(x.accuracy)).filter(Number.isFinite);
+      $("st-a").textContent = v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) + "%" : "–";
+    } catch { $("st-a").textContent = "–"; }
+  } catch (e) {
+    $("st-c").textContent = "Error"; $("st-c").style.color = "#b91c1c";
+    $("st-c-side").textContent = "Offline"; $("st-c-dot").className = "w-2.5 h-2.5 rounded-full bg-red-600";
+  }
+}
+
+async function testConn() {
+  const s = $("status"); s.style.display = "block"; s.textContent = "Testing…";
+  const lines = [];
+  try { await countOf(cfg().tq); lines.push("✅ Supabase REST connected"); } catch (e) { lines.push("❌ Supabase: " + e.message); }
+  const c = cfg();
+  if (!c.keys.length) lines.push("⚠️ No Gemini API key saved.");
+  else {
+    try {
+      const r = await sendGemini(c.keys[0], c.model, JSON.stringify({ contents:[{ parts:[{ text:"OK" }] }], generationConfig:{ maxOutputTokens:5 } }));
+      lines.push(r.ok ? `✅ Gemini (${c.model}) OK` : `❌ Gemini HTTP ${r.status}`);
+    } catch (e) { lines.push("❌ Gemini: " + e.message); }
+  }
+  s.textContent = lines.join("\n");
+}
+
+async function loadBank() {
+  const sub = $("bk-subject").value;
+  let path = cfg().tq + "?select=*&limit=1000"; if (sub) path += "&subject=eq." + encodeURIComponent(sub);
+  $("bk-info").textContent = "Loading…";
+  try {
+    let r; try { r = await sb(path + "&order=id.desc"); } catch { r = await sb(path); }
+    const d = await r.json(); bankRows = Array.isArray(d) ? d : [];
+  } catch (x) { bankRows = []; $("bk-info").textContent = x.message; return; }
+  renderBank();
+}
+function renderBank() {
+  const q = $("bk-search").value.toLowerCase(), rows = bankRows.filter(r => String(r.question || "").toLowerCase().includes(q));
+  $("bk-info").textContent = `Showing ${rows.length} of ${bankRows.length} loaded questions.`;
+  $("bk-rows").innerHTML = rows.map((r, i) => {
+    let a = r.correct ?? r.correct_answer ?? r.answer ?? "";
+    if (typeof a === "string" && /^[A-D]$/i.test(a.trim())) a = "ABCD".indexOf(a.trim().toUpperCase());
+    return `<tr><td class="p-3 mono text-slate-400">${i+1}</td><td class="p-3 font-medium text-slate-900 max-w-md">${esc(String(r.question||"").slice(0,220))}</td><td class="p-3">${esc(r.subject||"")}</td><td class="p-3 text-slate-500">${esc(r.sub_topic||r.subtopic||"")}</td><td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-300">${esc(r.difficulty||"")}</span></td><td class="p-3 mono font-bold text-emerald-700">${"ABCD"[Number(a)]||esc(r.correct_answer||r.answer||"")}</td><td class="p-3 text-right space-x-1 whitespace-nowrap"><button class="btn b2 sm" data-act="editBank" data-id="${esc(r.id)}">Edit</button> <button class="btn br sm" data-act="delBank" data-id="${esc(r.id)}">Del</button></td></tr>`;
+  }).join("") || '<tr><td colspan="7" class="p-6 text-center text-slate-400">No questions found.</td></tr>';
+}
+async function editBank(id) {
+  const r = bankRows.find(x => String(x.id) === String(id)); if (!r) return;
+  const t = await dialog("Edit topic", "Sub-topic for this question", true, r.sub_topic || r.subtopic || ""); if (t === null) return;
+  const d = await dialog("Edit difficulty", "Easy, Medium or Hard", true, r.difficulty || "Medium"); if (d === null) return;
+  const df = /^e/i.test(d) ? "Easy" : /^h/i.test(d) ? "Hard" : "Medium", tp = t.trim() || "General";
+  try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ sub_topic:tp, subtopic:tp, difficulty:df }) }); Object.assign(r, { sub_topic:tp, subtopic:tp, difficulty:df }); renderBank(); toast("Updated"); } catch (e) { toast(e.message); }
+}
+async function delBank(id) {
+  if (!await dialog("Delete question", "Delete this question permanently?")) return;
+  try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"DELETE" }); bankRows = bankRows.filter(r => String(r.id) !== String(id)); renderBank(); toast("Deleted"); } catch (e) { toast(e.message); }
+}
+
+async function loadReports() {
+  try {
+    const d = await (await sb("error_reports?select=*&order=created_at.desc&limit=100")).json();
+    reportRows = Array.isArray(d) ? d : [];
+  } catch (e) {
+    reportRows = [];
+    $("reports-list").innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">Create the <code>error_reports</code> table via the SQL setup in Students tab first.</div>`;
+    return;
+  }
+  const open = reportRows.filter(r => r.status !== "resolved");
+  $("side-r-badge").textContent = open.length; $("mob-r-badge").textContent = open.length;
+  $("reports-list").innerHTML = open.length ? open.map(r => `
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-xs space-y-2">
+      <div class="flex justify-between items-center"><span class="chip text-red-800 bg-red-50 border-red-200">Flagged</span><span class="text-slate-400">${esc(r.user_id||"Student")} • ${r.created_at?new Date(r.created_at).toLocaleString():""}</span></div>
+      <p class="font-bold text-slate-900">Question ID: ${esc(r.question_id||"–")}</p>
+      <p class="text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">${esc(r.reason||"")}</p>
+      <button class="btn b1 sm" data-act="resolveRep" data-id="${esc(r.id)}">Mark Resolved</button>
+    </div>`).join("") : '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">No open error reports.</div>';
+}
+
+const auditMap = r => [r.student_name || "Anonymous", (r.student_id || "–") + (r.is_demo ? " (trial)" : ""), r.test_title || "–", r.net_score != null ? `${r.net_score}/${r.max_score ?? "–"}` : "–", r.accuracy != null ? r.accuracy + "%" : "–", r.created_at ? new Date(r.created_at).toLocaleString() : "–"];
+async function loadAudits() {
+  try {
+    const d = await (await sb(cfg().ts + "?select=*&limit=200&order=created_at.desc")).json();
+    auditRows = Array.isArray(d) ? d : []; renderAudits();
+  } catch (e) { $("audit-rows").innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-600">${esc(e.message)}</td></tr>`; }
+}
+function renderAudits() {
+  const s = $("au-search").value.toLowerCase(), rows = auditRows.filter(r => auditMap(r).join(" ").toLowerCase().includes(s));
+  $("audit-rows").innerHTML = rows.map(r => `<tr>${auditMap(r).map(x => `<td class="p-3">${esc(x)}</td>`).join("")}</tr>`).join("") || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No submissions found.</td></tr>';
+}
+
+/* ---------- STUDENTS ---------- */
+const rndKey = () => String(Math.floor(100000 + Math.random() * 900000));
+const rndId = () => Array.from({ length:4 }, () => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 32)]).join("");
+async function loadStudents() {
+  try {
+    let d; try { d = await (await sb("students?select=*&order=created_at.desc&limit=1000")).json(); } catch { d = await (await sb("students?select=*&limit=1000")).json(); }
+    stuRows = Array.isArray(d) ? d : [];
+  } catch (e) { stuRows = []; $("stu-rows").innerHTML = `<tr><td colspan="7" class="p-6 text-center text-red-600">${esc(e.message)}</td></tr>`; return; }
+  renderStudents();
+}
+function stuState(r) {
+  if (r.active === false) return ["Disabled", "text-red-800 bg-red-50 border-red-200"];
+  if (r.expires_at && new Date(r.expires_at) < new Date()) return ["Expired", "text-amber-800 bg-amber-50 border-amber-200"];
+  return ["Active", "text-emerald-800 bg-emerald-50 border-emerald-200"];
+}
+function renderStudents() {
+  $("stu-rows").innerHTML = stuRows.map(r => {
+    const st = stuState(r), id = esc(r.student_id);
+    return `<tr><td class="p-3 mono font-bold text-[#002147]">${id}</td><td class="p-3 font-medium">${esc(r.student_name||"")}</td><td class="p-3 mono">${esc(r.passkey||"")}</td><td class="p-3">${r.is_demo?"Trial":"Student"}</td><td class="p-3 text-slate-500">${r.expires_at?new Date(r.expires_at).toLocaleDateString():"–"}</td><td class="p-3"><span class="chip ${st[1]}">${st[0]}</span></td><td class="p-3 text-right space-x-1 whitespace-nowrap"><button class="btn b1 sm" data-act="copyStu" data-id="${id}">Copy</button> <button class="btn b2 sm" data-act="toggleStu" data-id="${id}">${r.active===false?"Enable":"Disable"}</button> ${r.is_demo?`<button class="btn bg sm" data-act="extStu" data-id="${id}">+7d</button> `:""}<button class="btn br sm" data-act="delStu" data-id="${id}">Del</button></td></tr>`;
+  }).join("") || '<tr><td colspan="7" class="p-6 text-center text-slate-400">No students yet.</td></tr>';
+}
+async function addStu(demo) {
+  let id = $("st-id").value.trim().toUpperCase(), name = $("st-name").value.trim(), key = $("st-key").value.trim(), days = Math.max(1, +$("st-days").value || 3);
+  if (demo) { id = id || "DEMO-" + rndId(); name = name || "Demo Trial"; key = key || rndKey(); }
+  if (!id || !key) return toast("Student ID and passkey required.");
+  const body = { student_id:id, student_name:name||id, passkey:key, is_demo:!!demo, active:true, expires_at:demo ? new Date(Date.now() + days * 864e5).toISOString() : null };
+  try {
+    await sb("students", { method:"POST", headers:{ Prefer:"return=minimal" }, body:JSON.stringify(body) });
+    ["st-id","st-name","st-key"].forEach(i => $(i).value = "");
+    await loadStudents();
+    const msg = `ID: ${id}\nPasskey: ${key}` + (demo ? `\nValid for ${days} day(s)` : "");
+    try { await navigator.clipboard.writeText(msg); } catch {}
+    await dialog(demo ? "Demo Trial Created" : "Student Added", msg + "\n(Copied to clipboard)");
+  } catch (e) { toast(/duplicate|23505|409/.test(e.message) ? "Student ID already exists." : e.message); }
+}
+async function patchStu(id, body) {
+  try { await sb("students?student_id=eq." + encodeURIComponent(id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify(body) }); await loadStudents(); } catch (e) { toast(e.message); }
+}
+async function copyStu(id) {
+  const r = stuRows.find(x => x.student_id === id); if (!r) return;
+  let p = store.get("portal_url", "");
+  if (!p) { p = (await dialog("Student Portal URL", "Paste your portal URL (saved for next time). Leave blank to copy ID & passkey only.", true, "")) || ""; store.set("portal_url", p.trim()); }
+  const msg = `MBBS Pro CBT — FMGE Portal\nID: ${r.student_id}\nPasskey: ${r.passkey}` + (p ? `\nLogin: ${p.trim()}?uid=${encodeURIComponent(r.student_id)}&key=${encodeURIComponent(r.passkey)}` : "");
+  try { await navigator.clipboard.writeText(msg); toast("Login card copied!"); } catch { await dialog("Login Details", msg); }
+}
+async function delStu(id) {
+  if (await dialog("Delete student", `Delete ${id}?`)) {
+    try { await sb("students?student_id=eq." + encodeURIComponent(id), { method:"DELETE" }); await loadStudents(); } catch (e) { toast(e.message); }
+  }
+}
+
+function clearPdf() { pdfFile = null; $("pdf").value = ""; $("pdf-label").textContent = "Click or drag a searchable PDF here"; $("remove-pdf").style.display = "none"; }
+function download(name, content, type) { const u = URL.createObjectURL(new Blob([content], { type })), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+const csv = rows => rows.map(r => r.map(x => '"' + String(x ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+
+const SETUP_SQL = `-- MBBS CBT: one-time setup. Run in Supabase > SQL Editor.
 create table if not exists public.students (student_id text primary key, passkey text not null, created_at timestamptz default now());
 alter table public.students add column if not exists student_name text;
 alter table public.students add column if not exists is_demo boolean default false;
 alter table public.students add column if not exists active boolean default true;
 alter table public.students add column if not exists expires_at timestamptz;
 
--- 2) Submissions (test results sent by the student portal)
 create table if not exists public.submissions (id bigserial primary key, created_at timestamptz default now());
 alter table public.submissions add column if not exists student_id text;
 alter table public.submissions add column if not exists student_name text;
@@ -173,64 +806,79 @@ alter table public.submissions add column if not exists lucky int;
 alter table public.submissions add column if not exists is_demo boolean default false;
 alter table public.submissions add column if not exists topic_stats jsonb;
 
--- 3) Access policies (the admin panel and portal use the anon key)
+create table if not exists public.error_reports (id bigserial primary key, question_id text, user_id text, reason text, status text default 'open', created_at timestamptz default now());
+
 alter table public.students enable row level security;
 alter table public.submissions enable row level security;
-alter table public.questions enable row level security;
+alter table public.error_reports enable row level security;
 drop policy if exists "students all" on public.students;
 create policy "students all" on public.students for all to anon using (true) with check (true);
-drop policy if exists "subs read" on public.submissions;
-create policy "subs read" on public.submissions for select to anon using (true);
-drop policy if exists "subs insert" on public.submissions;
-create policy "subs insert" on public.submissions for insert to anon with check (true);
-drop policy if exists "subs delete" on public.submissions;
-create policy "subs delete" on public.submissions for delete to anon using (true);
-drop policy if exists "questions all" on public.questions;
-create policy "questions all" on public.questions for all to anon using (true) with check (true);
+drop policy if exists "subs all" on public.submissions;
+create policy "subs all" on public.submissions for all to anon using (true) with check (true);
+drop policy if exists "reports all" on public.error_reports;
+create policy "reports all" on public.error_reports for all to anon using (true) with check (true);
+notify pgrst, 'reload schema';`;
 
--- 4) Demo trial ID: DEMO-001 / demo123 (30 days)
-insert into public.students (student_id, student_name, passkey, is_demo, active, expires_at)
-select 'DEMO-001', 'Demo Candidate', 'demo123', true, true, now() + interval '30 days'
-where not exists (select 1 from public.students where student_id = 'DEMO-001');
-update public.students set passkey='demo123', is_demo=true, active=true, expires_at=now() + interval '30 days' where student_id='DEMO-001';
-
-notify pgrst, 'reload schema';
-`;
-const rndKey=()=>String(Math.floor(100000+Math.random()*900000)),rndId=()=>Array.from({length:4},()=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*32)]).join("");
-let stuRows=[];
-async function countStudents(){try{$("st-st").textContent=await countOf("students")}catch{$("st-st").textContent="–"}}
-async function loadStudents(){let d;try{try{d=await(await sb("students?select=*&order=created_at.desc&limit=1000")).json()}catch{d=await(await sb("students?select=*&limit=1000")).json()}stuRows=Array.isArray(d)?d:[]}catch(e){stuRows=[];$("stu-rows").innerHTML='<tr><td colspan="7">'+esc(/PGRST205|404/.test(e.message)?"students table missing. Open 'One-time database setup' below and run the SQL.":e.message)+"</td></tr>";return}renderStudents()}
-function stuState(r){if(r.active===false)return["Disabled","#f43f5e"];if(r.expires_at&&new Date(r.expires_at)<new Date())return["Expired","#f59e0b"];return["Active","#4ade80"]}
-function renderStudents(){$("stu-rows").innerHTML=stuRows.map(r=>{const st=stuState(r),id=esc(r.student_id);return`<tr><td>${id}</td><td>${esc(r.student_name||"")}</td><td class="mono">${esc(r.passkey||"")}</td><td>${r.is_demo?"Demo trial":"Student"}</td><td>${r.expires_at?new Date(r.expires_at).toLocaleDateString():"–"}</td><td style="color:${st[1]};font-weight:700">${st[0]}</td><td><button class="btn sm" data-act="copyStu" data-id="${id}">Copy login</button> <button class="btn sm" data-act="toggleStu" data-id="${id}">${r.active===false?"Enable":"Disable"}</button> ${r.is_demo?`<button class="btn sm" data-act="extStu" data-id="${id}">+7d</button> `:""}<button class="red sm" data-act="delStu" data-id="${id}">Delete</button></td></tr>`}).join("")||'<tr><td colspan="7">No students yet.</td></tr>'}
-async function addStu(demo){let id=$("st-id").value.trim().toUpperCase(),name=$("st-name").value.trim(),key=$("st-key").value.trim(),days=Math.max(1,+$("st-days").value||3);
- if(demo){id=id||"DEMO-"+rndId();name=name||"Demo Trial";key=key||rndKey()}
- if(!id||!key)return toast("Student ID and passkey are required");
- const body={student_id:id,student_name:name||id,passkey:key,is_demo:!!demo,active:true,expires_at:demo?new Date(Date.now()+days*864e5).toISOString():null};
- try{await sb("students",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)});["st-id","st-name","st-key"].forEach(i=>$(i).value="");await loadStudents();countStudents();
-  const t=`ID: ${id}\nPasskey: ${key}`+(demo?`\nValid for ${days} day(s)`:"");try{await navigator.clipboard.writeText(t)}catch{}await dialog(demo?"Demo trial ID created":"Student added",t+"\n(copied to clipboard)")}
- catch(e){toast(/duplicate|23505|409/.test(e.message)?"That Student ID already exists":e.message)}}
-async function patchStu(id,body){try{await sb("students?student_id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)});await loadStudents()}catch(e){toast(e.message)}}
-async function copyStu(id){const r=stuRows.find(x=>x.student_id===id);if(!r)return;let p=store.get("portal_url","");if(!p){p=(await dialog("Student portal link","Paste your student portal URL (saved for next time). Leave empty to copy only the ID and passkey.",true,"")) ||"";store.set("portal_url",p.trim())}
- const t=`ID: ${r.student_id}\nPasskey: ${r.passkey}`+(p?`\nLogin: ${p.trim()}?uid=${encodeURIComponent(r.student_id)}&key=${encodeURIComponent(r.passkey)}`:"");try{await navigator.clipboard.writeText(t);toast("Login details copied")}catch{await dialog("Login details",t)}}
-async function delStu(id){if(await dialog("Delete student",`Delete ${id}? They will no longer be able to log in.`)){try{await sb("students?student_id=eq."+encodeURIComponent(id),{method:"DELETE"});await loadStudents();countStudents()}catch(e){toast(e.message)}}}
-async function syncSubjects(){try{const d=await(await sb(cfg().tq+"?select=subject&limit=5000")).json(),add=[...new Set(d.map(x=>x.subject).filter(Boolean))].filter(x=>!subjects.includes(x));if(add.length){subjects.push(...add);saveSubs()}}catch{}}
-async function editBank(id){const r=bankRows.find(x=>String(x.id)===String(id));if(!r)return;const t=await dialog("Edit topic","Sub-topic for this question",true,r.sub_topic||r.subtopic||"");if(t===null)return;const d=await dialog("Edit difficulty","Easy, Medium or Hard",true,r.difficulty||"Medium");if(d===null)return;
- const df=/^e/i.test(d)?"Easy":/^h/i.test(d)?"Hard":"Medium",tp=t.trim()||"General";try{await sb(cfg().tq+"?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({sub_topic:tp,subtopic:tp,difficulty:df})});Object.assign(r,{sub_topic:tp,subtopic:tp,difficulty:df});renderBank();toast("Question updated")}catch(e){toast(e.message)}}
-const actions={addStudent:()=>addStu(false),addDemo:()=>addStu(true),loadStudents,copySql:async()=>{try{await navigator.clipboard.writeText(SETUP_SQL);toast("SQL copied")}catch{$("sql").select();toast("Select and copy the SQL")}},copyStu:t=>copyStu(t.dataset.id),toggleStu:t=>{const r=stuRows.find(x=>x.student_id===t.dataset.id);patchStu(t.dataset.id,{active:r?.active===false})},extStu:t=>{const r=stuRows.find(x=>x.student_id===t.dataset.id),b=Math.max(Date.now(),r?.expires_at?new Date(r.expires_at).getTime():0);patchStu(t.dataset.id,{expires_at:new Date(b+7*864e5).toISOString(),active:true})},delStu:t=>delStu(t.dataset.id),editBank:t=>editBank(t.dataset.id),
-refreshDash,extract,save,loadBank,loadAudits,saveSettings,testConn,clearPdf,generateMcqs,
-addBlank(){staged.push({question:"",options:["","","",""],correct:0,explanation:"",subject:$("sel-subject").value,subtopic:$("txt-subtopic").value.trim(),difficulty:$("sel-diff").value});renderStage()},
-clearStage:async()=>{if(await dialog("Clear staged questions","Discard all staged questions?")){staged=[];renderStage()}},
-dlJson:()=>download("mbbs_questions.json",JSON.stringify(staged,null,2),"application/json"),
-dlBankCsv:()=>download("mbbs_question_bank.csv",csv([["subject","question","option_a","option_b","option_c","option_d","correct","explanation"],...bankRows.map(r=>[r.subject,r.question,...(r.options||[]),(r.answer||r.correct_answer||"ABCD"[r.correct]||""),r.explanation])]),"text/csv;charset=utf-8"),
-dlAuditCsv:()=>download("submissions_audit.csv",csv([["student","id","test","score","accuracy","time"],...auditRows.map(auditMap)]),"text/csv;charset=utf-8"),
-addSubject:async()=>{const n=await dialog("New subject","Enter subject name",true);if(n?.trim()&&!subjects.includes(n.trim())){subjects.push(n.trim());saveSubs()}},
-delSubject:async t=>{const i=+t.dataset.i;if(await dialog("Delete subject",`Delete "${subjects[i]}"?`)){subjects.splice(i,1);saveSubs()}},
-delStage:t=>{staged.splice(+t.dataset.i,1);renderStage()},delBank:t=>delBank(t.dataset.id)
+const actions = {
+  refreshDash, extract, save, loadBank, loadAudits, loadReports, loadStudents, saveSettings, testConn, clearPdf, generateMcqs,
+  addStudent: () => addStu(false),
+  addDemo: () => addStu(true),
+  copySql: async () => { try { await navigator.clipboard.writeText(SETUP_SQL); toast("SQL copied"); } catch { $("sql").select(); } },
+  copyStu: t => copyStu(t.dataset.id),
+  toggleStu: t => { const r = stuRows.find(x => x.student_id === t.dataset.id); patchStu(t.dataset.id, { active: r?.active === false }); },
+  extStu: t => { const r = stuRows.find(x => x.student_id === t.dataset.id), b = Math.max(Date.now(), r?.expires_at ? new Date(r.expires_at).getTime() : 0); patchStu(t.dataset.id, { expires_at: new Date(b + 7 * 864e5).toISOString(), active: true }); },
+  delStu: t => delStu(t.dataset.id),
+  editBank: t => editBank(t.dataset.id),
+  delBank: t => delBank(t.dataset.id),
+  resolveRep: async t => { try { await sb("error_reports?id=eq." + encodeURIComponent(t.dataset.id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ status:"resolved" }) }); toast("Report resolved"); loadReports(); } catch (e) { toast(e.message); } },
+  bulkTag: async () => {
+    const d = await dialog("Bulk Difficulty", "Set difficulty for all staged questions (Easy, Medium, Hard):", true, $("sel-diff").value);
+    if (!d) return;
+    const df = fixDiff(d) || "Medium";
+    staged.forEach(q => q.difficulty = df); renderStage(); toast(`All set to ${df}`);
+  },
+  addBlank() { staged.push({ question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, subtopic:$("txt-subtopic").value.trim(), difficulty:$("sel-diff").value }); renderStage(); },
+  clearStage: async () => { if (await dialog("Clear staged", "Discard all staged questions?")) { staged = []; renderStage(); } },
+  dlJson: () => download("mbbs_questions.json", JSON.stringify(staged, null, 2), "application/json"),
+  dlBankCsv: () => download("mbbs_question_bank.csv", csv([["subject","question","option_a","option_b","option_c","option_d","correct","explanation"], ...bankRows.map(r => [r.subject, r.question, ...(r.options||[]), (r.answer||r.correct_answer||"ABCD"[r.correct]||""), r.explanation])]), "text/csv;charset=utf-8"),
+  dlAuditCsv: () => download("submissions_audit.csv", csv([["student","id","test","score","accuracy","time"], ...auditRows.map(auditMap)]), "text/csv;charset=utf-8"),
+  addSubject: async () => { const n = await dialog("New subject", "Enter subject name", true); if (n?.trim() && !subjects.includes(n.trim())) { subjects.push(n.trim()); saveSubs(); } },
+  delSubject: async t => { const i = +t.dataset.i; if (await dialog("Delete subject", `Delete "${subjects[i]}"?`)) { subjects.splice(i, 1); saveSubs(); } },
+  delStage: t => { staged.splice(+t.dataset.i, 1); renderStage(); }
 };
-document.addEventListener("click",e=>{const n=e.target.closest("[data-tab]");if(n){setTab(n.dataset.tab);return}const b=e.target.closest("[data-act]");if(b&&actions[b.dataset.act])actions[b.dataset.act](b)});
-$("bk-search").addEventListener("input",renderBank);$("au-search").addEventListener("input",renderAudits);
-const drop=$("drop");drop.addEventListener("click",e=>{if(e.target.closest("button"))return;$("pdf").click()});$("pdf").addEventListener("change",e=>{const f=e.target.files[0];if(f){if(f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf")){toast("Choose a PDF file");return}pdfFile=f;$("pdf-label").textContent="Selected: "+f.name;$("remove-pdf").style.display="inline-block"}});
-["dragenter","dragover"].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.style.borderColor="#38bdf8"}));["dragleave","drop"].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.style.borderColor="#334155"}));drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f){pdfFile=f;$("pdf-label").textContent="Selected: "+f.name;$("remove-pdf").style.display="inline-block"}});
-fillSubjects();renderSubjects();fillSettings();refreshDash();$("sql").value=SETUP_SQL;syncSubjects();
+
+document.addEventListener("click", e => {
+  const n = e.target.closest("[data-tab]"); if (n) return setTab(n.dataset.tab);
+  const b = e.target.closest("[data-act]"); if (b && actions[b.dataset.act]) actions[b.dataset.act](b);
+});
+$("bk-search").addEventListener("input", renderBank);
+$("au-search").addEventListener("input", renderAudits);
+$("json-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const arr = parseJson(await f.text());
+    if (!Array.isArray(arr)) throw Error("JSON must be an array.");
+    staged.push(...arr.map(normalize)); renderStage();
+    toast(`Loaded ${arr.length} questions from JSON`);
+  } catch (err) { toast(err.message); }
+  e.target.value = "";
+});
+
+const drop = $("drop");
+drop.addEventListener("click", e => { if (!e.target.closest("button")) $("pdf").click(); });
+$("pdf").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (f) { pdfFile = f; $("pdf-label").textContent = "Selected: " + f.name; $("remove-pdf").style.display = "inline-block"; }
+});
+["dragenter", "dragover"].forEach(x => drop.addEventListener(x, e => { e.preventDefault(); drop.style.borderColor = "#165494"; }));
+["dragleave", "drop"].forEach(x => drop.addEventListener(x, e => { e.preventDefault(); drop.style.borderColor = "#cbd5e1"; }));
+drop.addEventListener("drop", e => {
+  const f = e.dataTransfer.files[0];
+  if (f) { pdfFile = f; $("pdf-label").textContent = "Selected: " + f.name; $("remove-pdf").style.display = "inline-block"; }
+});
+
+fillSubjects(); renderSubjects(); fillSettings(); refreshDash(); $("sql").value = SETUP_SQL;
 })();
-</script></body></html>
+</script>
+</body>
+</html>
