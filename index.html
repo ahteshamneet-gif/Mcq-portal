@@ -3,193 +3,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050811">
+<meta name="theme-color" content="#002147">
 <title>MBBS Pro CBT - Student Portal</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
-:root{--fs:1rem}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#050811 radial-gradient(at 0 0,rgba(14,165,233,.12),transparent 50%) fixed;color:#f1f5f9;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
-.mono{font-family:'JetBrains Mono',monospace}.qdyn{font-size:var(--fs)}
-.gp{background:rgba(11,18,33,.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
-.gi{background:rgba(7,12,24,.85);border:1px solid rgba(255,255,255,.08)}
-select,input[type=text],input[type=password],textarea{background:rgba(7,12,24,.9);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;border-radius:.75rem;outline:0}
-select:focus,input:focus,textarea:focus{border-color:#0284c7}
-.cs::-webkit-scrollbar{width:5px}.cs::-webkit-scrollbar-thumb{background:#1e293b;border-radius:9px}
-.mob-open{display:block!important;position:fixed;left:.75rem;right:.75rem;bottom:calc(5rem + env(safe-area-inset-bottom));z-index:45;max-height:65vh;overflow:auto}
-.strike{text-decoration:line-through;opacity:.4}
-@media print{header,#bar,.no-print{display:none!important}body{background:#fff!important;color:#000!important}.gp,.gi{background:#fff!important;border-color:#ccc!important;color:#000!important}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+:root{
+  --fs:1rem;
+  --navy:#002147;
+  --navy-hover:#165494;
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --subtle:#f1f5f9;
+  --border:#e2e8f0;
+  --text:#0f172a;
+  --muted:#64748b;
+}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.mono{font-family:'JetBrains Mono',monospace}
+.qdyn{font-size:var(--fs)}
+.gp{
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:0 1px 3px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.02);
+}
+.gi{
+  background:var(--subtle);
+  border:1px solid var(--border);
+}
+select,input[type=text],input[type=password],textarea{
+  background:#fff;
+  border:1px solid #cbd5e1;
+  color:#0f172a;
+  border-radius:.625rem;
+  outline:0;
+  transition:border-color .15s,box-shadow .15s;
+}
+select:focus,input:focus,textarea:focus{
+  border-color:var(--navy-hover);
+  box-shadow:0 0 0 3px rgba(22,84,148,.12);
+}
+.cs::-webkit-scrollbar{width:6px}
+.cs::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+.mob-open{
+  display:block!important;
+  position:fixed;
+  left:.75rem;
+  right:.75rem;
+  bottom:calc(5rem + env(safe-area-inset-bottom));
+  z-index:45;
+  max-height:65vh;
+  overflow:auto;
+  box-shadow:0 20px 25px -5px rgba(15,23,42,.15);
+}
+.strike{text-decoration:line-through;opacity:.45}
+@media print{
+  header,#bar,.no-print{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .gp,.gi{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important}
+}
 </style>
-<style type="text/tailwindcss">@layer components{.btn{@apply px-4 py-3 rounded-xl text-xs font-bold transition active:scale-95 disabled:opacity-30}.b1{@apply bg-sky-600 hover:bg-sky-500 text-white}.b2{@apply bg-slate-800 hover:bg-slate-700 text-slate-300}.b3{@apply bg-emerald-600 hover:bg-emerald-500 text-white}.chip{@apply inline-block text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full border}.lbl{@apply block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5}}</style>
+<style type="text/tailwindcss">
+@layer components{
+  .btn{@apply px-4 py-2.5 rounded-lg text-xs font-semibold transition active:scale-[.98] disabled:opacity-40 cursor-pointer}
+  .b1{@apply bg-[#002147] hover:bg-[#165494] text-white}
+  .b2{@apply bg-white hover:bg-slate-50 text-slate-700 border border-slate-300}
+  .b3{@apply bg-emerald-700 hover:bg-emerald-800 text-white}
+  .chip{@apply inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border}
+  .lbl{@apply block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<header id="hdr" class="sticky top-0 z-40 bg-[#050811]/90 backdrop-blur-xl border-b border-white/5 px-3 sm:px-4 py-3" style="padding-top:max(.75rem,env(safe-area-inset-top))">
+<header id="hdr" class="sticky top-0 z-40 bg-[#002147] text-white shadow-sm px-3 sm:px-5 py-3" style="padding-top:max(.75rem,env(safe-area-inset-top))">
  <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-  <div class="flex items-center gap-2.5 min-w-0">
-   <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white"><i class="fa-solid fa-stethoscope"></i></div>
+  <div class="flex items-center gap-3 min-w-0">
+   <div class="w-9 h-9 shrink-0 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white"><i class="fa-solid fa-stethoscope"></i></div>
    <div class="min-w-0">
-    <div class="flex items-center gap-1.5"><h1 class="text-sm font-extrabold">MBBS Pro CBT</h1><span id="role" class="chip text-slate-400 bg-slate-800 border-slate-700">Locked</span><span id="streak" class="hidden chip text-amber-300 bg-amber-500/20 border-amber-500/30"><i class="fa-solid fa-fire"></i> <span id="streakn">0</span>d</span></div>
-    <p id="ulabel" class="text-[11px] text-slate-400 truncate">Candidate access required</p>
+    <div class="flex items-center gap-2">
+     <h1 class="text-sm font-bold tracking-tight">MBBS Pro CBT</h1>
+     <span id="role" class="chip text-slate-200 bg-white/10 border-white/20">Locked</span>
+     <span id="streak" class="hidden chip text-amber-200 bg-amber-500/20 border-amber-400/30"><i class="fa-solid fa-fire"></i> <span id="streakn">0</span>d</span>
+    </div>
+    <p id="ulabel" class="text-[11px] text-slate-300 truncate">Candidate access required</p>
    </div>
   </div>
   <div class="flex items-center gap-1.5 shrink-0">
-   <button id="b-labs" onclick="openLabs()" title="Normal Lab Values" class="hidden btn b2 !px-3"><i class="fa-solid fa-vials text-teal-400"></i></button>
-   <button id="b-custom" onclick="openCustom()" title="Custom Mixed Test" class="hidden btn b2 !px-3"><i class="fa-solid fa-sliders text-sky-400"></i></button>
-   <button id="b-nb" onclick="openNotebook()" title="Clinical Notebook" class="hidden btn b2 !px-3"><i class="fa-solid fa-book-bookmark text-indigo-400"></i></button>
-   <button id="b-stats" onclick="openStats()" title="Progress & Badges" class="hidden btn b2 !px-3"><i class="fa-solid fa-chart-pie text-sky-400"></i></button>
-   <button id="b-auth" onclick="authClick()" class="btn b1 !px-3.5">Login</button>
+   <button id="b-labs" onclick="openLabs()" title="Normal Lab Values" class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition"><i class="fa-solid fa-vials"></i></button>
+   <button id="b-custom" onclick="openCustom()" title="Custom Mixed Test" class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition"><i class="fa-solid fa-sliders"></i></button>
+   <button id="b-nb" onclick="openNotebook()" title="Clinical Notebook" class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition"><i class="fa-solid fa-book-bookmark"></i></button>
+   <button id="b-stats" onclick="openStats()" title="Progress & Badges" class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition"><i class="fa-solid fa-chart-pie"></i></button>
+   <button id="b-auth" onclick="authClick()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-[#002147] hover:bg-slate-100 transition">Login</button>
   </div>
  </div>
- <div id="subnav" class="hidden max-w-7xl mx-auto mt-3 pt-3 border-t border-white/5 flex items-center gap-2 flex-wrap">
-  <label class="text-[11px] font-extrabold text-slate-400 uppercase"><i class="fa-solid fa-book-medical text-sky-400"></i> Subject</label>
-  <select id="subject" onchange="switchSubject(this.value)" class="text-xs px-3 py-2 font-bold flex-1 max-w-[220px]"></select>
+ <div id="subnav" class="hidden max-w-7xl mx-auto mt-3 pt-3 border-t border-white/10 flex items-center gap-2 flex-wrap">
+  <label class="text-[11px] font-semibold text-slate-200 uppercase tracking-wide"><i class="fa-solid fa-book-medical mr-1"></i>Subject</label>
+  <select id="subject" onchange="switchSubject(this.value)" class="!bg-white !text-slate-900 text-xs px-3 py-1.5 font-semibold flex-1 max-w-[220px] !border-transparent"></select>
   <div class="ml-auto flex items-center gap-1.5 text-[11px]">
-   <span class="text-slate-400 font-bold uppercase hidden sm:inline">Marking:</span>
-   <button id="mk-neet" onclick="setScheme('neet')" class="px-2.5 py-1.5 rounded-lg font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">NEET (+4/−1)</button>
-   <button id="mk-fmge" onclick="setScheme('fmge')" class="px-2.5 py-1.5 rounded-lg font-bold bg-slate-800 text-slate-400 border border-white/5">FMGE (+1/0)</button>
+   <span class="text-slate-300 font-semibold uppercase hidden sm:inline">Marking:</span>
+   <button id="mk-neet" onclick="setScheme('neet')" class="px-2.5 py-1 rounded-md font-semibold bg-white text-[#002147]">NEET (+4/−1)</button>
+   <button id="mk-fmge" onclick="setScheme('fmge')" class="px-2.5 py-1 rounded-md font-semibold bg-white/10 text-slate-200 hover:bg-white/20">FMGE (+1/0)</button>
   </div>
  </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-3 sm:px-4 mt-5 flex-1 w-full">
+<main class="max-w-7xl mx-auto px-3 sm:px-5 mt-6 flex-1 w-full">
 
 <!-- LOGIN -->
-<section id="v-lock" class="gp rounded-3xl p-7 sm:p-10 text-center max-w-md mx-auto mt-6">
- <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl mx-auto mb-4"><i class="fa-solid fa-lock"></i></div>
- <h2 class="text-xl font-black">Candidate Authentication</h2>
- <p class="text-xs text-slate-400 mt-2 mb-6">Enter your Student ID and passkey, or launch from the MBBS Telegram Study Bot.</p>
+<section id="v-lock" class="gp rounded-2xl p-7 sm:p-10 text-center max-w-md mx-auto mt-8">
+ <div class="w-12 h-12 rounded-xl bg-[#002147]/5 border border-[#002147]/15 text-[#002147] flex items-center justify-center text-lg mx-auto mb-4"><i class="fa-solid fa-lock"></i></div>
+ <h2 class="text-xl font-bold text-slate-900">Candidate Authentication</h2>
+ <p class="text-xs text-slate-500 mt-2 mb-6">Enter your Student ID and passkey, or launch directly from the MBBS Telegram Study Bot.</p>
  <form onsubmit="manualLogin(event)" class="space-y-4 text-left">
-  <div><label class="lbl">Student ID</label><input id="g-uid" type="text" required autocomplete="username" autocapitalize="characters" placeholder="e.g. STU-101" class="w-full px-4 py-3 text-sm mono"></div>
-  <div><label class="lbl">Passkey</label><input id="g-key" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3 text-sm"></div>
-  <p id="g-err" class="hidden text-xs text-rose-400 text-center"></p>
-  <button class="btn b1 w-full !py-3.5">Enter Examination Portal</button>
+  <div><label class="lbl">Student ID</label><input id="g-uid" type="text" required autocomplete="username" autocapitalize="characters" placeholder="e.g. STU-101" class="w-full px-3.5 py-2.5 text-sm mono"></div>
+  <div><label class="lbl">Passkey</label><input id="g-key" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm"></div>
+  <p id="g-err" class="hidden text-xs text-red-600 font-medium text-center"></p>
+  <button class="btn b1 w-full !py-3">Enter Examination Portal</button>
  </form>
- <a href="https://t.me/Nothing_0786" target="_blank" class="block text-xs font-bold text-sky-400 mt-6 pt-5 border-t border-white/5">Need verification? Contact @Nothing_0786</a>
+ <a href="https://t.me/Nothing_0786" target="_blank" class="block text-xs font-semibold text-[#165494] hover:underline mt-6 pt-5 border-t border-slate-200">Need verification? Contact @Nothing_0786</a>
 </section>
 
 <!-- BROWSE -->
 <section id="v-browse" class="hidden">
- <div id="trial" class="hidden mb-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs font-semibold"><i class="fa-solid fa-hourglass-half"></i> <span id="trial-t"></span></div>
- <div class="gp rounded-3xl p-5 sm:p-7 mb-5 border-sky-500/20">
-  <span class="chip text-sky-400 bg-sky-500/10 border-sky-500/30" id="sub-badge">ANATOMY</span>
-  <h2 id="sub-title" class="text-xl font-black mt-2">Anatomy Question Bank</h2>
-  <p class="text-xs text-slate-400 mt-1">Choose a topic and difficulty, then start. Every question shows its topic and level.</p>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
-   <div class="col-span-2"><label class="lbl">Topic</label><select id="f-topic" class="w-full px-3 py-2.5 text-xs"></select></div>
-   <div><label class="lbl">Difficulty</label><select id="f-diff" class="w-full px-3 py-2.5 text-xs"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
-   <div><label class="lbl">Questions</label><select id="f-n" class="w-full px-3 py-2.5 text-xs"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+ <div id="trial" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium"><i class="fa-solid fa-hourglass-half mr-1.5"></i><span id="trial-t"></span></div>
+ <div class="gp rounded-2xl p-5 sm:p-7 mb-5">
+  <span class="chip text-[#002147] bg-[#002147]/5 border-[#002147]/20" id="sub-badge">ANATOMY</span>
+  <h2 id="sub-title" class="text-xl font-bold text-slate-900 mt-2">Anatomy Question Bank</h2>
+  <p class="text-xs text-slate-500 mt-1">Select a topic and difficulty level to begin your session.</p>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+   <div class="col-span-2"><label class="lbl">Topic</label><select id="f-topic" class="w-full px-3 py-2 text-xs font-medium"></select></div>
+   <div><label class="lbl">Difficulty</label><select id="f-diff" class="w-full px-3 py-2 text-xs font-medium"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+   <div><label class="lbl">Questions</label><select id="f-n" class="w-full px-3 py-2 text-xs font-medium"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
   </div>
-  <button onclick="startSubject()" class="btn b1 w-full sm:w-auto mt-4 !px-6"><i class="fa-solid fa-play mr-1.5"></i>Start CBT Test</button>
+  <button onclick="startSubject()" class="btn b1 w-full sm:w-auto mt-5 !px-6"><i class="fa-solid fa-play mr-1.5"></i>Start CBT Test</button>
  </div>
- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-  <div class="gp p-4 rounded-2xl border-amber-500/25"><h4 class="text-xs font-bold"><i class="fa-solid fa-fire text-amber-400"></i> Daily 10 Challenge</h4><p id="daily-lbl" class="text-[11px] text-amber-300/80 mb-2">10 mixed MCQs, new every day</p><button onclick="startDaily()" class="btn w-full bg-amber-600 hover:bg-amber-500 text-white !py-2">Launch Daily 10</button></div>
-  <div class="gp p-4 rounded-2xl border-rose-500/25"><h4 class="text-xs font-bold"><i class="fa-solid fa-bolt-lightning text-rose-400"></i> Wrong-Answers Quiz</h4><p id="mist-lbl" class="text-[11px] text-slate-400 mb-2">0 errors recorded</p><button onclick="startMistakes()" class="btn w-full bg-rose-600 hover:bg-rose-500 text-white !py-2">1-Tap Mistake Drill</button></div>
-  <div class="gp p-4 rounded-2xl border-teal-500/25"><h4 class="text-xs font-bold"><i class="fa-solid fa-brain text-teal-400"></i> Spaced Repetition</h4><p id="sr-lbl" class="text-[11px] text-teal-300/80 mb-2">0 due (1, 3, 7 days)</p><button onclick="startSR()" class="btn w-full bg-teal-600 hover:bg-teal-500 text-white !py-2">Review Due Items</button></div>
-  <div class="gp p-4 rounded-2xl border-sky-500/25"><h4 class="text-xs font-bold"><i class="fa-solid fa-sliders text-sky-400"></i> Custom Mixed Test</h4><p class="text-[11px] text-slate-400 mb-2">Pick subjects, level and length</p><button onclick="openCustom()" class="btn b1 w-full !py-2">Build Custom Test</button></div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+  <div class="gp p-4 rounded-xl flex flex-col justify-between">
+   <div>
+    <h4 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-fire text-amber-600 mr-1.5"></i>Daily 10 Challenge</h4>
+    <p id="daily-lbl" class="text-[11px] text-slate-500 mt-1 mb-3">10 mixed MCQs, refreshed daily</p>
+   </div>
+   <button onclick="startDaily()" class="btn w-full bg-amber-600 hover:bg-amber-700 text-white !py-2">Launch Daily 10</button>
+  </div>
+  <div class="gp p-4 rounded-xl flex flex-col justify-between">
+   <div>
+    <h4 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-rotate-left text-red-600 mr-1.5"></i>Wrong-Answers Quiz</h4>
+    <p id="mist-lbl" class="text-[11px] text-slate-500 mt-1 mb-3">0 errors recorded</p>
+   </div>
+   <button onclick="startMistakes()" class="btn w-full bg-red-700 hover:bg-red-800 text-white !py-2">1-Tap Mistake Drill</button>
+  </div>
+  <div class="gp p-4 rounded-xl flex flex-col justify-between">
+   <div>
+    <h4 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-brain text-teal-700 mr-1.5"></i>Spaced Repetition</h4>
+    <p id="sr-lbl" class="text-[11px] text-slate-500 mt-1 mb-3">0 due (1, 3, 7 days)</p>
+   </div>
+   <button onclick="startSR()" class="btn w-full bg-teal-700 hover:bg-teal-800 text-white !py-2">Review Due Items</button>
+  </div>
+  <div class="gp p-4 rounded-xl flex flex-col justify-between">
+   <div>
+    <h4 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-sliders text-[#165494] mr-1.5"></i>Custom Mixed Test</h4>
+    <p class="text-[11px] text-slate-500 mt-1 mb-3">Pick subjects, level and length</p>
+   </div>
+   <button onclick="openCustom()" class="btn b1 w-full !py-2">Build Custom Test</button>
+  </div>
  </div>
 </section>
 
 <!-- EXAM -->
 <section id="v-exam" class="hidden pb-24">
  <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
-  <div id="exam-main" class="lg:col-span-3 gp rounded-3xl p-4 sm:p-7">
-   <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-    <div class="min-w-0"><h2 id="ex-title" class="text-sm sm:text-base font-bold truncate">Exam</h2><span id="ex-scheme-lbl" class="mono text-[10px] text-amber-300">+4 / −1</span></div>
+  <div id="exam-main" class="lg:col-span-3 gp rounded-2xl p-4 sm:p-7">
+   <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-slate-200">
+    <div class="min-w-0">
+     <h2 id="ex-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Exam</h2>
+     <span id="ex-scheme-lbl" class="mono text-[11px] text-[#165494] font-semibold">+4 / −1 (NEET-PG)</span>
+    </div>
     <div class="flex items-center gap-2 shrink-0">
-     <button onclick="openLabs()" title="Normal Lab Values" class="btn b2 !py-2 !px-2.5"><i class="fa-solid fa-vials text-teal-400"></i></button>
-     <div class="hidden sm:flex gi px-1 py-0.5"><button onclick="fsz(-.1)" class="px-2 text-xs text-slate-400">A-</button><button onclick="fsz(.1)" class="px-2 text-xs text-slate-400">A+</button><button onclick="toggleFocus()" class="px-2 text-xs text-slate-400"><i class="fa-solid fa-expand"></i></button></div>
-     <div class="text-right"><div id="ex-tl" class="text-[9px] uppercase font-bold text-slate-400">Elapsed</div><div id="ex-t" class="mono font-bold text-amber-400">00:00</div></div>
-     <button onclick="quitExam()" class="btn bg-rose-500/10 border border-rose-500/20 text-rose-400 !py-2 !px-3">Quit</button>
+     <button onclick="openLabs()" title="Normal Lab Values" class="btn b2 !py-1.5 !px-2.5"><i class="fa-solid fa-vials text-teal-700"></i></button>
+     <div class="hidden sm:flex gi rounded-lg px-1 py-0.5"><button onclick="fsz(-.1)" class="px-2 text-xs text-slate-600 font-semibold">A-</button><button onclick="fsz(.1)" class="px-2 text-xs text-slate-600 font-semibold">A+</button><button onclick="toggleFocus()" class="px-2 text-xs text-slate-600"><i class="fa-solid fa-expand"></i></button></div>
+     <div class="text-right px-2"><div id="ex-tl" class="text-[9px] uppercase font-bold text-slate-400">Elapsed</div><div id="ex-t" class="mono font-bold text-[#002147] text-sm">00:00</div></div>
+     <button onclick="quitExam()" class="btn bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 !py-1.5 !px-3">Quit</button>
     </div>
    </div>
-   <div class="my-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-semibold">
-    <span>Q <b id="ex-i" class="text-white">1</b>/<span id="ex-n">10</span> · <i class="fa-regular fa-clock text-sky-400"></i> <span id="qt" class="mono text-sky-300">0s</span></span>
-    <div class="gi px-2 py-1 flex items-center gap-1"><button id="m-p" onclick="setMode(false)" class="px-2.5 py-1 rounded-lg font-bold">Practice</button><button id="m-e" onclick="setMode(true)" class="px-2.5 py-1 rounded-lg font-bold">Exam</button></div>
+   <div class="my-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
+    <span>Question <b id="ex-i" class="text-slate-900">1</b> of <span id="ex-n">10</span> · <i class="fa-regular fa-clock text-[#165494] ml-1"></i> <span id="qt" class="mono text-slate-700">0s</span></span>
+    <div class="gi rounded-lg p-1 flex items-center gap-1">
+     <button id="m-p" onclick="setMode(false)" class="px-2.5 py-1 rounded-md text-xs font-semibold">Practice</button>
+     <button id="m-e" onclick="setMode(true)" class="px-2.5 py-1 rounded-md text-xs font-semibold">Exam</button>
+    </div>
    </div>
-   <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden mb-4"><div id="ex-bar" class="bg-gradient-to-r from-sky-400 to-indigo-500 h-full w-0 transition-all"></div></div>
-   <div class="gi rounded-2xl p-4 sm:p-5 mb-3">
-    <div class="flex items-start justify-between gap-2 mb-3"><div id="ex-badges" class="flex flex-wrap gap-1.5"></div><button onclick="toggleFlag()" id="ex-flag" class="btn b2 !py-1.5 !px-3 shrink-0"><i class="fa-solid fa-bookmark"></i> <span id="ex-flag-l">Flag</span></button></div>
-    <p id="ex-q" class="qdyn font-semibold leading-relaxed"></p>
+   <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mb-5"><div id="ex-bar" class="bg-[#002147] h-full w-0 transition-all"></div></div>
+   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 mb-4">
+    <div class="flex items-start justify-between gap-2 mb-3">
+     <div id="ex-badges" class="flex flex-wrap gap-1.5"></div>
+     <button onclick="toggleFlag()" id="ex-flag" class="btn b2 !py-1 !px-2.5 shrink-0"><i class="fa-solid fa-bookmark mr-1"></i><span id="ex-flag-l">Flag</span></button>
+    </div>
+    <p id="ex-q" class="qdyn font-medium text-slate-900 leading-relaxed"></p>
     <div id="ex-img-wrap" class="hidden mt-4 text-center">
-     <img id="ex-img" onclick="zoomImg(this.src)" src="" alt="Clinical Image" class="max-h-64 mx-auto rounded-xl border border-white/10 cursor-zoom-in hover:opacity-90 transition">
-     <p class="text-[10px] text-slate-400 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap image to zoom</p>
+     <img id="ex-img" onclick="zoomImg(this.src)" src="" alt="Clinical Image" class="max-h-64 mx-auto rounded-lg border border-slate-300 cursor-zoom-in hover:opacity-95 transition">
+     <p class="text-[11px] text-slate-500 mt-1.5"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Tap image to zoom</p>
     </div>
    </div>
    <div class="flex items-center justify-between gap-2 mb-3">
-    <span class="text-[10px] text-slate-500 hidden sm:inline">Keys: A–D / 1–4 · ←/→ · F flag · × eliminate</span>
-    <div class="flex items-center gap-2 ml-auto"><span class="text-[10px] font-bold uppercase text-slate-400">Confidence</span>
-     <button id="c-sure" onclick="setConf('sure')" class="btn !py-1.5 !px-3 border">100% Sure</button><button id="c-guess" onclick="setConf('guess')" class="btn !py-1.5 !px-3 border">Guess</button></div>
+    <span class="text-[11px] text-slate-400 hidden sm:inline">Shortcuts: A–D / 1–4 · ←/→ · F flag · × eliminate</span>
+    <div class="flex items-center gap-2 ml-auto">
+     <span class="text-[10px] font-semibold uppercase text-slate-500">Confidence:</span>
+     <button id="c-sure" onclick="setConf('sure')" class="btn !py-1 !px-2.5 border">Sure</button>
+     <button id="c-guess" onclick="setConf('guess')" class="btn !py-1 !px-2.5 border">Guess</button>
+    </div>
    </div>
-   <div id="ex-opts" class="space-y-2.5 mb-4"></div>
-   <div id="ex-exp" class="hidden bg-emerald-950/30 border border-emerald-500/25 rounded-2xl p-4 mb-4"><div class="text-xs font-bold text-emerald-400 mb-1"><i class="fa-solid fa-circle-check"></i> Rationale</div><p id="ex-exp-t" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p></div>
-   <details class="gi rounded-2xl p-3"><summary class="text-xs font-bold text-sky-400 cursor-pointer"><i class="fa-solid fa-pen-nib"></i> Personal note</summary>
-    <textarea id="note" rows="2" placeholder="Mnemonic or clinical pearl…" class="w-full p-2.5 text-xs mt-2"></textarea>
-    <div class="flex items-center gap-2 mt-1"><button onclick="saveNote()" class="text-[11px] text-sky-400 font-bold hover:text-sky-300">Save note</button><span id="note-ok" class="hidden text-[10px] text-emerald-400 font-bold">Saved ✓</span></div>
+   <div id="ex-opts" class="space-y-2.5 mb-5"></div>
+   <div id="ex-exp" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4">
+    <div class="text-xs font-bold text-emerald-800 mb-1"><i class="fa-solid fa-circle-check mr-1"></i>Clinical Rationale</div>
+    <p id="ex-exp-t" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+   </div>
+   <details class="gi rounded-xl p-3">
+    <summary class="text-xs font-semibold text-[#165494] cursor-pointer"><i class="fa-solid fa-pen-nib mr-1"></i>Personal Note</summary>
+    <textarea id="note" rows="2" placeholder="Add a mnemonic or clinical pearl…" class="w-full p-2.5 text-xs mt-2"></textarea>
+    <div class="flex items-center gap-2 mt-1.5"><button onclick="saveNote()" class="text-[11px] text-[#002147] font-bold hover:underline">Save note</button><span id="note-ok" class="hidden text-[11px] text-emerald-700 font-semibold">Saved ✓</span></div>
    </details>
   </div>
-  <div id="exam-matrix" class="hidden lg:block gp rounded-3xl p-5 h-fit">
-   <div class="flex justify-between items-center mb-3"><h4 class="text-xs font-extrabold uppercase text-slate-300"><i class="fa-solid fa-table-cells text-sky-400"></i> Question Matrix</h4><button class="lg:hidden text-slate-400" onclick="toggleMatrix()"><i class="fa-solid fa-xmark"></i></button></div>
-   <div class="text-[11px] text-slate-400 font-semibold mb-3 pb-3 border-b border-white/5 space-y-1">
-    <div class="flex justify-between"><span>Answered</span><b id="mx-a" class="text-emerald-400">0</b></div><div class="flex justify-between"><span>Flagged</span><b id="mx-f" class="text-amber-400">0</b></div><div class="flex justify-between"><span>Unanswered</span><b id="mx-u">0</b></div></div>
+
+  <div id="exam-matrix" class="hidden lg:block gp rounded-2xl p-5 h-fit">
+   <div class="flex justify-between items-center mb-3">
+    <h4 class="text-xs font-bold uppercase tracking-wide text-slate-700"><i class="fa-solid fa-table-cells text-[#165494] mr-1.5"></i>Question Matrix</h4>
+    <button class="lg:hidden text-slate-500" onclick="toggleMatrix()"><i class="fa-solid fa-xmark"></i></button>
+   </div>
+   <div class="text-xs text-slate-600 font-medium mb-3 pb-3 border-b border-slate-200 space-y-1">
+    <div class="flex justify-between"><span>Answered</span><b id="mx-a" class="text-emerald-700">0</b></div>
+    <div class="flex justify-between"><span>Flagged</span><b id="mx-f" class="text-amber-700">0</b></div>
+    <div class="flex justify-between"><span>Unanswered</span><b id="mx-u" class="text-slate-800">0</b></div>
+   </div>
    <div id="palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto cs"></div>
    <button onclick="promptSubmit()" class="btn b3 w-full mt-4">Submit Complete Exam</button>
   </div>
  </div>
- <div id="bar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-[#050811]/95 backdrop-blur-xl border-t border-white/10 px-3 pt-2.5 flex gap-2" style="padding-bottom:max(.6rem,env(safe-area-inset-bottom))">
-  <button id="b-prev" onclick="step(-1)" class="btn b2 flex-1"><i class="fa-solid fa-arrow-left"></i> Prev</button>
-  <button onclick="toggleMatrix()" class="btn b2 lg:hidden"><i class="fa-solid fa-table-cells text-sky-400"></i> <span id="mx-badge">0/0</span></button>
-  <button id="b-next" onclick="step(1)" class="btn b1 flex-1">Next <i class="fa-solid fa-arrow-right"></i></button>
+
+ <div id="bar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 pt-2.5 flex gap-2" style="padding-bottom:max(.6rem,env(safe-area-inset-bottom))">
+  <button id="b-prev" onclick="step(-1)" class="btn b2 flex-1"><i class="fa-solid fa-arrow-left mr-1"></i>Prev</button>
+  <button onclick="toggleMatrix()" class="btn b2 lg:hidden"><i class="fa-solid fa-table-cells text-[#165494] mr-1"></i><span id="mx-badge">0/0</span></button>
+  <button id="b-next" onclick="step(1)" class="btn b1 flex-1">Next<i class="fa-solid fa-arrow-right ml-1"></i></button>
  </div>
 </section>
 
 <!-- RESULT -->
 <section id="v-result" class="hidden">
- <div class="gp rounded-3xl p-6 sm:p-9 max-w-xl mx-auto">
-  <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5"><div><h2 class="text-base font-extrabold">MBBS CBT Candidate Report</h2><p id="r-meta" class="text-[11px] text-slate-400"></p></div><button onclick="window.print()" class="no-print btn b2 !py-2"><i class="fa-solid fa-print"></i></button></div>
-  <div class="gi rounded-2xl p-4 mb-4 text-center border-amber-500/30"><div id="r-scheme-t" class="text-[10px] uppercase font-bold text-amber-400">Net Score (+4 / −1)</div><div id="r-net" class="text-3xl font-black mt-1"></div></div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
-   <div class="gi rounded-2xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-emerald-400">Correct</div><div id="r-c" class="font-black"></div></div>
-   <div class="gi rounded-2xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-rose-400">Wrong</div><div id="r-w" class="font-black"></div></div>
-   <div class="gi rounded-2xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-slate-400">Accuracy</div><div id="r-a" class="font-black text-emerald-400"></div></div>
-   <div class="gi rounded-2xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-sky-400">Lucky</div><div id="r-l" class="font-black text-amber-300"></div></div>
+ <div class="gp rounded-2xl p-6 sm:p-9 max-w-xl mx-auto">
+  <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+   <div><h2 class="text-base font-bold text-slate-900">MBBS CBT Candidate Report</h2><p id="r-meta" class="text-[11px] text-slate-500 mt-0.5"></p></div>
+   <button onclick="window.print()" class="no-print btn b2 !py-2"><i class="fa-solid fa-print"></i></button>
   </div>
-  <h4 class="text-xs font-bold uppercase text-slate-300 mb-2">Topic &amp; level breakdown</h4>
+  <div class="bg-[#002147] text-white rounded-xl p-5 mb-4 text-center">
+   <div id="r-scheme-t" class="text-[10px] uppercase tracking-wider font-semibold text-slate-300">Net Score (+4 / −1)</div>
+   <div id="r-net" class="text-3xl font-bold mt-1"></div>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+   <div class="gi rounded-xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-emerald-700">Correct</div><div id="r-c" class="font-bold text-slate-900"></div></div>
+   <div class="gi rounded-xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-red-700">Wrong</div><div id="r-w" class="font-bold text-slate-900"></div></div>
+   <div class="gi rounded-xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-slate-500">Accuracy</div><div id="r-a" class="font-bold text-emerald-700"></div></div>
+   <div class="gi rounded-xl p-3 text-center"><div class="text-[10px] uppercase font-bold text-[#165494]">Lucky</div><div id="r-l" class="font-bold text-amber-700"></div></div>
+  </div>
+  <h4 class="text-xs font-bold uppercase tracking-wide text-slate-700 mb-2">Topic &amp; level breakdown</h4>
   <div id="r-break" class="space-y-2 mb-5 text-xs"></div>
-  <div class="space-y-2 no-print"><button onclick="openReview()" class="btn w-full bg-indigo-600 hover:bg-indigo-500 text-white"><i class="fa-solid fa-list-check"></i> Full Answer Key &amp; Rationales</button><button onclick="retake()" class="btn b1 w-full">Retake (fresh shuffle)</button><button onclick="goBrowse()" class="btn b2 w-full">Back to Curriculum</button></div>
+  <div class="space-y-2 no-print">
+   <button onclick="openReview()" class="btn b1 w-full"><i class="fa-solid fa-list-check mr-1.5"></i>Full Answer Key &amp; Rationales</button>
+   <button onclick="retake()" class="btn b2 w-full">Retake (fresh shuffle)</button>
+   <button onclick="goBrowse()" class="btn b2 w-full">Back to Curriculum</button>
+  </div>
  </div>
 </section>
 </main>
 
 <!-- MODALS -->
-<div id="m-custom" class="hidden fixed inset-0 z-50 bg-black/85 flex items-end sm:items-center justify-center sm:p-4">
- <div class="gp bg-[#090d18] rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 max-h-[90vh] overflow-y-auto cs">
-  <div class="flex justify-between pb-3 border-b border-white/10 mb-4"><h3 class="text-sm font-extrabold">Custom Test Builder</h3><button onclick="$('m-custom').classList.add('hidden')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-  <label class="lbl">Subjects</label><div id="c-subs" class="grid grid-cols-2 gap-2 gi p-3 text-xs mb-4"></div>
-  <div class="grid grid-cols-2 gap-3 mb-4"><div><label class="lbl">Difficulty</label><select id="c-diff" class="w-full px-3 py-2.5 text-xs"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
-  <div><label class="lbl">Questions</label><select id="c-n" class="w-full px-3 py-2.5 text-xs"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div></div>
-  <button onclick="startCustom()" class="btn b1 w-full !py-3.5">Generate &amp; Start Mixed Test</button>
+<div id="m-custom" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4">
+ <div class="gp rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 max-h-[90vh] overflow-y-auto cs">
+  <div class="flex justify-between pb-3 border-b border-slate-200 mb-4"><h3 class="text-sm font-bold text-slate-900">Custom Test Builder</h3><button onclick="$('m-custom').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div>
+  <label class="lbl">Subjects</label><div id="c-subs" class="grid grid-cols-2 gap-2 gi rounded-xl p-3 text-xs font-medium text-slate-800 mb-4"></div>
+  <div class="grid grid-cols-2 gap-3 mb-4"><div><label class="lbl">Difficulty</label><select id="c-diff" class="w-full px-3 py-2 text-xs"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+  <div><label class="lbl">Questions</label><select id="c-n" class="w-full px-3 py-2 text-xs"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div></div>
+  <button onclick="startCustom()" class="btn b1 w-full !py-3">Generate &amp; Start Mixed Test</button>
  </div>
 </div>
 
-<div id="m-submit" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
- <div class="gp bg-[#090d18] rounded-3xl max-w-md w-full p-6 text-center"><h3 class="text-base font-extrabold">Confirm Submission</h3><p id="s-scheme-p" class="text-xs text-slate-400 mt-1 mb-4">Scored with +4 / −1.</p>
-  <div class="grid grid-cols-3 gap-2 mb-5 text-left"><div class="gi p-3"><div class="text-[10px] text-slate-400 uppercase font-bold">Answered</div><div id="s-a" class="font-bold text-emerald-400"></div></div><div class="gi p-3"><div class="text-[10px] text-slate-400 uppercase font-bold">Flagged</div><div id="s-f" class="font-bold text-amber-400"></div></div><div class="gi p-3"><div class="text-[10px] text-slate-400 uppercase font-bold">Blank</div><div id="s-b" class="font-bold text-rose-400"></div></div></div>
+<div id="m-submit" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+ <div class="gp rounded-2xl max-w-md w-full p-6 text-center">
+  <h3 class="text-base font-bold text-slate-900">Confirm Submission</h3>
+  <p id="s-scheme-p" class="text-xs text-slate-500 mt-1 mb-4">Scored with +4 / −1.</p>
+  <div class="grid grid-cols-3 gap-2 mb-5 text-left">
+   <div class="gi rounded-xl p-3"><div class="text-[10px] text-slate-500 uppercase font-bold">Answered</div><div id="s-a" class="font-bold text-emerald-700"></div></div>
+   <div class="gi rounded-xl p-3"><div class="text-[10px] text-slate-500 uppercase font-bold">Flagged</div><div id="s-f" class="font-bold text-amber-700"></div></div>
+   <div class="gi rounded-xl p-3"><div class="text-[10px] text-slate-500 uppercase font-bold">Blank</div><div id="s-b" class="font-bold text-red-700"></div></div>
+  </div>
   <div class="flex gap-3"><button onclick="$('m-submit').classList.add('hidden')" class="btn b2 w-1/2">Return</button><button onclick="$('m-submit').classList.add('hidden');finalize()" class="btn b3 w-1/2">Submit</button></div>
  </div>
 </div>
 
-<div id="sheet" class="hidden fixed inset-0 z-50 bg-black/90 flex items-end sm:items-center justify-center sm:p-4">
- <div class="gp bg-[#090d18] rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
-  <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#0c1322]"><h3 id="sheet-t" class="text-sm font-extrabold"></h3><button onclick="$('sheet').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-  <div id="sheet-b" class="p-4 sm:p-5 overflow-y-auto cs flex-1 space-y-3"></div>
+<div id="sheet" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center sm:p-4">
+ <div class="gp rounded-t-2xl sm:rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50"><h3 id="sheet-t" class="text-sm font-bold text-slate-900"></h3><button onclick="$('sheet').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="sheet-b" class="p-4 sm:p-5 overflow-y-auto cs flex-1 space-y-3 bg-white"></div>
  </div>
 </div>
 
-<div id="lightbox" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out">
- <img id="lb-img" src="" class="max-w-full max-h-[90vh] rounded-2xl border border-white/10">
+<div id="lightbox" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[60] bg-slate-950/90 flex items-center justify-center p-4 cursor-zoom-out">
+ <img id="lb-img" src="" class="max-w-full max-h-[90vh] rounded-xl bg-white p-1">
 </div>
 
 <script>
@@ -198,8 +325,8 @@ const H={apikey:KEY,Authorization:"Bearer "+KEY},$=id=>document.getElementById(i
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const shuf=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const DC={Easy:"text-emerald-300 bg-emerald-500/15 border-emerald-500/30",Medium:"text-amber-300 bg-amber-500/15 border-amber-500/30",Hard:"text-rose-300 bg-rose-500/15 border-rose-500/30"};
-const dchip=d=>d?`<span class="chip ${DC[d]||DC.Medium}">${esc(d)}</span>`:"",tchip=t=>`<span class="chip text-indigo-300 bg-indigo-500/15 border-indigo-500/30">${esc(t||"General")}</span>`;
+const DC={Easy:"text-emerald-800 bg-emerald-50 border-emerald-200",Medium:"text-amber-800 bg-amber-50 border-amber-200",Hard:"text-red-800 bg-red-50 border-red-200"};
+const dchip=d=>d?`<span class="chip ${DC[d]||DC.Medium}">${esc(d)}</span>`:"",tchip=t=>`<span class="chip text-[#002147] bg-slate-100 border-slate-300">${esc(t||"General")}</span>`;
 let subject="Anatomy",user=null,formal=false,focus=false,fs=1,scheme=LS("mbbs_scheme","neet"),SUBS=["Anatomy","Physiology","Biochemistry","Pharmacology","Pathology"],ex={},tabNB="bookmarks";
 try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch{}
 window.addEventListener("DOMContentLoaded",()=>{setScheme(scheme);fillSubjects();boot();loadSubjects()});
@@ -207,8 +334,10 @@ window.addEventListener("DOMContentLoaded",()=>{setScheme(scheme);fillSubjects()
 /* ---------- MARKING SCHEME ---------- */
 const scVals=()=>scheme==="fmge"?{pos:1,neg:0,lbl:"+1 / 0 (FMGE)"}:{pos:4,neg:1,lbl:"+4 / −1 (NEET-PG)"};
 function setScheme(s){scheme=s;SV("mbbs_scheme",s);const n=$("mk-neet"),f=$("mk-fmge");
- if(n&&f){n.className="px-2.5 py-1.5 rounded-lg font-bold border "+(s==="neet"?"bg-sky-500/20 text-sky-300 border-sky-500/30":"bg-slate-800 text-slate-400 border-white/5");
- f.className="px-2.5 py-1.5 rounded-lg font-bold border "+(s==="fmge"?"bg-emerald-500/20 text-emerald-300 border-emerald-500/30":"bg-slate-800 text-slate-400 border-white/5")}
+ if(n&&f){
+  n.className="px-2.5 py-1 rounded-md font-semibold transition "+(s==="neet"?"bg-white text-[#002147]":"bg-white/10 text-slate-200 hover:bg-white/20");
+  f.className="px-2.5 py-1 rounded-md font-semibold transition "+(s==="fmge"?"bg-white text-[#002147]":"bg-white/10 text-slate-200 hover:bg-white/20");
+ }
  if($("ex-scheme-lbl"))$("ex-scheme-lbl").textContent=scVals().lbl}
 
 /* ---------- AUTH ---------- */
@@ -227,11 +356,13 @@ async function manualLogin(e){e.preventDefault();const b=e.target.querySelector(
  b.disabled=false;b.textContent="Enter Examination Portal"}
 function login(u,save=true){user=u;if(save)SV("mbbs_student_session",u);
  ["v-lock"].forEach(i=>$(i).classList.add("hidden"));["subnav","v-browse"].forEach(i=>$(i).classList.remove("hidden"));["b-labs","b-custom","b-nb","b-stats"].forEach(i=>$(i).classList.remove("hidden"));
- $("role").textContent=u.demo?"Trial":"Verified";$("role").className="chip "+(u.demo?"text-amber-300 bg-amber-500/20 border-amber-500/30":"text-emerald-400 bg-emerald-500/20 border-emerald-500/30");$("trial").classList.toggle("hidden",!u.demo);$("trial-t").textContent="Trial account · tests limited to 10 questions"+(u.exp?" · expires "+new Date(u.exp).toLocaleDateString():"");$("ulabel").textContent=`${u.name} • ${u.uid}`;
- $("b-auth").innerHTML='<i class="fa-solid fa-power-off"></i>';$("b-auth").className="btn !px-3.5 bg-rose-600/80 text-white";
+ $("role").textContent=u.demo?"Trial":"Verified";
+ $("role").className="chip "+(u.demo?"text-amber-100 bg-amber-500/30 border-amber-300/40":"text-emerald-100 bg-emerald-500/30 border-emerald-300/40");
+ $("trial").classList.toggle("hidden",!u.demo);$("trial-t").textContent="Trial account · tests limited to 10 questions"+(u.exp?" · expires "+new Date(u.exp).toLocaleDateString():"");$("ulabel").textContent=`${u.name} • ${u.uid}`;
+ $("b-auth").innerHTML='<i class="fa-solid fa-power-off"></i>';$("b-auth").className="px-3 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition";
  counters();streakUI();switchSubject(subject);flushSubs()}
 function lock(){["v-browse","v-exam","v-result","subnav","b-labs","b-custom","b-nb","b-stats","bar"].forEach(i=>$(i).classList.add("hidden"));$("v-lock").classList.remove("hidden");
- $("role").textContent="Locked";$("role").className="chip text-slate-400 bg-slate-800 border-slate-700";$("ulabel").textContent="Candidate access required";$("b-auth").textContent="Login";$("b-auth").className="btn b1 !px-3.5"}
+ $("role").textContent="Locked";$("role").className="chip text-slate-200 bg-white/10 border-white/20";$("ulabel").textContent="Candidate access required";$("b-auth").textContent="Login";$("b-auth").className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-[#002147] hover:bg-slate-100 transition"}
 function authClick(){if(user){stopTimers();user=null;localStorage.removeItem("mbbs_student_session")}lock()}
 
 /* ---------- SUBJECTS / TOPICS ---------- */
@@ -282,39 +413,52 @@ function retake(){ex.meta.retry?ex.meta.retry():goBrowse()}
 /* ---------- TIMERS ---------- */
 function stopTimers(){clearInterval(ex.t);clearInterval(ex.qi)}
 function timers(){stopTimers();ex.t=setInterval(()=>{ex.sec++;let s=ex.sec;if(formal){$("ex-tl").textContent="Countdown";s=Math.max(0,ex.alloc-ex.sec);if(s<=0){stopTimers();finalize()}}else $("ex-tl").textContent="Elapsed";$("ex-t").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);qTimer()}
-function qTimer(){clearInterval(ex.qi);ex.qs0=Date.now();ex.qi=setInterval(()=>{const e=Math.floor((Date.now()-ex.qs0)/1000)+(ex.times[ex.cur]||0);$("qt").textContent=e+"s";$("qt").className="mono "+(e>90?"text-rose-400 font-bold":"text-sky-300")},1000)}
+function qTimer(){clearInterval(ex.qi);ex.qs0=Date.now();ex.qi=setInterval(()=>{const e=Math.floor((Date.now()-ex.qs0)/1000)+(ex.times[ex.cur]||0);$("qt").textContent=e+"s";$("qt").className="mono "+(e>90?"text-red-600 font-bold":"text-slate-700")},1000)}
 function recT(){ex.times[ex.cur]=(ex.times[ex.cur]||0)+Math.floor((Date.now()-ex.qs0)/1000)}
-function setMode(f){formal=f;$("m-p").className="px-2.5 py-1 rounded-lg font-bold "+(!f?"bg-sky-500/20 text-sky-300":"text-slate-500");$("m-e").className="px-2.5 py-1 rounded-lg font-bold "+(f?"bg-indigo-500/20 text-indigo-300":"text-slate-500");if(ex.qs){timers();render()}}
+function setMode(f){formal=f;$("m-p").className="px-2.5 py-1 rounded-md text-xs font-semibold "+(!f?"bg-[#002147] text-white":"text-slate-600 hover:text-slate-900");$("m-e").className="px-2.5 py-1 rounded-md text-xs font-semibold "+(f?"bg-[#002147] text-white":"text-slate-600 hover:text-slate-900");if(ex.qs){timers();render()}}
 
 /* ---------- RENDER ---------- */
 function render(){const q=ex.qs[ex.cur],c=ex.cur,done=c in ex.ans,ch=ex.ans[c],elim=ex.elim[c]||new Set();
  $("ex-i").textContent=c+1;$("ex-bar").style.width=(c+1)/ex.qs.length*100+"%";
- $("ex-badges").innerHTML=(q.subject?`<span class="chip text-sky-300 bg-sky-500/15 border-sky-500/30">${esc(q.subject)}</span>`:"")+tchip(q.topic)+dchip(q.diff);
+ $("ex-badges").innerHTML=(q.subject?`<span class="chip text-white bg-[#002147] border-[#002147]">${esc(q.subject)}</span>`:"")+tchip(q.topic)+dchip(q.diff);
  $("ex-q").textContent=q.question;$("ex-flag-l").textContent=ex.flag.has(c)?"Flagged":"Flag";conf(ex.conf[c]);
  $("note").value=localStorage.getItem(nk(q))||"";$("note-ok").classList.add("hidden");
  if(q.image_url){$("ex-img").src=q.image_url;$("ex-img-wrap").classList.remove("hidden")}else{$("ex-img-wrap").classList.add("hidden")}
  const box=$("ex-opts");box.innerHTML="";
  q.options.forEach((o,i)=>{const row=document.createElement("div");row.className="flex items-stretch gap-2";
-  const b=document.createElement("button");let cls="flex-1 text-left p-3.5 sm:p-4 rounded-2xl border text-sm flex items-center gap-3 transition "+(elim.has(i)?"strike ":"");
-  if(!done||formal){cls+=(formal&&o===ch)?"border-sky-500 bg-sky-500/15 text-sky-200 font-bold":"border-white/10 bg-slate-900/80 hover:border-sky-500/50 text-slate-200";b.onclick=()=>answer(c,o)}
-  else cls+=o===q.correctText?"border-emerald-500 bg-emerald-500/10 text-emerald-300 font-bold":o===ch?"border-rose-500 bg-rose-500/15 text-rose-300":"border-white/5 bg-slate-950/40 text-slate-500 opacity-50";
+  const b=document.createElement("button");let cls="flex-1 text-left p-3.5 rounded-xl border text-sm flex items-center gap-3 transition "+(elim.has(i)?"strike ":"");
+  if(!done||formal){
+   cls+=(formal&&o===ch)?"border-[#002147] bg-[#002147]/5 text-[#002147] font-semibold":"border-slate-200 bg-white hover:border-[#165494] hover:bg-slate-50 text-slate-800";
+   b.onclick=()=>answer(c,o);
+  }else{
+   cls+=o===q.correctText?"border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold":o===ch?"border-red-500 bg-red-50 text-red-900":"border-slate-200 bg-slate-50 text-slate-400";
+  }
   b.className=cls;b.oncontextmenu=e=>{e.preventDefault();toggleElim(c,i)};
-  const l=document.createElement("span");l.className="w-7 h-7 shrink-0 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold";l.textContent="ABCD"[i];
+  const l=document.createElement("span");
+  l.className="w-7 h-7 shrink-0 rounded-md flex items-center justify-center text-xs font-bold "+((!formal&&done&&o===q.correctText)?"bg-emerald-600 text-white":(!formal&&done&&o===ch)?"bg-red-600 text-white":(formal&&o===ch)?"bg-[#002147] text-white":"bg-slate-100 text-slate-600 border border-slate-200");
+  l.textContent="ABCD"[i];
   const t=document.createElement("span");t.className="flex-1";t.textContent=o;b.append(l,t);
-  if(!formal&&done&&o===q.correctText)b.insertAdjacentHTML("beforeend",'<i class="fa-solid fa-circle-check text-emerald-400"></i>');
+  if(!formal&&done&&o===q.correctText)b.insertAdjacentHTML("beforeend",'<i class="fa-solid fa-circle-check text-emerald-600"></i>');
   row.appendChild(b);
-  if(!done||formal){const x=document.createElement("button");x.type="button";x.title="Eliminate option";x.className="w-9 shrink-0 rounded-xl border border-white/10 text-xs font-bold "+(elim.has(i)?"bg-rose-500/20 text-rose-300 border-rose-500/30":"bg-slate-900/60 text-slate-500 hover:text-rose-300");x.textContent="×";x.onclick=()=>toggleElim(c,i);row.appendChild(x)}
+  if(!done||formal){
+   const x=document.createElement("button");x.type="button";x.title="Eliminate option";
+   x.className="w-9 shrink-0 rounded-xl border text-xs font-bold transition "+(elim.has(i)?"bg-red-50 text-red-700 border-red-200":"bg-white text-slate-400 border-slate-200 hover:text-red-600 hover:border-red-200");
+   x.textContent="×";x.onclick=()=>toggleElim(c,i);row.appendChild(x);
+  }
   box.appendChild(row)});
  if(!formal&&done){$("ex-exp-t").textContent=q.explanation;$("ex-exp").classList.remove("hidden")}else $("ex-exp").classList.add("hidden");
- $("b-prev").disabled=c===0;$("b-next").innerHTML=c===ex.qs.length-1?'Submit <i class="fa-solid fa-flag-checkered"></i>':'Next <i class="fa-solid fa-arrow-right"></i>'}
+ $("b-prev").disabled=c===0;$("b-next").innerHTML=c===ex.qs.length-1?'Submit<i class="fa-solid fa-flag-checkered ml-1.5"></i>':'Next<i class="fa-solid fa-arrow-right ml-1.5"></i>'}
 function toggleElim(c,i){if(!ex.elim[c])ex.elim[c]=new Set();ex.elim[c].has(i)?ex.elim[c].delete(i):ex.elim[c].add(i);render()}
 function zoomImg(src){$("lb-img").src=src;$("lightbox").classList.remove("hidden")}
 const nk=q=>`note_${user.uid}_${btoa(unescape(encodeURIComponent(q.question))).slice(0,40)}`;
-function conf(t){$("c-sure").className="btn !py-1.5 !px-3 border "+(t==="sure"?"border-emerald-500 bg-emerald-500/20 text-emerald-300":"border-white/10 text-slate-400");$("c-guess").className="btn !py-1.5 !px-3 border "+(t==="guess"?"border-amber-500 bg-amber-500/20 text-amber-300":"border-white/10 text-slate-400")}
+function conf(t){
+ $("c-sure").className="btn !py-1 !px-2.5 border "+(t==="sure"?"border-emerald-600 bg-emerald-50 text-emerald-800":"border-slate-200 bg-white text-slate-500");
+ $("c-guess").className="btn !py-1 !px-2.5 border "+(t==="guess"?"border-amber-500 bg-amber-50 text-amber-800":"border-slate-200 bg-white text-slate-500");
+}
 function setConf(t){ex.conf[ex.cur]=t;conf(t)}
 function palette(){const p=$("palette");p.innerHTML="";let a=0,f=0;
  ex.qs.forEach((_,i)=>{const b=document.createElement("button"),an=i in ex.ans,fl=ex.flag.has(i);if(an)a++;if(fl)f++;
-  b.className="h-9 rounded-lg text-xs mono font-bold border "+(fl?"bg-amber-500/20 text-amber-300 border-amber-500/40":an?"bg-emerald-500/20 text-emerald-300 border-emerald-500/40":"bg-slate-800 text-slate-400 border-white/5")+(i===ex.cur?" ring-2 ring-sky-400":"");
+  b.className="h-9 rounded-lg text-xs mono font-semibold border transition "+(fl?"bg-amber-50 text-amber-800 border-amber-300":an?"bg-emerald-50 text-emerald-800 border-emerald-300":"bg-slate-50 text-slate-600 border-slate-200")+(i===ex.cur?" ring-2 ring-[#002147]":"");
   b.textContent=i+1;b.onclick=()=>{recT();ex.cur=i;qTimer();render();palette();$("exam-matrix").classList.remove("mob-open")};p.appendChild(b)});
  $("mx-a").textContent=a;$("mx-f").textContent=f;$("mx-u").textContent=ex.qs.length-a;$("mx-badge").textContent=a+"/"+ex.qs.length}
 function toggleMatrix(){$("exam-matrix").classList.toggle("mob-open")}
@@ -325,7 +469,7 @@ function step(d){recT();const n=ex.cur+d;if(n>=0&&n<ex.qs.length){ex.cur=n;qTime
 function toggleFlag(){const c=ex.cur;if(ex.flag.has(c)){ex.flag.delete(c);rmNB("bookmarks",ex.qs[c])}else{ex.flag.add(c);addNB("bookmarks",ex.qs[c])}render();palette()}
 function saveNote(){const q=ex.qs[ex.cur],v=$("note").value.trim();v?localStorage.setItem(nk(q),v):localStorage.removeItem(nk(q));$("note-ok").classList.remove("hidden");setTimeout(()=>$("note-ok").classList.add("hidden"),1800)}
 function fsz(d){fs=Math.max(.85,Math.min(1.4,fs+d));document.documentElement.style.setProperty("--fs",fs+"rem")}
-function toggleFocus(){focus=!focus;$("hdr").classList.toggle("hidden",focus);$("exam-matrix").classList.toggle("lg:block",!focus);$("exam-main").className=(focus?"lg:col-span-4":"lg:col-span-3")+" gp rounded-3xl p-4 sm:p-7"}
+function toggleFocus(){focus=!focus;$("hdr").classList.toggle("hidden",focus);$("exam-matrix").classList.toggle("lg:block",!focus);$("exam-main").className=(focus?"lg:col-span-4":"lg:col-span-3")+" gp rounded-2xl p-4 sm:p-7"}
 function quitExam(){if(confirm("Quit this session? Progress will be lost.")){stopTimers();goBrowse()}}
 function goBrowse(){["v-exam","v-result","bar"].forEach(i=>$(i).classList.add("hidden"));$("v-browse").classList.remove("hidden");$("exam-matrix").classList.remove("mob-open");counters()}
 document.addEventListener("keydown",e=>{if(!ex.qs||$("v-exam").classList.contains("hidden")||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
@@ -337,26 +481,26 @@ document.addEventListener("keydown",e=>{if(!ex.qs||$("v-exam").classList.contain
 /* ---------- LAB VALUES ---------- */
 function openLabs(){sheet("Normal Reference Lab Values",`
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-  <div class="gi p-3.5 rounded-2xl"><h4 class="font-extrabold text-sky-400 mb-2">ABG</h4>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>pH</span><b class="mono">7.35–7.45</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>PaCO₂</span><b class="mono">35–45 mmHg</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>HCO₃⁻</span><b class="mono">22–26 mEq/L</b></div>
-   <div class="flex justify-between py-0.5"><span>PaO₂</span><b class="mono">80–100 mmHg</b></div></div>
-  <div class="gi p-3.5 rounded-2xl"><h4 class="font-extrabold text-teal-400 mb-2">Electrolytes</h4>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>Na⁺</span><b class="mono">135–145 mEq/L</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>K⁺</span><b class="mono">3.5–5.0 mEq/L</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>Cl⁻</span><b class="mono">98–106 mEq/L</b></div>
-   <div class="flex justify-between py-0.5"><span>Ca²⁺ (total)</span><b class="mono">8.5–10.5 mg/dL</b></div></div>
-  <div class="gi p-3.5 rounded-2xl"><h4 class="font-extrabold text-amber-400 mb-2">CBC</h4>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>Hb (M / F)</span><b class="mono">13–17 / 12–15 g/dL</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>WBC</span><b class="mono">4,000–11,000 /µL</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>Platelets</span><b class="mono">150k–450k /µL</b></div>
-   <div class="flex justify-between py-0.5"><span>MCV</span><b class="mono">80–100 fL</b></div></div>
-  <div class="gi p-3.5 rounded-2xl"><h4 class="font-extrabold text-indigo-400 mb-2">Renal / LFT</h4>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>Creatinine</span><b class="mono">0.6–1.2 mg/dL</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>BUN</span><b class="mono">7–20 mg/dL</b></div>
-   <div class="flex justify-between py-0.5 border-b border-white/5"><span>AST / ALT</span><b class="mono">10–40 U/L</b></div>
-   <div class="flex justify-between py-0.5"><span>Total Bilirubin</span><b class="mono">0.1–1.2 mg/dL</b></div></div>
+  <div class="gi p-3.5 rounded-xl"><h4 class="font-bold text-[#002147] mb-2">ABG</h4>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>pH</span><b class="mono">7.35–7.45</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>PaCO₂</span><b class="mono">35–45 mmHg</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>HCO₃⁻</span><b class="mono">22–26 mEq/L</b></div>
+   <div class="flex justify-between py-1"><span>PaO₂</span><b class="mono">80–100 mmHg</b></div></div>
+  <div class="gi p-3.5 rounded-xl"><h4 class="font-bold text-[#002147] mb-2">Electrolytes</h4>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>Na⁺</span><b class="mono">135–145 mEq/L</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>K⁺</span><b class="mono">3.5–5.0 mEq/L</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>Cl⁻</span><b class="mono">98–106 mEq/L</b></div>
+   <div class="flex justify-between py-1"><span>Ca²⁺ (total)</span><b class="mono">8.5–10.5 mg/dL</b></div></div>
+  <div class="gi p-3.5 rounded-xl"><h4 class="font-bold text-[#002147] mb-2">CBC</h4>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>Hb (M / F)</span><b class="mono">13–17 / 12–15 g/dL</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>WBC</span><b class="mono">4,000–11,000 /µL</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>Platelets</span><b class="mono">150k–450k /µL</b></div>
+   <div class="flex justify-between py-1"><span>MCV</span><b class="mono">80–100 fL</b></div></div>
+  <div class="gi p-3.5 rounded-xl"><h4 class="font-bold text-[#002147] mb-2">Renal / LFT</h4>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>Creatinine</span><b class="mono">0.6–1.2 mg/dL</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>BUN</span><b class="mono">7–20 mg/dL</b></div>
+   <div class="flex justify-between py-1 border-b border-slate-200"><span>AST / ALT</span><b class="mono">10–40 U/L</b></div>
+   <div class="flex justify-between py-1"><span>Total Bilirubin</span><b class="mono">0.1–1.2 mg/dL</b></div></div>
  </div>`)}
 
 /* ---------- SUBMIT / RESULT ---------- */
@@ -366,14 +510,14 @@ function finalize(){stopTimers();recT();const {pos,neg,lbl}=scVals();let c=0,w=0
  const total=ex.qs.length,net=c*pos-w*neg,acc=c+w?Math.round(c/(c+w)*100):0;
  $("r-meta").textContent=`${user.name} • ${user.uid} • ${new Date().toLocaleDateString()}`;
  $("r-scheme-t").textContent=`Net Score (${lbl})`;
- $("r-net").innerHTML=`${net} <span class="text-xs text-slate-400 font-normal">/ ${total*pos}</span>`;$("r-c").textContent=`${c} (+${c*pos})`;$("r-w").textContent=`${w}${neg?" (−"+w*neg+")":" (0)"}`;$("r-a").textContent=acc+"%";$("r-l").textContent=l;
- const row=(n,[a,b],chip)=>`<div class="gi p-2.5 rounded-xl"><div class="flex justify-between gap-2 mb-1"><span>${chip}</span><b class="mono">${a}/${b}</b></div><div class="h-1.5 bg-slate-800 rounded-full"><div class="h-full rounded-full ${a/b>=.7?"bg-emerald-500":a/b>=.4?"bg-amber-500":"bg-rose-500"}" style="width:${a/b*100}%"></div></div></div>`;
+ $("r-net").innerHTML=`${net} <span class="text-xs text-slate-300 font-normal">/ ${total*pos}</span>`;$("r-c").textContent=`${c} (+${c*pos})`;$("r-w").textContent=`${w}${neg?" (−"+w*neg+")":" (0)"}`;$("r-a").textContent=acc+"%";$("r-l").textContent=l;
+ const row=(n,[a,b],chip)=>`<div class="gi p-2.5 rounded-xl"><div class="flex justify-between gap-2 mb-1.5"><span>${chip}</span><b class="mono text-slate-800">${a}/${b}</b></div><div class="h-1.5 bg-slate-200 rounded-full"><div class="h-full rounded-full ${a/b>=.7?"bg-emerald-600":a/b>=.4?"bg-amber-500":"bg-red-600"}" style="width:${a/b*100}%"></div></div></div>`;
  $("r-break").innerHTML=Object.entries(df).map(([k,v])=>row(k,v,dchip(k)||esc(k))).join("")+Object.entries(tp).map(([k,v])=>row(k,v,tchip(k))).join("");
  pushSub({student_id:user.uid,student_name:user.name,test_title:ex.meta.title,net_score:net,max_score:total*pos,accuracy:acc,correct:c,wrong:w,lucky:l,is_demo:!!user.demo,topic_stats:tp});
  const h=LS("cbt_hist_"+user.uid,[]);h.push({test:ex.meta.title,net,acc,accuracy:acc,lucky:l,topics:tp,diffs:df,ts:new Date().toLocaleDateString()});SV("cbt_hist_"+user.uid,h);
  streakAdvance();["v-exam","bar"].forEach(i=>$(i).classList.add("hidden"));$("exam-matrix").classList.remove("mob-open");$("v-result").classList.remove("hidden");scrollTo(0,0)}
 function sheet(t,h){$("sheet-t").textContent=t;$("sheet-b").innerHTML=h;$("sheet").classList.remove("hidden")}
-function openReview(){const {pos,neg}=scVals();sheet("Answer Key & Rationales",ex.qs.map((q,i)=>{const ch=ex.ans[i],ok=ch===q.correctText;return`<div class="gi rounded-2xl p-4 space-y-2.5"><div class="flex flex-wrap justify-between gap-2"><span class="flex flex-wrap gap-1.5 items-center"><b class="mono text-xs text-slate-400">Q${i+1}</b>${tchip(q.topic)}${dchip(q.diff)}</span><span class="chip ${ok?"text-emerald-300 bg-emerald-500/20 border-emerald-500/30":i in ex.ans?"text-rose-300 bg-rose-500/20 border-rose-500/30":"text-slate-400 bg-slate-800 border-slate-700"}">${ok?"Correct +"+pos:i in ex.ans?"Wrong "+(neg?"−"+neg:"0"):"Skipped"} · ${ex.times[i]||0}s</span></div><p class="text-sm font-semibold">${esc(q.question)}</p>${q.image_url?`<img src="${esc(q.image_url)}" class="max-h-40 rounded-lg border border-white/10">`:""}${q.options.map(o=>`<div class="p-2.5 rounded-xl border text-xs ${o===q.correctText?"border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold":o===ch?"border-rose-500/50 bg-rose-500/10 text-rose-300":"border-white/5 text-slate-400"}">${esc(o)}</div>`).join("")}<div class="p-3 rounded-xl bg-slate-950 text-xs text-slate-300"><b class="text-emerald-400">Rationale:</b> ${esc(q.explanation)}</div></div>`}).join(""))}
+function openReview(){const {pos,neg}=scVals();sheet("Answer Key & Rationales",ex.qs.map((q,i)=>{const ch=ex.ans[i],ok=ch===q.correctText;return`<div class="gi rounded-xl p-4 space-y-2.5"><div class="flex flex-wrap justify-between gap-2"><span class="flex flex-wrap gap-1.5 items-center"><b class="mono text-xs text-slate-500">Q${i+1}</b>${tchip(q.topic)}${dchip(q.diff)}</span><span class="chip ${ok?"text-emerald-800 bg-emerald-50 border-emerald-200":i in ex.ans?"text-red-800 bg-red-50 border-red-200":"text-slate-600 bg-slate-100 border-slate-300"}">${ok?"Correct +"+pos:i in ex.ans?"Wrong "+(neg?"−"+neg:"0"):"Skipped"} · ${ex.times[i]||0}s</span></div><p class="text-sm font-medium text-slate-900">${esc(q.question)}</p>${q.image_url?`<img src="${esc(q.image_url)}" class="max-h-40 rounded-lg border border-slate-300">`:""}${q.options.map(o=>`<div class="p-2.5 rounded-lg border text-xs ${o===q.correctText?"border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold":o===ch?"border-red-400 bg-red-50 text-red-900":"border-slate-200 bg-white text-slate-600"}">${esc(o)}</div>`).join("")}<div class="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-700"><b class="text-emerald-800">Rationale:</b> ${esc(q.explanation)}</div></div>`}).join(""))}
 
 /* ---------- NOTEBOOK / SR ---------- */
 function addNB(t,q){const k=nbk(t),l=LS(k,[]);if(!l.some(x=>x.question===q.question)){l.push(q);SV(k,l)}}
@@ -382,7 +526,7 @@ function srSet(q,ok,only){const k="sr_"+user.uid;let l=LS(k,[]);const x=l.find(y
  if(x){if(ok){x.stage++;if(x.stage>=D.length)l=l.filter(y=>y!==x);else x.next=Date.now()+D[x.stage]*864e5}else{x.stage=0;x.next=Date.now()+864e5}}else if(!ok&&!only)l.push({q,stage:0,next:Date.now()+864e5});SV(k,l)}
 function counters(){if(!user)return;$("mist-lbl").textContent=LS(nbk("mistakes"),[]).length+" errors recorded";$("sr-lbl").textContent=LS("sr_"+user.uid,[]).filter(x=>x.next<=Date.now()).length+" due (1, 3, 7 days)"}
 function openNotebook(t){tabNB=typeof t==="string"?t:"bookmarks";const l=LS(nbk(tabNB),[]);
- sheet("Clinical Notebook",`<div class="flex gap-2"><button onclick="openNotebook('bookmarks')" class="btn flex-1 ${tabNB==="bookmarks"?"b1":"b2"}">Bookmarks</button><button onclick="openNotebook('mistakes')" class="btn flex-1 ${tabNB==="mistakes"?"b1":"b2"}">Mistakes Vault</button></div><div class="flex justify-between items-center"><span class="text-xs text-slate-400">${l.length} items</span><button onclick="practiceNB()" class="btn b1 !py-2">Practise this set</button></div>`+(l.length?l.map((q,i)=>`<div class="gi p-3 rounded-xl text-xs flex justify-between gap-3"><div><div class="flex flex-wrap gap-1.5 mb-1.5">${tchip(q.topic)}${dchip(q.diff)}</div><p class="font-bold">${esc(q.question)}</p><p class="text-emerald-400 mt-1">Ans: ${esc(q.correctText)}</p></div><button onclick="delNB(${i})" class="text-slate-500 hover:text-rose-400"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<div class="p-6 text-center text-slate-500 text-xs">Nothing saved yet.</div>'))}
+ sheet("Clinical Notebook",`<div class="flex gap-2"><button onclick="openNotebook('bookmarks')" class="btn flex-1 ${tabNB==="bookmarks"?"b1":"b2"}">Bookmarks</button><button onclick="openNotebook('mistakes')" class="btn flex-1 ${tabNB==="mistakes"?"b1":"b2"}">Mistakes Vault</button></div><div class="flex justify-between items-center"><span class="text-xs text-slate-500">${l.length} items</span><button onclick="practiceNB()" class="btn b1 !py-2">Practise this set</button></div>`+(l.length?l.map((q,i)=>`<div class="gi p-3 rounded-xl text-xs flex justify-between gap-3"><div><div class="flex flex-wrap gap-1.5 mb-1.5">${tchip(q.topic)}${dchip(q.diff)}</div><p class="font-semibold text-slate-900">${esc(q.question)}</p><p class="text-emerald-800 font-medium mt-1">Ans: ${esc(q.correctText)}</p></div><button onclick="delNB(${i})" class="text-slate-400 hover:text-red-600"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<div class="p-6 text-center text-slate-400 text-xs">Nothing saved yet.</div>'))}
 function delNB(i){const l=LS(nbk(tabNB),[]);l.splice(i,1);SV(nbk(tabNB),l);counters();openNotebook(tabNB)}
 function practiceNB(){const l=LS(nbk(tabNB),[]);if(!l.length)return alert("List is empty!");$("sheet").classList.add("hidden");run({title:"Practice: "+tabNB,topic:tabNB.toUpperCase()},l)}
 
@@ -403,10 +547,10 @@ async function openStats(){const h=await histOf(),n=h.length,acc=n?Math.round(h.
  const tp={};h.forEach(x=>Object.entries(x.topics||{}).forEach(([k,[a,b]])=>{const t=tp[k]??=[0,0];t[0]+=a;t[1]+=b}));
  const weak=Object.entries(tp).filter(([,v])=>v[1]>=3).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,8);
  const B=[["First test",n>=1,"fa-flag"],["10 tests",n>=10,"fa-medal"],["3-day streak",st>=3,"fa-fire"],["Sharpshooter 90%+",h.some(x=>(x.acc??0)>=90),"fa-bullseye"]];
- sheet("Progress & Badges",`<div class="grid grid-cols-4 gap-2 text-center">${[["Tests",n,""],["Avg acc",acc+"%","text-emerald-400"],["Net",net,"text-amber-400"],["Lucky",lucky,"text-sky-400"]].map(x=>`<div class="gi rounded-2xl p-2.5"><div class="text-[9px] font-bold text-slate-400 uppercase">${x[0]}</div><div class="font-black ${x[2]}">${x[1]}</div></div>`).join("")}</div>
- <h4 class="text-xs font-bold uppercase text-slate-300">Badges</h4><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${B.map(b=>`<div class="gi rounded-xl p-3 text-center text-[11px] font-bold ${b[1]?"text-amber-300 border-amber-500/40":"text-slate-600"}"><i class="fa-solid ${b[2]} text-lg block mb-1"></i>${b[0]}</div>`).join("")}</div>
- <h4 class="text-xs font-bold uppercase text-slate-300">Weakest topics first</h4>${weak.length?weak.map(([k,v])=>{const p=Math.round(v[0]/v[1]*100);return`<div class="gi p-2.5 rounded-xl text-xs"><div class="flex justify-between mb-1"><span>${esc(k)}</span><b class="mono">${p}% (${v[0]}/${v[1]})</b></div><div class="h-1.5 bg-slate-800 rounded-full"><div class="h-full rounded-full ${p>=70?"bg-emerald-500":p>=40?"bg-amber-500":"bg-rose-500"}" style="width:${p}%"></div></div></div>`}).join(""):'<p class="text-xs text-slate-500">Take a few tests to see your weak topics.</p>'}
- <h4 class="text-xs font-bold uppercase text-slate-300">Recent tests</h4>${h.slice(-6).reverse().map(x=>`<div class="gi p-2.5 rounded-xl flex justify-between text-xs"><span class="truncate mr-2">${esc(x.test)} <span class="text-slate-500">${esc(x.ts||x.timestamp||"")}</span></span><b class="mono text-emerald-400">${x.acc??x.accuracy}%</b></div>`).join("")||'<p class="text-xs text-slate-500">No tests yet.</p>'}`)}
+ sheet("Progress & Badges",`<div class="grid grid-cols-4 gap-2 text-center">${[["Tests",n,"text-slate-900"],["Avg acc",acc+"%","text-emerald-700"],["Net",net,"text-[#002147]"],["Lucky",lucky,"text-amber-700"]].map(x=>`<div class="gi rounded-xl p-2.5"><div class="text-[9px] font-bold text-slate-500 uppercase">${x[0]}</div><div class="font-bold ${x[2]}">${x[1]}</div></div>`).join("")}</div>
+ <h4 class="text-xs font-bold uppercase text-slate-700">Badges</h4><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${B.map(b=>`<div class="gi rounded-xl p-3 text-center text-[11px] font-semibold ${b[1]?"text-amber-800 border-amber-300 bg-amber-50":"text-slate-400"}"><i class="fa-solid ${b[2]} text-lg block mb-1"></i>${b[0]}</div>`).join("")}</div>
+ <h4 class="text-xs font-bold uppercase text-slate-700">Weakest topics first</h4>${weak.length?weak.map(([k,v])=>{const p=Math.round(v[0]/v[1]*100);return`<div class="gi p-2.5 rounded-xl text-xs"><div class="flex justify-between mb-1"><span class="text-slate-800 font-medium">${esc(k)}</span><b class="mono">${p}% (${v[0]}/${v[1]})</b></div><div class="h-1.5 bg-slate-200 rounded-full"><div class="h-full rounded-full ${p>=70?"bg-emerald-600":p>=40?"bg-amber-500":"bg-red-600"}" style="width:${p}%"></div></div></div>`}).join(""):'<p class="text-xs text-slate-500">Take a few tests to see your weak topics.</p>'}
+ <h4 class="text-xs font-bold uppercase text-slate-700">Recent tests</h4>${h.slice(-6).reverse().map(x=>`<div class="gi p-2.5 rounded-xl flex justify-between text-xs"><span class="truncate mr-2 text-slate-800">${esc(x.test)} <span class="text-slate-400">${esc(x.ts||x.timestamp||"")}</span></span><b class="mono text-emerald-700">${x.acc??x.accuracy}%</b></div>`).join("")||'<p class="text-xs text-slate-500">No tests yet.</p>'}`)}
 </script>
 </body>
 </html>
