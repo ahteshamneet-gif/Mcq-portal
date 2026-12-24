@@ -147,12 +147,10 @@
             <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-microscope text-[#165494] mr-1.5"></i>AI Research &amp; Validated JSON Importer</h2>
             <p class="text-xs text-slate-500">All 20 FMGE subjects supported. Nothing writes to Supabase until you click <b>Confirm Import</b>.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <label class="btn b2 sm cursor-pointer">
-              <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON File
-              <input id="json-file" type="file" accept=".json,application/json" hidden>
-            </label>
-          </div>
+          <label class="btn b2 sm cursor-pointer">
+            <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON File
+            <input id="json-file" type="file" accept=".json,application/json" hidden>
+          </label>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
@@ -236,13 +234,12 @@
 
     <!-- 3. QUESTION BANK -->
     <section id="tab-bank" class="sec">
-      <!-- Filter Bar -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3 text-xs">
         <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject</label><select id="bk-subject" class="w-full px-2.5 py-2 font-semibold"></select></div>
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic</label><input id="bk-topic" type="text" placeholder="Any topic" class="w-full px-2.5 py-2"></div>
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subtopic</label><input id="bk-subtopic" type="text" placeholder="Any subtopic" class="w-full px-2.5 py-2"></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Q Type</label><select id="bk-type" class="w-full px-2.5 py-2 font-semibold"><option value="">All types</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Q Type</label><select id="bk-type" class="w-full px-2.5 py-2 font-semibold"></select></div>
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty</label><select id="bk-diff" class="w-full px-2.5 py-2 font-semibold"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search</label><input id="bk-search" type="text" placeholder="Question text…" class="w-full px-2.5 py-2"></div>
         </div>
@@ -260,7 +257,6 @@
         </div>
       </div>
 
-      <!-- Bank Counts & Distribution -->
       <div id="bk-stats" class="grid grid-cols-2 md:grid-cols-6 gap-2 text-xs"></div>
 
       <p id="bk-info" class="text-xs text-slate-500 px-1">Click Load Bank to fetch questions.</p>
@@ -412,12 +408,12 @@
         <h2 class="text-sm font-bold text-slate-900">Edit Question</h2>
         <p id="ed-id-lbl" class="text-[10px] text-slate-500 mono"></p>
       </div>
-      <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" onclick="document.getElementById('edit-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="p-5 overflow-y-auto cs space-y-3 text-xs flex-1">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject *</label><select id="ed-subject" class="w-full px-3 py-2 font-semibold"></select></div>
-        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question Type *</label><select id="ed-type" class="w-full px-3 py-2 font-semibold"></select></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question Type</label><select id="ed-type" class="w-full px-3 py-2 font-semibold"></select></div>
         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic *</label><input id="ed-topic" type="text" class="w-full px-3 py-2"></div>
         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subtopic *</label><input id="ed-subtopic" type="text" class="w-full px-3 py-2"></div>
         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty *</label><select id="ed-diff" class="w-full px-3 py-2 font-semibold"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
@@ -436,13 +432,49 @@
         <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Image Hint (Admin-only)</label><input id="ed-img-hint" type="text" placeholder="Describe ECG/X-ray to attach" class="w-full px-3 py-2"></div>
       </div>
       <div id="ed-img-prev-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
-        <img id="ed-img-prev" src="" alt="Preview" class="max-h-40 mx-auto rounded-lg">
+        <img id="ed-img-prev" src="" alt="Preview" class="max-h-40 mx-auto rounded-lg" onerror="this.style.display='none';document.getElementById('ed-img-err').classList.remove('hidden')" onload="this.style.display='block';document.getElementById('ed-img-err').classList.add('hidden')">
+        <p id="ed-img-err" class="hidden text-[11px] text-amber-700 font-medium py-1">Could not load image preview. Check URL.</p>
       </div>
       <p id="ed-err" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5 font-medium"></p>
     </div>
     <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 bg-slate-50">
-      <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="btn b2 sm">Cancel</button>
-      <button id="ed-save-btn" class="btn b1 sm" data-act="saveEditModal"><i class="fa-solid fa-floppy-disk mr-1"></i>Save Changes (Update Row)</button>
+      <button type="button" onclick="document.getElementById('edit-modal').classList.add('hidden')" class="btn b2 sm">Cancel</button>
+      <button type="button" id="ed-save-btn" class="btn b1 sm" data-act="saveEditModal"><i class="fa-solid fa-floppy-disk mr-1"></i>Save Changes (Update Row)</button>
+    </div>
+  </div>
+</div>
+
+<!-- BULK ASSIGN MODAL -->
+<div id="bulk-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md shadow-2xl overflow-hidden">
+    <div class="flex justify-between items-center px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+      <div>
+        <h2 class="text-sm font-bold text-slate-900">Bulk Assign Subject / Topic / Subtopic</h2>
+        <p class="text-[11px] text-slate-500">Applying to <b id="ba-count">0</b> selected row(s). Leave a field empty to keep existing value.</p>
+      </div>
+      <button type="button" onclick="document.getElementById('bulk-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-5 space-y-3 text-xs">
+      <div>
+        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject (optional)</label>
+        <select id="ba-subject" class="w-full px-3 py-2 font-semibold"></select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic (optional)</label>
+        <input id="ba-topic" type="text" placeholder="Leave blank to keep existing topic" class="w-full px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subtopic (optional)</label>
+        <input id="ba-subtopic" type="text" placeholder="Leave blank to keep existing subtopic" class="w-full px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Q Type (optional)</label>
+        <select id="ba-type" class="w-full px-3 py-2 font-semibold"></select>
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 bg-slate-50">
+      <button type="button" onclick="document.getElementById('bulk-modal').classList.add('hidden')" class="btn b2 sm">Cancel</button>
+      <button type="button" id="ba-save-btn" class="btn b1 sm" data-act="saveBulkAssign"><i class="fa-solid fa-check mr-1"></i>Apply to Selected</button>
     </div>
   </div>
 </div>
@@ -482,6 +514,12 @@ const Q_TYPES = [
   "Image-Based Prompt (IBQ)"
 ];
 const DIFFS = ["Easy", "Medium", "Hard"];
+const GENERIC_TOPIC_RE = /^(|general|general\s+\w+|upper\s+limb|lower\s+limb|misc|miscellaneous|other|others|uncategorized|none|n\/?a)$/i;
+function isGenericTopic(r) {
+  const t = String(r.topic || "").trim();
+  const st = String(r.subtopic || r.sub_topic || "").trim();
+  return GENERIC_TOPIC_RE.test(t) || GENERIC_TOPIC_RE.test(st);
+}
 
 const DEF = { url:"https://iafqcssktvejitssqawi.supabase.co/rest/v1", anon:"sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C", model:"gemini-3.8-flash", tq:"questions", ts:"submissions" };
 const store = { get(k, d=""){ try{ return localStorage.getItem(k) ?? d; }catch{ return d; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch{} } };
@@ -557,14 +595,18 @@ function rowCorrectIdx(r) {
   }
   return 0;
 }
-function validateQuestion(q) {
+function validateQuestion(q, allowBlankType=false) {
   const errs = [];
   if (!SUBJECTS.includes(q.subject)) errs.push(`Invalid subject "${q.subject || ""}"`);
   const tp = String(q.topic || "").trim();
   const st = String(q.subtopic || "").trim();
   if (!tp || tp.toLowerCase() === "general") errs.push('Topic required (cannot be "General")');
   if (!st || st.toLowerCase() === "general") errs.push('Subtopic required (cannot be "General")');
-  if (!Q_TYPES.includes(q.q_type)) errs.push(`Invalid q_type "${q.q_type || ""}"`);
+  if (q.q_type) {
+    if (!Q_TYPES.includes(q.q_type)) errs.push(`Invalid q_type "${q.q_type}"`);
+  } else if (!allowBlankType) {
+    errs.push("Question type required");
+  }
   if (!DIFFS.includes(q.difficulty)) errs.push(`Invalid difficulty "${q.difficulty || ""}"`);
   if (!String(q.question || "").trim() || String(q.question).trim().length < 5) errs.push("Question text too short");
   const opts = Array.isArray(q.options) ? q.options : [];
@@ -602,9 +644,12 @@ function fillSubjects() {
   $("sel-subject").innerHTML = opts;
   $("ed-subject").innerHTML = opts;
   $("bk-subject").innerHTML = '<option value="">All subjects</option>' + opts;
+  $("ba-subject").innerHTML = '<option value="">— Keep existing subject —</option>' + opts;
+
   const qtypeOpts = Q_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-  $("ed-type").innerHTML = qtypeOpts;
-  $("bk-type").innerHTML = '<option value="">All types</option>' + qtypeOpts;
+  $("ed-type").innerHTML = '<option value="">— Not set (leave blank) —</option>' + qtypeOpts;
+  $("bk-type").innerHTML = '<option value="">All types</option><option value="__BLANK__">(Blank / Not set)</option>' + qtypeOpts;
+  $("ba-type").innerHTML = '<option value="">— Keep existing type —</option>' + qtypeOpts;
 }
 function renderSubjects() {
   $("subject-list").innerHTML = subjects.map((s, i) => `
@@ -702,7 +747,7 @@ function normalize(q, sources=[]) {
     subject: String(q.subject || $("sel-subject").value).trim(),
     topic: String(q.topic || $("txt-topic").value || "").trim(),
     subtopic: String(q.subtopic || q.sub_topic || $("txt-subtopic").value || "").trim(),
-    q_type: Q_TYPES.includes(q.q_type) ? q.q_type : Q_TYPES[0],
+    q_type: Q_TYPES.includes(q.q_type) ? q.q_type : "",
     difficulty: fixDiff(q.difficulty) || $("sel-diff").value,
     image_url: String(q.image_url || "").trim(),
     image_hint: String(q.image_hint || "").trim(),
@@ -720,14 +765,14 @@ function renderStage() {
     const k = keyQ(q);
     const dup = seen.has(k) || bankKeys.has(k);
     seen.add(k);
-    const errs = validateQuestion(q);
+    const errs = validateQuestion(q, false);
     if (dup) dupCount++;
     if (errs.length) errCount++; else validCount++;
 
     const subOpts = subjects.map(x => `<option value="${esc(x)}" ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("");
-    const typeOpts = Q_TYPES.map(x => `<option value="${esc(x)}" ${x===q.q_type?"selected":""}>${esc(x)}</option>`).join("");
+    const typeOpts = '<option value="">— Select Q Type —</option>' + Q_TYPES.map(x => `<option value="${esc(x)}" ${x===q.q_type?"selected":""}>${esc(x)}</option>`).join("");
     const srcHtml = (q.sources && q.sources.length) ? `<div class="text-[10px] text-[#165494] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1"><i class="fa-brands fa-google mr-1"></i><b>Sources:</b> ${q.sources.map(esc).join(" • ")}</div>` : "";
-    const imgPrev = q.image_url ? `<img src="${esc(q.image_url)}" alt="preview" class="max-h-28 rounded-lg border border-slate-200 mt-1">` : "";
+    const imgPrev = q.image_url ? `<img src="${esc(q.image_url)}" alt="preview" class="max-h-28 rounded-lg border border-slate-200 mt-1" onerror="this.style.display='none'">` : "";
 
     return `
       <div class="border border-slate-200 bg-slate-50 rounded-xl p-4 space-y-2.5 text-xs ${errs.length?"err-row":dup?"dup":""}">
@@ -772,7 +817,7 @@ $("q-list").addEventListener("input", e => {
 $("q-list").addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.f === "correct") { staged[+t.dataset.i].correct = +t.dataset.j; renderStage(); }
-  else if (["subject","q_type","difficulty"].includes(t.dataset.f)) renderStage();
+  else if (["subject","q_type","difficulty","image_url"].includes(t.dataset.f)) renderStage();
 });
 
 function previewPastedJson() {
@@ -851,7 +896,7 @@ function toDbPayload(q) {
     topic: q.topic,
     subtopic: q.subtopic,
     sub_topic: q.subtopic,
-    q_type: q.q_type,
+    q_type: q.q_type || "",
     difficulty: q.difficulty,
     question: q.question,
     options: q.options,
@@ -872,7 +917,7 @@ async function save() {
   const b = $("save"); b.disabled = true;
 
   for (const q of staged) {
-    const errs = validateQuestion(q);
+    const errs = validateQuestion(q, false);
     if (errs.length) { skipped++; continue; }
     const k = keyQ(q);
     if (mode === "insert" && seen.has(k)) { skipped++; continue; }
@@ -904,7 +949,7 @@ async function save() {
   }
 }
 
-/* ========== QUESTION BANK & FULL EDIT ========== */
+/* ========== QUESTION BANK, FULL EDIT & BULK ASSIGN ========== */
 async function loadBank() {
   const sub = $("bk-subject").value;
   let path = cfg().tq + "?select=*&limit=1000";
@@ -925,9 +970,10 @@ function getFilteredBank() {
   const df = $("bk-diff").value;
   return bankRows.filter(r => {
     if (q && !String(r.question || "").toLowerCase().includes(q)) return false;
-    if (tp && !String(r.topic || r.sub_topic || "").toLowerCase().includes(tp)) return false;
+    if (tp && !String(r.topic || "").toLowerCase().includes(tp)) return false;
     if (st && !String(r.subtopic || r.sub_topic || "").toLowerCase().includes(st)) return false;
-    if (qt && String(r.q_type || "") !== qt) return false;
+    if (qt === "__BLANK__" && String(r.q_type || "").trim() !== "") return false;
+    if (qt && qt !== "__BLANK__" && String(r.q_type || "") !== qt) return false;
     if (df && String(r.difficulty || "") !== df) return false;
     return true;
   });
@@ -937,10 +983,7 @@ function renderBank() {
   const rows = getFilteredBank();
   $("bk-info").textContent = `Showing ${rows.length} of ${bankRows.length} loaded questions.`;
 
-  const generic = bankRows.filter(r => {
-    const t = String(r.topic || r.subtopic || r.sub_topic || "").trim().toLowerCase();
-    return !t || t === "general";
-  }).length;
+  const generic = bankRows.filter(isGenericTopic).length;
   const ansDist = { A:0, B:0, C:0, D:0 };
   bankRows.forEach(r => { const l = "ABCD"[rowCorrectIdx(r)] || "A"; ansDist[l]++; });
   $("bk-stats").innerHTML = `
@@ -955,12 +998,16 @@ function renderBank() {
   $("bk-rows").innerHTML = rows.map((r, i) => {
     const ai = rowCorrectIdx(r);
     const hasImg = !!(r.image_url && String(r.image_url).trim());
+    const genFlag = isGenericTopic(r);
     return `<tr>
       <td class="p-3"><input type="checkbox" class="bk-chk accent-[#002147]" data-id="${esc(r.id)}"></td>
       <td class="p-3 mono text-slate-400">${i+1}</td>
       <td class="p-3 font-medium text-slate-900 max-w-sm">${hasImg ? '<i class="fa-regular fa-image text-[#165494] mr-1" title="Has image"></i>' : ''}${esc(String(r.question||"").slice(0,180))}</td>
       <td class="p-3">${esc(r.subject||"")}</td>
-      <td class="p-3 text-slate-500"><div>${esc(r.topic || r.sub_topic || "")}</div><div class="text-[10px] text-slate-400">${esc(r.subtopic || "")}</div></td>
+      <td class="p-3 text-slate-500">
+        <div class="${genFlag?"text-amber-700 font-semibold":""}">${esc(r.topic || "–")}</div>
+        <div class="text-[10px] text-slate-400">${esc(r.subtopic || r.sub_topic || "")}</div>
+      </td>
       <td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-200">${esc(r.q_type || "–")}</span></td>
       <td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-300">${esc(r.difficulty||"")}</span></td>
       <td class="p-3 mono font-bold text-emerald-700">${"ABCD"[ai]||"A"}</td>
@@ -988,8 +1035,8 @@ function openEditModal(id) {
   editingId = r.id;
   $("ed-id-lbl").textContent = "Row ID: " + r.id;
   $("ed-subject").value = SUBJECTS.includes(r.subject) ? r.subject : SUBJECTS[0];
-  $("ed-type").value = Q_TYPES.includes(r.q_type) ? r.q_type : Q_TYPES[0];
-  $("ed-topic").value = r.topic || r.sub_topic || "";
+  $("ed-type").value = Q_TYPES.includes(r.q_type) ? r.q_type : "";
+  $("ed-topic").value = r.topic || "";
   $("ed-subtopic").value = r.subtopic || r.sub_topic || "";
   $("ed-diff").value = DIFFS.includes(r.difficulty) ? r.difficulty : "Medium";
   $("ed-question").value = r.question || "";
@@ -1008,7 +1055,8 @@ function openEditModal(id) {
 function updateEditImgPrev() {
   const u = $("ed-img-url").value.trim();
   $("ed-img-prev-wrap").classList.toggle("hidden", !u);
-  if (u) $("ed-img-prev").src = u;
+  $("ed-img-err").classList.add("hidden");
+  if (u) { $("ed-img-prev").style.display = "block"; $("ed-img-prev").src = u; }
 }
 $("ed-img-url").addEventListener("input", updateEditImgPrev);
 
@@ -1027,7 +1075,7 @@ async function saveEditModal() {
     image_url: $("ed-img-url").value.trim(),
     image_hint: $("ed-img-hint").value.trim()
   };
-  const errs = validateQuestion(q);
+  const errs = validateQuestion(q, true);
   if (errs.length) {
     $("ed-err").textContent = errs.join(" • ");
     $("ed-err").classList.remove("hidden");
@@ -1057,24 +1105,47 @@ async function delBank(id) {
   try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"DELETE" }); bankRows = bankRows.filter(r => String(r.id) !== String(id)); renderBank(); toast("Deleted"); } catch (e) { toast(e.message); }
 }
 
-async function bulkBankAssign() {
-  const ids = getSelectedBankIds(); if (!ids.length) return;
-  const sub = await dialog("Bulk Assign Subject", "Enter exact subject name from master list:", true, SUBJECTS[0]);
-  if (!sub || !SUBJECTS.includes(sub.trim())) return toast("Invalid subject name.");
-  const tp = await dialog("Bulk Assign Topic", "Topic name (required, not General):", true, "");
-  if (!tp || tp.trim().toLowerCase() === "general") return toast("Valid topic required.");
-  const st = await dialog("Bulk Assign Subtopic", "Subtopic name (required, not General):", true, "");
-  if (!st || st.trim().toLowerCase() === "general") return toast("Valid subtopic required.");
+function bulkBankAssign() {
+  const ids = getSelectedBankIds();
+  if (!ids.length) return toast("Select at least one question first.");
+  $("ba-count").textContent = ids.length;
+  $("ba-subject").value = "";
+  $("ba-topic").value = "";
+  $("ba-subtopic").value = "";
+  $("ba-type").value = "";
+  $("bulk-modal").classList.remove("hidden");
+}
+
+async function saveBulkAssign() {
+  const ids = getSelectedBankIds();
+  if (!ids.length) return;
+  const sub = $("ba-subject").value;
+  const tp = $("ba-topic").value.trim();
+  const st = $("ba-subtopic").value.trim();
+  const qt = $("ba-type").value;
+
+  const patch = {};
+  if (sub) patch.subject = sub;
+  if (tp) patch.topic = tp;
+  if (st) { patch.subtopic = st; patch.sub_topic = st; }
+  if (qt) patch.q_type = qt;
+
+  if (!Object.keys(patch).length) return toast("Fill at least one field to update.");
+
+  const btn = $("ba-save-btn"); btn.disabled = true;
   try {
     for (const id of ids) {
       await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), {
-        method: "PATCH", headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ subject: sub.trim(), topic: tp.trim(), subtopic: st.trim(), sub_topic: st.trim() })
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify(patch)
       });
     }
+    $("bulk-modal").classList.add("hidden");
     toast(`Updated ${ids.length} question(s).`);
     await loadBank();
   } catch (e) { toast(e.message); }
+  finally { btn.disabled = false; }
 }
 
 async function bulkBankDelete() {
@@ -1145,7 +1216,6 @@ async function loadReports() {
     </div>`).join("") : '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">No open error reports.</div>';
 }
 
-/* ========== 7. SCORING BUG FIX (Never below 0 in +1/0 mode) ========== */
 const clampScore = n => Math.max(0, Number(n) || 0);
 const auditMap = r => [
   r.student_name || "Anonymous",
@@ -1217,13 +1287,13 @@ async function delStu(id) {
   }
 }
 
-/* ========== 5. LOSSLESS EXPORT (ALL FIELDS) ========== */
+/* ========== LOSSLESS EXPORT (ALL FIELDS) ========== */
 function exportObject(r) {
   const opts = Array.isArray(r.options) ? r.options : [r.option_a||"", r.option_b||"", r.option_c||"", r.option_d||""];
   return {
     id: r.id ?? "",
     subject: r.subject ?? "",
-    topic: r.topic || r.sub_topic || "",
+    topic: r.topic ?? "",
     subtopic: r.subtopic || r.sub_topic || "",
     q_type: r.q_type ?? "",
     difficulty: r.difficulty ?? "",
@@ -1258,7 +1328,7 @@ notify pgrst, 'reload schema';`;
 
 const actions = {
   refreshDash, extract, save, loadBank, loadAudits, loadReports, loadStudents, saveSettings, testConn, clearPdf, generateMcqs,
-  previewPastedJson, saveEditModal, bulkBankAssign, bulkBankDelete,
+  previewPastedJson, saveEditModal, bulkBankAssign, saveBulkAssign, bulkBankDelete,
   addStudent: () => addStu(false),
   addDemo: () => addStu(true),
   copySql: async () => { try { await navigator.clipboard.writeText(SETUP_SQL); toast("SQL copied"); } catch { $("sql").select(); } },
@@ -1281,7 +1351,7 @@ const actions = {
     staged.forEach(q => q.difficulty = df); renderStage(); toast(`All set to ${df}`);
   },
   addBlank() {
-    staged.push({ id:null, question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, topic:$("txt-topic").value.trim(), subtopic:$("txt-subtopic").value.trim(), q_type:Q_TYPES[0], difficulty:$("sel-diff").value, image_url:"", image_hint:"", sources:[] });
+    staged.push({ id:null, question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, topic:$("txt-topic").value.trim(), subtopic:$("txt-subtopic").value.trim(), q_type:"", difficulty:$("sel-diff").value, image_url:"", image_hint:"", sources:[] });
     renderStage();
   },
   clearStage: async () => { if (await dialog("Clear staged", "Discard all staged questions?")) { staged = []; renderStage(); } },
