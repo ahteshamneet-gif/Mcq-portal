@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#002147">
-<title>MBBS Admin Command Center — AI Research Edition</title>
+<title>MBBS Admin Command Center — FMGE Edition</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -23,7 +23,8 @@
   .sec{display:none}
   .sec.on{display:flex;flex-direction:column;gap:16px}
   .dup{border-color:#f59e0b!important;background:#fffbeb!important}
-  input[type=text],input[type=password],input[type=number],select,textarea{background:#fff;border:1px solid #cbd5e1;color:#0f172a;border-radius:.75rem;outline:0;transition:border-color .15s}
+  .err-row{border-color:#fca5a5!important;background:#fef2f2!important}
+  input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{background:#fff;border:1px solid #cbd5e1;color:#0f172a;border-radius:.75rem;outline:0;transition:border-color .15s}
   input:focus,select:focus,textarea:focus{border-color:#165494;box-shadow:0 0 0 3px rgba(22,84,148,.1)}
   .btn{border-radius:.75rem;padding:.55rem 1rem;font-size:.75rem;font-weight:700;transition:all .15s;cursor:pointer}
   .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -34,7 +35,7 @@
   .ba{background:#d97706;color:#fff}.ba:hover{background:#b45309}
   .sm{padding:.35rem .65rem;font-size:.7rem;border-radius:.5rem}
   #log,#status{display:none;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:.75rem;white-space:pre-wrap;font-size:.75rem;line-height:1.5}
-  .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#002147;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:60;font-size:.75rem;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:92vw}
+  .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#002147;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:70;font-size:.75rem;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.2);max-width:92vw}
   @media(min-width:768px){.toast{bottom:20px}}
 </style>
 </head>
@@ -47,12 +48,12 @@
       <div class="w-9 h-9 rounded-xl bg-[#002147] text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
       <div>
         <div class="text-sm font-bold text-slate-900 leading-none">MBBS Admin</div>
-        <div class="text-[10px] font-semibold text-[#165494] mt-1">AI Research Center</div>
+        <div class="text-[10px] font-semibold text-[#165494] mt-1">FMGE Command Center</div>
       </div>
     </div>
     <nav class="p-3 space-y-1 text-xs font-semibold" id="side-nav">
       <button data-tab="dash" class="side-on w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-chart-simple w-4"></i>Dashboard</button>
-      <button data-tab="importer" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-wand-magic-sparkles w-4"></i>AI Research &amp; Import</button>
+      <button data-tab="importer" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-wand-magic-sparkles w-4"></i>AI &amp; JSON Importer</button>
       <button data-tab="bank" class="side-off w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition">
         <span class="flex items-center gap-3"><i class="fa-solid fa-database w-4"></i>Question Bank</span>
         <span id="side-q-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold mono">–</span>
@@ -96,7 +97,7 @@
   <header class="hidden md:flex h-16 bg-white border-b border-slate-200 px-6 items-center justify-between shrink-0">
     <div class="text-sm font-bold text-slate-900" id="desk-title">Dashboard</div>
     <div class="flex items-center gap-2">
-      <button data-tab="importer" class="btn b1"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Research &amp; Generate</button>
+      <button data-tab="importer" class="btn b1"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Research &amp; Import</button>
       <button data-tab="students" class="btn b2"><i class="fa-solid fa-bolt mr-1 text-amber-600"></i>New Trial ID</button>
     </div>
   </header>
@@ -138,36 +139,39 @@
       </div>
     </section>
 
-    <!-- 2. AI RESEARCH & IMPORTER -->
+    <!-- 2. AI RESEARCH & JSON IMPORTER -->
     <section id="tab-importer" class="sec">
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-microscope text-[#165494] mr-1.5"></i>AI Research &amp; Multi-Type Generator</h2>
-            <p class="text-xs text-slate-500">Researches guidelines via Google Search grounding and generates tagged FMGE MCQs.</p>
+            <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-microscope text-[#165494] mr-1.5"></i>AI Research &amp; Validated JSON Importer</h2>
+            <p class="text-xs text-slate-500">All 20 FMGE subjects supported. Nothing writes to Supabase until you click <b>Confirm Import</b>.</p>
           </div>
-          <label class="btn b2 sm cursor-pointer">
-            <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON
-            <input id="json-file" type="file" accept=".json,application/json" hidden>
-          </label>
+          <div class="flex flex-wrap gap-2">
+            <label class="btn b2 sm cursor-pointer">
+              <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON File
+              <input id="json-file" type="file" accept=".json,application/json" hidden>
+            </label>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Target Subject</label><select id="sel-subject" class="w-full px-3 py-2.5 font-semibold"></select></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Sub-topic</label><input id="txt-subtopic" type="text" placeholder="e.g. Lower Limb" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Topic</label><input id="txt-topic" type="text" placeholder="e.g. Upper Limb" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Subtopic</label><input id="txt-subtopic" type="text" placeholder="e.g. Brachial Plexus" class="w-full px-3 py-2.5"></div>
           <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Difficulty</label><select id="sel-diff" class="w-full px-3 py-2.5 font-semibold"><option>Medium</option><option>Easy</option><option>Hard</option></select></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-          <div class="md:col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic to Research</label><input id="gen-topic" type="text" placeholder="e.g. Brachial plexus, Nephrotic syndrome, Beta-blocker toxicity" class="w-full px-3 py-2.5"></div>
+          <div class="md:col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic to Research (Gemini)</label><input id="gen-topic" type="text" placeholder="e.g. Nephrotic Syndrome, Beta-blocker toxicity" class="w-full px-3 py-2.5"></div>
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question Type</label>
             <select id="gen-type" class="w-full px-3 py-2.5 font-semibold">
               <option value="Auto-Mix">Auto-Mix (All Types)</option>
-              <option value="Clinical Case">Clinical Case / Vignette</option>
-              <option value="One-Liner">One-Liner / Direct Recall</option>
-              <option value="EXCEPT">EXCEPT / Negative</option>
-              <option value="Image-Based">Image-Based Prompt (IBQ)</option>
+              <option value="Clinical Case / Vignette">Clinical Case / Vignette</option>
+              <option value="One-Liner / Direct Recall">One-Liner / Direct Recall</option>
+              <option value="EXCEPT / Negative">EXCEPT / Negative</option>
+              <option value="Image-Based Prompt (IBQ)">Image-Based Prompt (IBQ)</option>
             </select>
           </div>
           <div class="flex gap-2">
@@ -186,7 +190,7 @@
         <div class="text-xs"><input id="gen-notes" type="text" placeholder="Optional extra instructions (e.g. include lab values, focus on drug of choice)…" class="w-full px-3 py-2"></div>
       </div>
 
-      <!-- PDF Dropzone + Raw Text -->
+      <!-- PDF Dropzone + Raw Text / JSON Paste -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <div class="drop bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-[#165494] transition flex flex-col justify-center" id="drop">
           <input id="pdf" type="file" accept="application/pdf" hidden>
@@ -196,9 +200,10 @@
           <button class="btn br sm mt-2 self-center" id="remove-pdf" data-act="clearPdf" style="display:none">Remove PDF</button>
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs">
-          <textarea id="raw" rows="3" placeholder="Or paste raw MCQs / answer keys / syllabus notes…" class="w-full p-2.5"></textarea>
+          <textarea id="raw" rows="4" placeholder='Paste JSON array [{"subject":"Pathology",...}] OR raw MCQs / notes…' class="w-full p-2.5 mono text-[11px]"></textarea>
           <div class="flex flex-wrap gap-2">
-            <button class="btn b1 sm" id="extract" data-act="extract"><i class="fa-solid fa-microchip mr-1"></i>Extract with AI</button>
+            <button class="btn b1 sm" data-act="previewPastedJson"><i class="fa-solid fa-check-double mr-1"></i>Validate &amp; Preview JSON</button>
+            <button class="btn b2 sm" id="extract" data-act="extract"><i class="fa-solid fa-microchip mr-1"></i>AI Extract</button>
             <button class="btn b2 sm" data-act="addBlank">+ Add Manually</button>
           </div>
         </div>
@@ -206,35 +211,73 @@
 
       <div id="log"></div>
 
-      <!-- Staged Preview -->
+      <!-- Validated Import / Staging Preview -->
       <div id="stage" style="display:none;flex-direction:column;gap:12px" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-          <h2 class="text-sm font-bold text-slate-900">Review Preview (<span id="q-count">0</span>)</h2>
-          <div class="flex flex-wrap gap-1.5">
-            <button class="btn b2 sm" data-act="dedupStage"><i class="fa-solid fa-broom mr-1"></i>Remove Duplicates</button>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Import &amp; Review Preview (<span id="q-count">0</span>)</h2>
+            <p id="stage-summary" class="text-[11px] text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="import-mode" class="px-2.5 py-1.5 font-semibold text-xs">
+              <option value="insert">Insert as new</option>
+              <option value="update">Update by id (if present)</option>
+            </select>
+            <button class="btn b2 sm" data-act="dedupStage"><i class="fa-solid fa-broom mr-1"></i>Remove Dups</button>
             <button class="btn b2 sm" data-act="bulkTag">Bulk Tag</button>
             <button class="btn b2 sm" data-act="dlJson">JSON</button>
             <button class="btn br sm" data-act="clearStage">Clear</button>
-            <button class="btn bg sm" id="save" data-act="save"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Save to Supabase</button>
+            <button class="btn bg sm" id="save" data-act="save"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Confirm Import</button>
           </div>
         </div>
-        <div id="q-list" class="space-y-3 max-h-[650px] overflow-y-auto cs"></div>
+        <div id="q-list" class="space-y-3 max-h-[680px] overflow-y-auto cs"></div>
       </div>
     </section>
 
     <!-- 3. QUESTION BANK -->
     <section id="tab-bank" class="sec">
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap gap-2 items-end text-xs">
-        <div class="w-full sm:w-48"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject</label><select id="bk-subject" class="w-full px-3 py-2 font-semibold"></select></div>
-        <div class="flex-1 min-w-[180px]"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search</label><input id="bk-search" type="text" placeholder="Search question text…" class="w-full px-3 py-2"></div>
-        <button class="btn b1" data-act="loadBank">Load</button>
-        <button class="btn b2" data-act="dlBankCsv"><i class="fa-solid fa-download mr-1"></i>CSV</button>
+      <!-- Filter Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3 text-xs">
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject</label><select id="bk-subject" class="w-full px-2.5 py-2 font-semibold"></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic</label><input id="bk-topic" type="text" placeholder="Any topic" class="w-full px-2.5 py-2"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subtopic</label><input id="bk-subtopic" type="text" placeholder="Any subtopic" class="w-full px-2.5 py-2"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Q Type</label><select id="bk-type" class="w-full px-2.5 py-2 font-semibold"><option value="">All types</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty</label><select id="bk-diff" class="w-full px-2.5 py-2 font-semibold"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search</label><input id="bk-search" type="text" placeholder="Question text…" class="w-full px-2.5 py-2"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-2">
+            <button class="btn b1 sm" data-act="loadBank"><i class="fa-solid fa-rotate mr-1"></i>Load Bank</button>
+            <button class="btn b2 sm" data-act="dlBankCsv"><i class="fa-solid fa-file-csv mr-1"></i>Export CSV (All Fields)</button>
+            <button class="btn b2 sm" data-act="dlBankJson"><i class="fa-solid fa-file-code mr-1"></i>Export JSON (All Fields)</button>
+          </div>
+          <div id="bk-bulk-bar" class="hidden flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-[#002147] mr-1"><span id="bk-sel-count">0</span> selected</span>
+            <button class="btn b2 sm" data-act="bulkBankAssign">Assign Subject/Topic</button>
+            <button class="btn br sm" data-act="bulkBankDelete">Delete Selected</button>
+          </div>
+        </div>
       </div>
-      <p id="bk-info" class="text-xs text-slate-500 px-1">Click Load to fetch questions.</p>
-      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-auto max-h-[540px] cs">
+
+      <!-- Bank Counts & Distribution -->
+      <div id="bk-stats" class="grid grid-cols-2 md:grid-cols-6 gap-2 text-xs"></div>
+
+      <p id="bk-info" class="text-xs text-slate-500 px-1">Click Load Bank to fetch questions.</p>
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-auto max-h-[560px] cs">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] sticky top-0">
-            <tr><th class="p-3">#</th><th class="p-3">Question</th><th class="p-3">Subject</th><th class="p-3">Topic</th><th class="p-3">Level</th><th class="p-3">Ans</th><th class="p-3 text-right">Action</th></tr>
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] sticky top-0 z-10">
+            <tr>
+              <th class="p-3 w-8"><input id="bk-check-all" type="checkbox" class="accent-[#002147]"></th>
+              <th class="p-3">#</th>
+              <th class="p-3">Question</th>
+              <th class="p-3">Subject</th>
+              <th class="p-3">Topic / Subtopic</th>
+              <th class="p-3">Q Type</th>
+              <th class="p-3">Level</th>
+              <th class="p-3">Ans</th>
+              <th class="p-3 text-right">Action</th>
+            </tr>
           </thead>
           <tbody id="bk-rows" class="divide-y divide-slate-100"></tbody>
         </table>
@@ -258,10 +301,10 @@
     <!-- 5. SUBJECTS -->
     <section id="tab-curriculum" class="sec">
       <div class="flex justify-between items-center">
-        <div><h2 class="text-sm font-bold text-slate-900">Manage Subjects</h2><p class="text-xs text-slate-500">Synced locally in this browser.</p></div>
+        <div><h2 class="text-sm font-bold text-slate-900">Master Subject List (20 Subjects)</h2><p class="text-xs text-slate-500">Synced across all dropdowns, filters, and forms.</p></div>
         <button class="btn b1 sm" data-act="addSubject">+ Add Subject</button>
       </div>
-      <div id="subject-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="subject-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <!-- 6. AUDITS -->
@@ -312,7 +355,7 @@
 
       <details class="bg-white border border-slate-200 rounded-2xl p-4 text-xs">
         <summary class="font-bold text-[#002147] cursor-pointer">One-time Database Setup (SQL)</summary>
-        <p class="text-slate-500 mt-2 mb-2">Run once in Supabase SQL Editor to create <code>students</code>, <code>submissions</code>, and <code>error_reports</code>.</p>
+        <p class="text-slate-500 mt-2 mb-2">Run once in Supabase SQL Editor to add new question columns and tables safely.</p>
         <textarea id="sql" rows="8" readonly class="w-full p-3 mono text-[11px] bg-slate-50"></textarea>
         <button class="btn b2 sm mt-2" data-act="copySql">Copy SQL</button>
       </details>
@@ -354,14 +397,57 @@
   <!-- MOBILE BOTTOM NAV -->
   <nav id="mob-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-1 py-2 flex justify-around text-[10px] font-bold z-20" style="padding-bottom:max(.5rem,env(safe-area-inset-bottom))">
     <button data-tab="dash" class="tab-on flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-chart-simple text-sm"></i>Dash</button>
-    <button data-tab="importer" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i>AI</button>
+    <button data-tab="importer" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i>Import</button>
     <button data-tab="bank" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-database text-sm"></i>Bank</button>
     <button data-tab="students" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-users text-sm"></i>Students</button>
     <button data-tab="settings" class="tab-off flex flex-col items-center gap-0.5 px-2"><i class="fa-solid fa-gear text-sm"></i>Config</button>
   </nav>
 </div>
 
-<!-- TOAST & MODAL -->
+<!-- FULL QUESTION EDIT MODAL -->
+<div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-5">
+  <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="flex justify-between items-center px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+      <div>
+        <h2 class="text-sm font-bold text-slate-900">Edit Question</h2>
+        <p id="ed-id-lbl" class="text-[10px] text-slate-500 mono"></p>
+      </div>
+      <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-5 overflow-y-auto cs space-y-3 text-xs flex-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subject *</label><select id="ed-subject" class="w-full px-3 py-2 font-semibold"></select></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question Type *</label><select id="ed-type" class="w-full px-3 py-2 font-semibold"></select></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic *</label><input id="ed-topic" type="text" class="w-full px-3 py-2"></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Subtopic *</label><input id="ed-subtopic" type="text" class="w-full px-3 py-2"></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty *</label><select id="ed-diff" class="w-full px-3 py-2 font-semibold"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+      </div>
+      <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question *</label><textarea id="ed-question" rows="3" class="w-full p-2.5"></textarea></div>
+      <div class="space-y-1.5">
+        <label class="block text-[10px] font-bold uppercase text-slate-500">Options (select radio for correct answer) *</label>
+        <div class="flex items-center gap-2"><input type="radio" name="ed-correct" value="0" class="accent-[#002147]"><b class="w-4">A</b><input id="ed-opt-0" type="text" class="flex-1 px-2.5 py-1.5"></div>
+        <div class="flex items-center gap-2"><input type="radio" name="ed-correct" value="1" class="accent-[#002147]"><b class="w-4">B</b><input id="ed-opt-1" type="text" class="flex-1 px-2.5 py-1.5"></div>
+        <div class="flex items-center gap-2"><input type="radio" name="ed-correct" value="2" class="accent-[#002147]"><b class="w-4">C</b><input id="ed-opt-2" type="text" class="flex-1 px-2.5 py-1.5"></div>
+        <div class="flex items-center gap-2"><input type="radio" name="ed-correct" value="3" class="accent-[#002147]"><b class="w-4">D</b><input id="ed-opt-3" type="text" class="flex-1 px-2.5 py-1.5"></div>
+      </div>
+      <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Explanation *</label><textarea id="ed-explanation" rows="3" class="w-full p-2.5"></textarea></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Image URL (optional)</label><input id="ed-img-url" type="url" placeholder="https://..." class="w-full px-3 py-2"></div>
+        <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Image Hint (Admin-only)</label><input id="ed-img-hint" type="text" placeholder="Describe ECG/X-ray to attach" class="w-full px-3 py-2"></div>
+      </div>
+      <div id="ed-img-prev-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
+        <img id="ed-img-prev" src="" alt="Preview" class="max-h-40 mx-auto rounded-lg">
+      </div>
+      <p id="ed-err" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5 font-medium"></p>
+    </div>
+    <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 bg-slate-50">
+      <button onclick="document.getElementById('edit-modal').classList.add('hidden')" class="btn b2 sm">Cancel</button>
+      <button id="ed-save-btn" class="btn b1 sm" data-act="saveEditModal"><i class="fa-solid fa-floppy-disk mr-1"></i>Save Changes (Update Row)</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST & SIMPLE DIALOG MODAL -->
 <div class="toast" id="toast"></div>
 <div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
   <div class="bg-white rounded-2xl border border-slate-200 p-5 w-full max-w-md shadow-xl">
@@ -380,17 +466,40 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+/* ========== 1. MASTER CONSTANTS ========== */
+const SUBJECTS = [
+  "Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology",
+  "Microbiology", "Forensic Medicine", "Community Medicine", "Medicine",
+  "Surgery", "Obstetrics & Gynaecology", "Paediatrics", "Ophthalmology",
+  "ENT", "Orthopaedics", "Dermatology", "Psychiatry", "Radiology",
+  "Anaesthesiology", "Radiotherapy"
+];
+const Q_TYPES = [
+  "Clinical Case / Vignette",
+  "One-Liner / Direct Recall",
+  "EXCEPT / Negative",
+  "Image-Based Prompt (IBQ)"
+];
+const DIFFS = ["Easy", "Medium", "Hard"];
+
 const DEF = { url:"https://iafqcssktvejitssqawi.supabase.co/rest/v1", anon:"sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C", model:"gemini-3.8-flash", tq:"questions", ts:"submissions" };
 const store = { get(k, d=""){ try{ return localStorage.getItem(k) ?? d; }catch{ return d; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch{} } };
 const cleanKey = k => String(k || "").replace(/["'`]/g, "").trim();
 const keys = () => store.get("gemini_key").split(/[\n,;]+/).map(cleanKey).filter(k => k.length > 10);
 const cfg = () => ({ keys:keys(), model:store.get("g_model", DEF.model), url:store.get("sb_url", DEF.url).replace(/\/+$/, ""), anon:store.get("sb_anon", DEF.anon), tq:store.get("t_q", DEF.tq), ts:store.get("t_s", DEF.ts) });
 
-let subjects = ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Pathology"];
-let staged = [], bankRows = [], auditRows = [], stuRows = [], reportRows = [], pdfFile = null;
-try { const s = JSON.parse(store.get("sub_list", "null")); if (Array.isArray(s) && s.length) subjects = s; } catch {}
+let subjects = [...SUBJECTS];
+try {
+  const saved = JSON.parse(store.get("sub_list", "null"));
+  if (Array.isArray(saved) && saved.length) {
+    subjects = [...new Set([...SUBJECTS, ...saved])];
+  }
+} catch {}
 
-function toast(s) { $("toast").textContent = s; $("toast").style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").style.display = "none", 3400); }
+let staged = [], bankRows = [], auditRows = [], stuRows = [], reportRows = [], pdfFile = null, editingId = null;
+
+function toast(s) { $("toast").textContent = s; $("toast").style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").style.display = "none", 3600); }
 function log(s, color="#002147") { $("log").style.display = "block"; $("log").style.color = color; $("log").textContent = s; }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function dialog(title, msg, prompt=false, def="") {
@@ -413,7 +522,7 @@ async function sb(path, opt={}) {
     headers: { apikey: c.anon, Authorization: "Bearer " + c.anon, "Content-Type": "application/json", ...(opt.headers || {}) },
     body: opt.body
   });
-  if (!r.ok) throw Error("Supabase " + r.status + ": " + (await r.text()).slice(0, 220));
+  if (!r.ok) throw Error("Supabase " + r.status + ": " + (await r.text()).slice(0, 240));
   return r;
 }
 async function countOf(t) {
@@ -421,6 +530,53 @@ async function countOf(t) {
   return +(r.headers.get("content-range") || "").split("/")[1] || 0;
 }
 
+/* ========== VALIDATION (Shared Everywhere) ========== */
+function fixDiff(d) {
+  d = String(d || "").toLowerCase();
+  return d.includes("easy") ? "Easy" : d.includes("hard") ? "Hard" : d.includes("med") ? "Medium" : "";
+}
+function fixCorrect(c) {
+  if (typeof c === "string") {
+    const t = c.trim().toUpperCase();
+    if (/^[A-D]$/.test(t)) return "ABCD".indexOf(t);
+    if (/^[0-3]$/.test(t)) return Number(t);
+    return -1;
+  }
+  const n = Number(c);
+  return (Number.isInteger(n) && n >= 0 && n <= 3) ? n : -1;
+}
+function rowCorrectIdx(r) {
+  if (r.correct !== undefined && r.correct !== null && r.correct !== "") {
+    const ci = fixCorrect(r.correct); if (ci >= 0) return ci;
+  }
+  if (r.correct_answer !== undefined && r.correct_answer !== null && r.correct_answer !== "") {
+    const ci = fixCorrect(r.correct_answer); if (ci >= 0) return ci;
+  }
+  if (r.answer !== undefined && r.answer !== null && r.answer !== "") {
+    const ci = fixCorrect(r.answer); if (ci >= 0) return ci;
+  }
+  return 0;
+}
+function validateQuestion(q) {
+  const errs = [];
+  if (!SUBJECTS.includes(q.subject)) errs.push(`Invalid subject "${q.subject || ""}"`);
+  const tp = String(q.topic || "").trim();
+  const st = String(q.subtopic || "").trim();
+  if (!tp || tp.toLowerCase() === "general") errs.push('Topic required (cannot be "General")');
+  if (!st || st.toLowerCase() === "general") errs.push('Subtopic required (cannot be "General")');
+  if (!Q_TYPES.includes(q.q_type)) errs.push(`Invalid q_type "${q.q_type || ""}"`);
+  if (!DIFFS.includes(q.difficulty)) errs.push(`Invalid difficulty "${q.difficulty || ""}"`);
+  if (!String(q.question || "").trim() || String(q.question).trim().length < 5) errs.push("Question text too short");
+  const opts = Array.isArray(q.options) ? q.options : [];
+  if (opts.length !== 4 || opts.some(o => !String(o || "").trim())) errs.push("Exactly 4 non-empty options required");
+  if (opts.some(o => /\b(all|none)\s+of\s+the\s+above\b/i.test(String(o || "")))) errs.push('Rejects "All/None of the above"');
+  if (fixCorrect(q.correct) < 0) errs.push("Correct answer must be 0–3 or A–D");
+  if (!String(q.explanation || "").trim()) errs.push("Explanation required");
+  return errs;
+}
+const keyQ = q => String(q.question || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 120);
+
+/* ========== NAVIGATION & MASTER DROPDOWNS ========== */
 const TAB_NAMES = { dash:"Dashboard", importer:"AI Research & Import", bank:"Question Bank", reports:"Error Reports", curriculum:"Subjects", audits:"Audits", students:"Students & Trials", settings:"Settings" };
 function setTab(n) {
   document.querySelectorAll("#side-nav [data-tab]").forEach(b => {
@@ -442,14 +598,19 @@ function setTab(n) {
 }
 
 function fillSubjects() {
-  $("sel-subject").innerHTML = subjects.map(s => `<option>${esc(s)}</option>`).join("");
-  $("bk-subject").innerHTML = '<option value="">All subjects</option>' + subjects.map(s => `<option>${esc(s)}</option>`).join("");
+  const opts = subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  $("sel-subject").innerHTML = opts;
+  $("ed-subject").innerHTML = opts;
+  $("bk-subject").innerHTML = '<option value="">All subjects</option>' + opts;
+  const qtypeOpts = Q_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  $("ed-type").innerHTML = qtypeOpts;
+  $("bk-type").innerHTML = '<option value="">All types</option>' + qtypeOpts;
 }
 function renderSubjects() {
   $("subject-list").innerHTML = subjects.map((s, i) => `
     <div class="bg-white border border-slate-200 rounded-xl p-4 flex justify-between items-center shadow-sm">
       <b class="text-xs text-slate-900">${esc(s)}</b>
-      <button class="btn br sm" data-act="delSubject" data-i="${i}">Delete</button>
+      ${SUBJECTS.includes(s) ? '<span class="chip text-[#002147] bg-slate-100 border-slate-200">Master</span>' : `<button class="btn br sm" data-act="delSubject" data-i="${i}">Delete</button>`}
     </div>`).join("");
 }
 function saveSubs() { store.set("sub_list", JSON.stringify(subjects)); fillSubjects(); renderSubjects(); }
@@ -476,7 +637,7 @@ function saveSettings() {
   toast("Settings saved");
 }
 
-/* ---------- GEMINI AI WITH GOOGLE SEARCH GROUNDING ---------- */
+/* ========== GEMINI AI ========== */
 const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
 async function sendGemini(key, model, payload) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -485,13 +646,9 @@ async function sendGemini(key, model, payload) {
 async function gemini(prompt, useSearch=false) {
   const c = cfg();
   if (!c.keys.length) throw Error("Add a Gemini API key in Settings first.");
-  const bodyObj = {
-    contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { temperature: useSearch ? 0.2 : 0.1 }
-  };
+  const bodyObj = { contents:[{ parts:[{ text:prompt }] }], generationConfig:{ temperature: useSearch ? 0.2 : 0.1 } };
   if (useSearch) bodyObj.tools = [{ google_search: {} }];
   else bodyObj.generationConfig.responseMimeType = "application/json";
-
   const payload = JSON.stringify(bodyObj);
   let last = "No request completed.";
   const models = [c.model, ...MODELS].filter((m, i, a) => a.indexOf(m) === i);
@@ -499,7 +656,7 @@ async function gemini(prompt, useSearch=false) {
     for (const model of models) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          log(`Researching with ${model}${useSearch ? " + Google Search" : ""} (key ${ki+1}/${c.keys.length})…`);
+          log(`Requesting ${model}${useSearch ? " + Google Search" : ""} (key ${ki+1}/${c.keys.length})…`);
           const res = await sendGemini(c.keys[ki], model, payload);
           if (res.ok) {
             const data = await res.json();
@@ -526,61 +683,84 @@ function parseJson(s) {
   try { return JSON.parse(s); } catch {
     const a = s.indexOf("["), b = s.lastIndexOf("]");
     if (a >= 0 && b > a) return JSON.parse(s.slice(a, b + 1));
-    throw Error("Could not parse JSON array from AI response.");
+    throw Error("Could not parse JSON array.");
   }
 }
-function fixDiff(d) { d = String(d || "").toLowerCase(); return d.includes("easy") ? "Easy" : d.includes("hard") ? "Hard" : d.includes("med") ? "Medium" : ""; }
+
 function normalize(q, sources=[]) {
-  let opts = Array.isArray(q.options) ? q.options.slice(0, 4).map(x => String(x ?? "").replace(/^\s*[A-Da-d1-4][).:]\s*/, "").trim()) : [];
+  let opts = Array.isArray(q.options)
+    ? q.options.slice(0, 4).map(x => String(x ?? "").replace(/^\s*[A-Da-d1-4][).:]\s*/, "").trim())
+    : [q.option_a || "", q.option_b || "", q.option_c || "", q.option_d || ""].map(x => String(x ?? "").trim());
   while (opts.length < 4) opts.push("");
-  let c = q.correct;
-  if (typeof c === "string" && !/^\d+$/.test(c.trim())) c = "ABCD".indexOf(c.trim().toUpperCase()[0]);
-  c = Number(c); if (!Number.isInteger(c) || c < 0 || c > 3) c = 0;
+  const ci = fixCorrect(q.correct ?? q.correct_answer ?? q.answer);
   return {
+    id: q.id ?? null,
     question: String(q.question || "").trim(),
     options: opts,
-    correct: c,
+    correct: ci >= 0 ? ci : 0,
     explanation: String(q.explanation || "").trim(),
-    subject: q.subject || $("sel-subject").value,
-    subtopic: String(q.subtopic || q.sub_topic || q.topic || $("txt-subtopic").value || "").trim(),
-    q_type: String(q.q_type || q.type || "Clinical Case").trim(),
+    subject: String(q.subject || $("sel-subject").value).trim(),
+    topic: String(q.topic || $("txt-topic").value || "").trim(),
+    subtopic: String(q.subtopic || q.sub_topic || $("txt-subtopic").value || "").trim(),
+    q_type: Q_TYPES.includes(q.q_type) ? q.q_type : Q_TYPES[0],
     difficulty: fixDiff(q.difficulty) || $("sel-diff").value,
+    image_url: String(q.image_url || "").trim(),
     image_hint: String(q.image_hint || "").trim(),
     sources: q.sources || sources
   };
 }
-const keyQ = q => q.question.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 120);
 
 function renderStage() {
   $("stage").style.display = staged.length ? "flex" : "none";
   $("q-count").textContent = staged.length;
-  const seen = new Set();
+  const seen = new Set(), bankKeys = new Set(bankRows.map(keyQ));
+  let validCount = 0, errCount = 0, dupCount = 0;
+
   $("q-list").innerHTML = staged.map((q, i) => {
-    const k = keyQ(q), dup = seen.has(k); seen.add(k);
-    const subOpts = (subjects.includes(q.subject) ? subjects : [...subjects, q.subject].filter(Boolean)).map(x => `<option ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("");
+    const k = keyQ(q);
+    const dup = seen.has(k) || bankKeys.has(k);
+    seen.add(k);
+    const errs = validateQuestion(q);
+    if (dup) dupCount++;
+    if (errs.length) errCount++; else validCount++;
+
+    const subOpts = subjects.map(x => `<option value="${esc(x)}" ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("");
+    const typeOpts = Q_TYPES.map(x => `<option value="${esc(x)}" ${x===q.q_type?"selected":""}>${esc(x)}</option>`).join("");
     const srcHtml = (q.sources && q.sources.length) ? `<div class="text-[10px] text-[#165494] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1"><i class="fa-brands fa-google mr-1"></i><b>Sources:</b> ${q.sources.map(esc).join(" • ")}</div>` : "";
-    const imgHtml = q.image_hint ? `<div class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1"><i class="fa-regular fa-image mr-1"></i><b>Suggested Image:</b> ${esc(q.image_hint)}</div>` : "";
+    const imgPrev = q.image_url ? `<img src="${esc(q.image_url)}" alt="preview" class="max-h-28 rounded-lg border border-slate-200 mt-1">` : "";
+
     return `
-      <div class="border border-slate-200 bg-slate-50 rounded-xl p-4 space-y-2.5 text-xs ${dup?"dup":""}">
+      <div class="border border-slate-200 bg-slate-50 rounded-xl p-4 space-y-2.5 text-xs ${errs.length?"err-row":dup?"dup":""}">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <b class="text-slate-900">Q${i+1}</b>
-            <span class="chip text-[#002147] bg-white border-slate-300">${esc(q.q_type || "MCQ")}</span>
-            ${dup?'<span class="chip text-amber-800 bg-amber-100 border-amber-300">Duplicate</span>':'<span class="chip text-emerald-800 bg-emerald-50 border-emerald-200">Ready</span>'}
+            ${q.id ? `<span class="chip text-slate-600 bg-white border-slate-300">ID: ${esc(q.id)}</span>` : ""}
+            ${dup?'<span class="chip text-amber-800 bg-amber-100 border-amber-300">Duplicate Warning</span>':''}
+            ${errs.length ? `<span class="chip text-red-800 bg-red-100 border-red-300">${errs.length} Error(s)</span>` : '<span class="chip text-emerald-800 bg-emerald-50 border-emerald-200">Valid</span>'}
           </div>
           <button class="btn br sm" data-act="delStage" data-i="${i}">Remove</button>
         </div>
-        ${srcHtml}${imgHtml}
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <select data-f="subject" data-i="${i}" class="px-2.5 py-1.5">${subOpts}</select>
-          <input type="text" data-f="subtopic" data-i="${i}" value="${esc(q.subtopic||"")}" placeholder="Topic" class="px-2.5 py-1.5">
-          <select data-f="difficulty" data-i="${i}" class="px-2.5 py-1.5">${["Easy","Medium","Hard"].map(x=>`<option ${x===q.difficulty?"selected":""}>${x}</option>`).join("")}</select>
+        ${errs.length ? `<div class="text-[11px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 font-medium">• ${errs.map(esc).join(" | ")}</div>` : ""}
+        ${srcHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <select data-f="subject" data-i="${i}" class="px-2 py-1.5">${subOpts}</select>
+          <input type="text" data-f="topic" data-i="${i}" value="${esc(q.topic||"")}" placeholder="Topic *" class="px-2 py-1.5">
+          <input type="text" data-f="subtopic" data-i="${i}" value="${esc(q.subtopic||"")}" placeholder="Subtopic *" class="px-2 py-1.5">
+          <select data-f="q_type" data-i="${i}" class="px-2 py-1.5">${typeOpts}</select>
+          <select data-f="difficulty" data-i="${i}" class="px-2 py-1.5">${DIFFS.map(x=>`<option ${x===q.difficulty?"selected":""}>${x}</option>`).join("")}</select>
         </div>
-        <textarea rows="2" data-f="question" data-i="${i}" class="w-full p-2.5">${esc(q.question)}</textarea>
-        <div class="space-y-1.5">${q.options.map((o,j)=>`<div class="flex items-center gap-2"><input type="radio" name="correct${i}" data-f="correct" data-i="${i}" data-j="${j}" ${q.correct===j?"checked":""}><b class="w-4">${"ABCD"[j]}</b><input type="text" data-f="opt" data-i="${i}" data-j="${j}" value="${esc(o)}" class="flex-1 px-2.5 py-1.5"></div>`).join("")}</div>
-        <textarea rows="2" data-f="explanation" data-i="${i}" placeholder="Explanation" class="w-full p-2.5">${esc(q.explanation)}</textarea>
+        <textarea rows="2" data-f="question" data-i="${i}" placeholder="Question text *" class="w-full p-2.5">${esc(q.question)}</textarea>
+        <div class="space-y-1.5">${q.options.map((o,j)=>`<div class="flex items-center gap-2"><input type="radio" name="correct${i}" data-f="correct" data-i="${i}" data-j="${j}" ${q.correct===j?"checked":""} class="accent-[#002147]"><b class="w-4">${"ABCD"[j]}</b><input type="text" data-f="opt" data-i="${i}" data-j="${j}" value="${esc(o)}" placeholder="Option ${"ABCD"[j]} *" class="flex-1 px-2.5 py-1.5"></div>`).join("")}</div>
+        <textarea rows="2" data-f="explanation" data-i="${i}" placeholder="Explanation *" class="w-full p-2.5">${esc(q.explanation)}</textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="url" data-f="image_url" data-i="${i}" value="${esc(q.image_url||"")}" placeholder="Image URL (optional)" class="px-2.5 py-1.5">
+          <input type="text" data-f="image_hint" data-i="${i}" value="${esc(q.image_hint||"")}" placeholder="Image Hint (admin-only)" class="px-2.5 py-1.5">
+        </div>
+        ${imgPrev}
       </div>`;
   }).join("");
+
+  $("stage-summary").textContent = `${validCount} valid · ${errCount} with errors · ${dupCount} duplicate warning(s)`;
 }
 
 $("q-list").addEventListener("input", e => {
@@ -590,8 +770,23 @@ $("q-list").addEventListener("input", e => {
   else q[t.dataset.f] = t.value;
 });
 $("q-list").addEventListener("change", e => {
-  const t = e.target; if (t.dataset.f === "correct") { staged[+t.dataset.i].correct = +t.dataset.j; renderStage(); }
+  const t = e.target;
+  if (t.dataset.f === "correct") { staged[+t.dataset.i].correct = +t.dataset.j; renderStage(); }
+  else if (["subject","q_type","difficulty"].includes(t.dataset.f)) renderStage();
 });
+
+function previewPastedJson() {
+  const raw = $("raw").value.trim();
+  if (!raw) return toast("Paste a JSON array first.");
+  try {
+    const arr = parseJson(raw);
+    if (!Array.isArray(arr)) throw Error("JSON must be an array.");
+    staged.push(...arr.map(q => normalize(q)));
+    renderStage();
+    log(`Loaded ${arr.length} item(s) for validation preview. Nothing written to Supabase yet.`, "#047857");
+    $("stage").scrollIntoView({ behavior:"smooth" });
+  } catch (e) { toast(e.message); }
+}
 
 async function extract() {
   const btn = $("extract"); btn.disabled = true;
@@ -609,14 +804,14 @@ async function extract() {
     const chunks = []; for (let i = 0; i < text.length; i += 12000) chunks.push(text.slice(i, i + 12000));
     let got = [];
     for (let i = 0; i < chunks.length; i++) {
-      const prompt = `Extract multiple-choice questions from the source into ONLY a valid JSON array. Each item: {"question":"...","options":["A","B","C","D"],"correct":0,"explanation":"brief rationale","subtopic":"topic","q_type":"Clinical Case | One-Liner | EXCEPT | Image-Based","difficulty":"Easy | Medium | Hard"}.\nSOURCE:\n${chunks[i]}`;
+      const prompt = `Extract MCQs into ONLY a valid JSON array of {"subject":"${$("sel-subject").value}","topic":"...","subtopic":"...","q_type":"Clinical Case / Vignette | One-Liner / Direct Recall | EXCEPT / Negative | Image-Based Prompt (IBQ)","difficulty":"Easy | Medium | Hard","question":"...","options":["A","B","C","D"],"correct":0,"explanation":"...","image_hint":"","image_url":""}.\nSOURCE:\n${chunks[i]}`;
       const { items } = await gemini(prompt, false);
       got.push(...items.map(q => normalize(q)));
       if (i < chunks.length - 1) await wait(900);
     }
-    got = got.filter(q => q.question.length > 5);
-    staged.push(...got); renderStage();
-    log(`Extracted ${got.length} questions. Review before saving.`, "#047857");
+    staged.push(...got.filter(q => q.question.length > 5));
+    renderStage();
+    log(`Extracted ${got.length} questions. Validate before clicking Confirm Import.`, "#047857");
   } catch (e) { log("Extraction failed: " + e.message, "#b91c1c"); }
   finally { btn.disabled = false; }
 }
@@ -628,64 +823,271 @@ async function generateMcqs() {
   const diff = $("gen-diff").value, sub = $("sel-subject").value, qtype = $("gen-type").value;
   const notes = $("gen-notes").value.trim(), useSearch = $("use-search").checked;
   const btn = $("generate"); btn.disabled = true;
-
   try {
     const typeRule = qtype === "Auto-Mix"
-      ? `Mix question styles evenly across Clinical Case vignettes, One-Liner recall, EXCEPT/negative questions, and Image-Based prompts (include an "image_hint" describing the exact X-ray/ECG/slide to attach).`
-      : `Every question must be strictly "${qtype}" style.` + (qtype === "Image-Based" ? ` Include an "image_hint" describing the exact clinical image/ECG/X-ray to attach.` : "");
-
-    const prompt = `You are a medical exam author creating ${count} verified, high-yield FMGE-style MCQs for MBBS students.
+      ? `Mix styles across: ${Q_TYPES.join(", ")}.`
+      : `Every question must use q_type="${qtype}".`;
+    const prompt = `Create ${count} high-yield FMGE-style MCQs.
 Subject: ${sub}
 Topic: ${topic}
 Difficulty: ${diff}
-Question Type Requirement: ${typeRule}
-Extra Instructions: ${notes || "None"}.
-
-Verify current medical consensus, drug of choice, and diagnostic criteria before writing each question.
-Return ONLY a valid JSON array (no markdown outside the array). Every item must be:
-{"question":"...","options":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Concise clinical rationale explaining why the answer is right and briefly ruling out the distractors.","subtopic":"${topic}","q_type":"Clinical Case | One-Liner | EXCEPT | Image-Based","difficulty":"${diff}","image_hint":""}`;
-
+${typeRule}
+Notes: ${notes || "None"}.
+Never use "All of the above" or "None of the above".
+Return ONLY a valid JSON array: [{"subject":"${sub}","topic":"${topic}","subtopic":"specific subtopic","q_type":"...","difficulty":"${diff}","question":"...","options":["A","B","C","D"],"correct":0,"explanation":"brief rationale","image_hint":"","image_url":""}].`;
     const { items, sources } = await gemini(prompt, useSearch);
     const qs = items.map(q => normalize(q, sources)).filter(q => q.question.length > 5);
-    if (!qs.length) throw Error("AI returned no usable MCQs.");
-    qs.forEach(q => { q.subject = sub; q.subtopic = topic; q.difficulty = diff; });
     staged.push(...qs); renderStage();
-    log(`Researched & generated ${qs.length} MCQs for "${topic}"${sources.length ? " (grounded with Google Search)" : ""}. Review before saving.`, "#047857");
+    log(`Researched & staged ${qs.length} MCQs for "${topic}". Click Confirm Import after review.`, "#047857");
     $("stage").scrollIntoView({ behavior:"smooth" });
   } catch (e) { log("AI research failed: " + e.message, "#b91c1c"); }
   finally { btn.disabled = false; }
 }
 
-async function save() {
-  const bad = staged.findIndex(q => q.question.trim().length < 5 || q.options.some(o => !o.trim()));
-  if (bad >= 0) return toast(`Q${bad+1} needs question text and all 4 options.`);
-  const seen = new Set(), rows = [];
-  for (const q of staged) {
-    const k = keyQ(q); if (seen.has(k)) continue; seen.add(k);
-    rows.push({
-      subject: q.subject || $("sel-subject").value,
-      sub_topic: (q.subtopic || $("txt-subtopic").value || "General").trim(),
-      subtopic: (q.subtopic || $("txt-subtopic").value || "General").trim(),
-      difficulty: q.difficulty || $("sel-diff").value,
-      question: q.question,
-      options: q.options,
-      answer: "ABCD"[q.correct] || "A",
-      correct_answer: "ABCD"[q.correct] || "A",
-      explanation: q.explanation || ""
-    });
-  }
-  const b = $("save"); b.disabled = true;
-  try {
-    for (let i = 0; i < rows.length; i += 30) {
-      await sb(cfg().tq, { method:"POST", headers:{ Prefer:"return=minimal" }, body:JSON.stringify(rows.slice(i, i + 30)) });
-    }
-    toast(`Saved ${rows.length} questions!`);
-    staged = []; renderStage(); $("raw").value = ""; clearPdf();
-  } catch (e) { log("Save failed: " + e.message, "#b91c1c"); }
-  finally { b.disabled = false; }
+function toDbPayload(q) {
+  const letter = "ABCD"[q.correct] || "A";
+  return {
+    subject: q.subject,
+    topic: q.topic,
+    subtopic: q.subtopic,
+    sub_topic: q.subtopic,
+    q_type: q.q_type,
+    difficulty: q.difficulty,
+    question: q.question,
+    options: q.options,
+    correct: q.correct,
+    answer: letter,
+    correct_answer: letter,
+    explanation: q.explanation,
+    image_url: q.image_url || "",
+    image_hint: q.image_hint || ""
+  };
 }
 
-/* ---------- DASHBOARD / BANK / AUDITS / REPORTS ---------- */
+async function save() {
+  if (!staged.length) return;
+  const mode = $("import-mode").value;
+  let inserted = 0, updated = 0, skipped = 0, failed = 0;
+  const seen = new Set();
+  const b = $("save"); b.disabled = true;
+
+  for (const q of staged) {
+    const errs = validateQuestion(q);
+    if (errs.length) { skipped++; continue; }
+    const k = keyQ(q);
+    if (mode === "insert" && seen.has(k)) { skipped++; continue; }
+    seen.add(k);
+    const payload = toDbPayload(q);
+    try {
+      if (mode === "update" && q.id != null && q.id !== "") {
+        await sb(cfg().tq + "?id=eq." + encodeURIComponent(q.id), {
+          method: "PATCH",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify(payload)
+        });
+        updated++;
+      } else {
+        await sb(cfg().tq, {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify(payload)
+        });
+        inserted++;
+      }
+    } catch (e) { failed++; console.error(e); }
+  }
+  b.disabled = false;
+  log(`Import complete → Inserted: ${inserted} | Updated: ${updated} | Skipped: ${skipped} | Failed: ${failed}`, failed ? "#b91c1c" : "#047857");
+  toast(`Done: +${inserted} new, ${updated} updated, ${skipped} skipped, ${failed} failed`);
+  if (inserted + updated > 0 && failed === 0 && skipped === 0) {
+    staged = []; renderStage(); $("raw").value = ""; clearPdf();
+  }
+}
+
+/* ========== QUESTION BANK & FULL EDIT ========== */
+async function loadBank() {
+  const sub = $("bk-subject").value;
+  let path = cfg().tq + "?select=*&limit=1000";
+  if (sub) path += "&subject=eq." + encodeURIComponent(sub);
+  $("bk-info").textContent = "Loading…";
+  try {
+    let r; try { r = await sb(path + "&order=id.desc"); } catch { r = await sb(path); }
+    const d = await r.json(); bankRows = Array.isArray(d) ? d : [];
+  } catch (x) { bankRows = []; $("bk-info").textContent = x.message; return; }
+  renderBank();
+}
+
+function getFilteredBank() {
+  const q = $("bk-search").value.toLowerCase();
+  const tp = $("bk-topic").value.toLowerCase().trim();
+  const st = $("bk-subtopic").value.toLowerCase().trim();
+  const qt = $("bk-type").value;
+  const df = $("bk-diff").value;
+  return bankRows.filter(r => {
+    if (q && !String(r.question || "").toLowerCase().includes(q)) return false;
+    if (tp && !String(r.topic || r.sub_topic || "").toLowerCase().includes(tp)) return false;
+    if (st && !String(r.subtopic || r.sub_topic || "").toLowerCase().includes(st)) return false;
+    if (qt && String(r.q_type || "") !== qt) return false;
+    if (df && String(r.difficulty || "") !== df) return false;
+    return true;
+  });
+}
+
+function renderBank() {
+  const rows = getFilteredBank();
+  $("bk-info").textContent = `Showing ${rows.length} of ${bankRows.length} loaded questions.`;
+
+  const generic = bankRows.filter(r => {
+    const t = String(r.topic || r.subtopic || r.sub_topic || "").trim().toLowerCase();
+    return !t || t === "general";
+  }).length;
+  const ansDist = { A:0, B:0, C:0, D:0 };
+  bankRows.forEach(r => { const l = "ABCD"[rowCorrectIdx(r)] || "A"; ansDist[l]++; });
+  $("bk-stats").innerHTML = `
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-400 uppercase">Total</div><div class="text-lg font-bold mono text-[#002147]">${bankRows.length}</div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-amber-600 uppercase">Generic Topic</div><div class="text-lg font-bold mono text-amber-700">${generic}</div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-400 uppercase">Ans A</div><div class="text-lg font-bold mono">${ansDist.A}</div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-400 uppercase">Ans B</div><div class="text-lg font-bold mono">${ansDist.B}</div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-400 uppercase">Ans C</div><div class="text-lg font-bold mono">${ansDist.C}</div></div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-400 uppercase">Ans D</div><div class="text-lg font-bold mono">${ansDist.D}</div></div>
+  `;
+
+  $("bk-rows").innerHTML = rows.map((r, i) => {
+    const ai = rowCorrectIdx(r);
+    const hasImg = !!(r.image_url && String(r.image_url).trim());
+    return `<tr>
+      <td class="p-3"><input type="checkbox" class="bk-chk accent-[#002147]" data-id="${esc(r.id)}"></td>
+      <td class="p-3 mono text-slate-400">${i+1}</td>
+      <td class="p-3 font-medium text-slate-900 max-w-sm">${hasImg ? '<i class="fa-regular fa-image text-[#165494] mr-1" title="Has image"></i>' : ''}${esc(String(r.question||"").slice(0,180))}</td>
+      <td class="p-3">${esc(r.subject||"")}</td>
+      <td class="p-3 text-slate-500"><div>${esc(r.topic || r.sub_topic || "")}</div><div class="text-[10px] text-slate-400">${esc(r.subtopic || "")}</div></td>
+      <td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-200">${esc(r.q_type || "–")}</span></td>
+      <td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-300">${esc(r.difficulty||"")}</span></td>
+      <td class="p-3 mono font-bold text-emerald-700">${"ABCD"[ai]||"A"}</td>
+      <td class="p-3 text-right space-x-1 whitespace-nowrap">
+        <button class="btn b2 sm" data-act="editBank" data-id="${esc(r.id)}">Edit</button>
+        <button class="btn br sm" data-act="delBank" data-id="${esc(r.id)}">Del</button>
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="9" class="p-6 text-center text-slate-400">No questions found.</td></tr>';
+  updateBulkBar();
+}
+
+function getSelectedBankIds() {
+  return [...document.querySelectorAll(".bk-chk:checked")].map(x => x.dataset.id);
+}
+function updateBulkBar() {
+  const n = getSelectedBankIds().length;
+  $("bk-sel-count").textContent = n;
+  $("bk-bulk-bar").classList.toggle("hidden", n === 0);
+}
+
+function openEditModal(id) {
+  const r = bankRows.find(x => String(x.id) === String(id));
+  if (!r) return;
+  editingId = r.id;
+  $("ed-id-lbl").textContent = "Row ID: " + r.id;
+  $("ed-subject").value = SUBJECTS.includes(r.subject) ? r.subject : SUBJECTS[0];
+  $("ed-type").value = Q_TYPES.includes(r.q_type) ? r.q_type : Q_TYPES[0];
+  $("ed-topic").value = r.topic || r.sub_topic || "";
+  $("ed-subtopic").value = r.subtopic || r.sub_topic || "";
+  $("ed-diff").value = DIFFS.includes(r.difficulty) ? r.difficulty : "Medium";
+  $("ed-question").value = r.question || "";
+  const opts = Array.isArray(r.options) ? r.options : [r.option_a||"", r.option_b||"", r.option_c||"", r.option_d||""];
+  for (let i = 0; i < 4; i++) $("ed-opt-" + i).value = opts[i] || "";
+  const ci = rowCorrectIdx(r);
+  document.querySelectorAll('input[name="ed-correct"]').forEach(rd => rd.checked = Number(rd.value) === ci);
+  $("ed-explanation").value = r.explanation || "";
+  $("ed-img-url").value = r.image_url || "";
+  $("ed-img-hint").value = r.image_hint || "";
+  updateEditImgPrev();
+  $("ed-err").classList.add("hidden");
+  $("edit-modal").classList.remove("hidden");
+}
+
+function updateEditImgPrev() {
+  const u = $("ed-img-url").value.trim();
+  $("ed-img-prev-wrap").classList.toggle("hidden", !u);
+  if (u) $("ed-img-prev").src = u;
+}
+$("ed-img-url").addEventListener("input", updateEditImgPrev);
+
+async function saveEditModal() {
+  const checked = document.querySelector('input[name="ed-correct"]:checked');
+  const q = {
+    subject: $("ed-subject").value,
+    topic: $("ed-topic").value.trim(),
+    subtopic: $("ed-subtopic").value.trim(),
+    q_type: $("ed-type").value,
+    difficulty: $("ed-diff").value,
+    question: $("ed-question").value.trim(),
+    options: [$("ed-opt-0").value.trim(), $("ed-opt-1").value.trim(), $("ed-opt-2").value.trim(), $("ed-opt-3").value.trim()],
+    correct: checked ? Number(checked.value) : 0,
+    explanation: $("ed-explanation").value.trim(),
+    image_url: $("ed-img-url").value.trim(),
+    image_hint: $("ed-img-hint").value.trim()
+  };
+  const errs = validateQuestion(q);
+  if (errs.length) {
+    $("ed-err").textContent = errs.join(" • ");
+    $("ed-err").classList.remove("hidden");
+    return;
+  }
+  const btn = $("ed-save-btn"); btn.disabled = true;
+  try {
+    const payload = toDbPayload(q);
+    await sb(cfg().tq + "?id=eq." + encodeURIComponent(editingId), {
+      method: "PATCH",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(payload)
+    });
+    const r = bankRows.find(x => String(x.id) === String(editingId));
+    if (r) Object.assign(r, payload);
+    $("edit-modal").classList.add("hidden");
+    renderBank();
+    toast("Question updated in place (same ID).");
+  } catch (e) {
+    $("ed-err").textContent = e.message;
+    $("ed-err").classList.remove("hidden");
+  } finally { btn.disabled = false; }
+}
+
+async function delBank(id) {
+  if (!await dialog("Delete question", "Delete this question permanently?")) return;
+  try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"DELETE" }); bankRows = bankRows.filter(r => String(r.id) !== String(id)); renderBank(); toast("Deleted"); } catch (e) { toast(e.message); }
+}
+
+async function bulkBankAssign() {
+  const ids = getSelectedBankIds(); if (!ids.length) return;
+  const sub = await dialog("Bulk Assign Subject", "Enter exact subject name from master list:", true, SUBJECTS[0]);
+  if (!sub || !SUBJECTS.includes(sub.trim())) return toast("Invalid subject name.");
+  const tp = await dialog("Bulk Assign Topic", "Topic name (required, not General):", true, "");
+  if (!tp || tp.trim().toLowerCase() === "general") return toast("Valid topic required.");
+  const st = await dialog("Bulk Assign Subtopic", "Subtopic name (required, not General):", true, "");
+  if (!st || st.trim().toLowerCase() === "general") return toast("Valid subtopic required.");
+  try {
+    for (const id of ids) {
+      await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ subject: sub.trim(), topic: tp.trim(), subtopic: st.trim(), sub_topic: st.trim() })
+      });
+    }
+    toast(`Updated ${ids.length} question(s).`);
+    await loadBank();
+  } catch (e) { toast(e.message); }
+}
+
+async function bulkBankDelete() {
+  const ids = getSelectedBankIds(); if (!ids.length) return;
+  if (!await dialog("Bulk Delete", `Permanently delete ${ids.length} selected question(s)?`)) return;
+  try {
+    for (const id of ids) await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"DELETE" });
+    toast(`Deleted ${ids.length} question(s).`);
+    await loadBank();
+  } catch (e) { toast(e.message); }
+}
+
+/* ========== DASHBOARD / REPORTS / AUDITS / STUDENTS ========== */
 async function refreshDash() {
   try { $("st-st").textContent = await countOf("students"); } catch { $("st-st").textContent = "–"; }
   try {
@@ -723,42 +1125,11 @@ async function testConn() {
   s.textContent = lines.join("\n");
 }
 
-async function loadBank() {
-  const sub = $("bk-subject").value;
-  let path = cfg().tq + "?select=*&limit=1000"; if (sub) path += "&subject=eq." + encodeURIComponent(sub);
-  $("bk-info").textContent = "Loading…";
-  try {
-    let r; try { r = await sb(path + "&order=id.desc"); } catch { r = await sb(path); }
-    const d = await r.json(); bankRows = Array.isArray(d) ? d : [];
-  } catch (x) { bankRows = []; $("bk-info").textContent = x.message; return; }
-  renderBank();
-}
-function renderBank() {
-  const q = $("bk-search").value.toLowerCase(), rows = bankRows.filter(r => String(r.question || "").toLowerCase().includes(q));
-  $("bk-info").textContent = `Showing ${rows.length} of ${bankRows.length} loaded questions.`;
-  $("bk-rows").innerHTML = rows.map((r, i) => {
-    let a = r.correct ?? r.correct_answer ?? r.answer ?? "";
-    if (typeof a === "string" && /^[A-D]$/i.test(a.trim())) a = "ABCD".indexOf(a.trim().toUpperCase());
-    return `<tr><td class="p-3 mono text-slate-400">${i+1}</td><td class="p-3 font-medium text-slate-900 max-w-md">${esc(String(r.question||"").slice(0,220))}</td><td class="p-3">${esc(r.subject||"")}</td><td class="p-3 text-slate-500">${esc(r.sub_topic||r.subtopic||"")}</td><td class="p-3"><span class="chip text-slate-700 bg-slate-100 border-slate-300">${esc(r.difficulty||"")}</span></td><td class="p-3 mono font-bold text-emerald-700">${"ABCD"[Number(a)]||esc(r.correct_answer||r.answer||"")}</td><td class="p-3 text-right space-x-1 whitespace-nowrap"><button class="btn b2 sm" data-act="editBank" data-id="${esc(r.id)}">Edit</button> <button class="btn br sm" data-act="delBank" data-id="${esc(r.id)}">Del</button></td></tr>`;
-  }).join("") || '<tr><td colspan="7" class="p-6 text-center text-slate-400">No questions found.</td></tr>';
-}
-async function editBank(id) {
-  const r = bankRows.find(x => String(x.id) === String(id)); if (!r) return;
-  const t = await dialog("Edit topic", "Sub-topic for this question", true, r.sub_topic || r.subtopic || ""); if (t === null) return;
-  const d = await dialog("Edit difficulty", "Easy, Medium or Hard", true, r.difficulty || "Medium"); if (d === null) return;
-  const df = /^e/i.test(d) ? "Easy" : /^h/i.test(d) ? "Hard" : "Medium", tp = t.trim() || "General";
-  try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ sub_topic:tp, subtopic:tp, difficulty:df }) }); Object.assign(r, { sub_topic:tp, subtopic:tp, difficulty:df }); renderBank(); toast("Updated"); } catch (e) { toast(e.message); }
-}
-async function delBank(id) {
-  if (!await dialog("Delete question", "Delete this question permanently?")) return;
-  try { await sb(cfg().tq + "?id=eq." + encodeURIComponent(id), { method:"DELETE" }); bankRows = bankRows.filter(r => String(r.id) !== String(id)); renderBank(); toast("Deleted"); } catch (e) { toast(e.message); }
-}
-
 async function loadReports() {
   try {
     const d = await (await sb("error_reports?select=*&order=created_at.desc&limit=100")).json();
     reportRows = Array.isArray(d) ? d : [];
-  } catch (e) {
+  } catch {
     reportRows = [];
     $("reports-list").innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">Create the <code>error_reports</code> table via the SQL setup in Students tab first.</div>`;
     return;
@@ -774,7 +1145,16 @@ async function loadReports() {
     </div>`).join("") : '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">No open error reports.</div>';
 }
 
-const auditMap = r => [r.student_name || "Anonymous", (r.student_id || "–") + (r.is_demo ? " (trial)" : ""), r.test_title || "–", r.net_score != null ? `${r.net_score}/${r.max_score ?? "–"}` : "–", r.accuracy != null ? r.accuracy + "%" : "–", r.created_at ? new Date(r.created_at).toLocaleString() : "–"];
+/* ========== 7. SCORING BUG FIX (Never below 0 in +1/0 mode) ========== */
+const clampScore = n => Math.max(0, Number(n) || 0);
+const auditMap = r => [
+  r.student_name || "Anonymous",
+  (r.student_id || "–") + (r.is_demo ? " (trial)" : ""),
+  r.test_title || "–",
+  r.net_score != null ? `${clampScore(r.net_score)}/${r.max_score ?? "–"}` : "–",
+  r.accuracy != null ? Math.max(0, r.accuracy) + "%" : "–",
+  r.created_at ? new Date(r.created_at).toLocaleString() : "–"
+];
 async function loadAudits() {
   try {
     const d = await (await sb(cfg().ts + "?select=*&limit=200&order=created_at.desc")).json();
@@ -786,7 +1166,7 @@ function renderAudits() {
   $("audit-rows").innerHTML = rows.map(r => `<tr>${auditMap(r).map(x => `<td class="p-3">${esc(x)}</td>`).join("")}</tr>`).join("") || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No submissions found.</td></tr>';
 }
 
-/* ---------- STUDENTS ---------- */
+/* ========== STUDENTS ========== */
 const rndKey = () => String(Math.floor(100000 + Math.random() * 900000));
 const rndId = () => Array.from({ length:4 }, () => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 32)]).join("");
 async function loadStudents() {
@@ -827,7 +1207,7 @@ async function patchStu(id, body) {
 async function copyStu(id) {
   const r = stuRows.find(x => x.student_id === id); if (!r) return;
   let p = store.get("portal_url", "");
-  if (!p) { p = (await dialog("Student Portal URL", "Paste your portal URL (saved for next time). Leave blank to copy ID & passkey only.", true, "")) || ""; store.set("portal_url", p.trim()); }
+  if (!p) { p = (await dialog("Student Portal URL", "Paste your portal URL (saved for next time).", true, "")) || ""; store.set("portal_url", p.trim()); }
   const msg = `MBBS Pro CBT — FMGE Portal\nID: ${r.student_id}\nPasskey: ${r.passkey}` + (p ? `\nLogin: ${p.trim()}?uid=${encodeURIComponent(r.student_id)}&key=${encodeURIComponent(r.passkey)}` : "");
   try { await navigator.clipboard.writeText(msg); toast("Login card copied!"); } catch { await dialog("Login Details", msg); }
 }
@@ -837,45 +1217,48 @@ async function delStu(id) {
   }
 }
 
+/* ========== 5. LOSSLESS EXPORT (ALL FIELDS) ========== */
+function exportObject(r) {
+  const opts = Array.isArray(r.options) ? r.options : [r.option_a||"", r.option_b||"", r.option_c||"", r.option_d||""];
+  return {
+    id: r.id ?? "",
+    subject: r.subject ?? "",
+    topic: r.topic || r.sub_topic || "",
+    subtopic: r.subtopic || r.sub_topic || "",
+    q_type: r.q_type ?? "",
+    difficulty: r.difficulty ?? "",
+    question: r.question ?? "",
+    option_a: opts[0] ?? "",
+    option_b: opts[1] ?? "",
+    option_c: opts[2] ?? "",
+    option_d: opts[3] ?? "",
+    correct: rowCorrectIdx(r),
+    explanation: r.explanation ?? "",
+    image_url: r.image_url ?? "",
+    image_hint: r.image_hint ?? ""
+  };
+}
 function clearPdf() { pdfFile = null; $("pdf").value = ""; $("pdf-label").textContent = "Click or drag a searchable PDF here"; $("remove-pdf").style.display = "none"; }
 function download(name, content, type) { const u = URL.createObjectURL(new Blob([content], { type })), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
 const csv = rows => rows.map(r => r.map(x => '"' + String(x ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
 
-const SETUP_SQL = `-- MBBS CBT: one-time setup. Run in Supabase > SQL Editor.
-create table if not exists public.students (student_id text primary key, passkey text not null, created_at timestamptz default now());
-alter table public.students add column if not exists student_name text;
-alter table public.students add column if not exists is_demo boolean default false;
-alter table public.students add column if not exists active boolean default true;
-alter table public.students add column if not exists expires_at timestamptz;
-
-create table if not exists public.submissions (id bigserial primary key, created_at timestamptz default now());
-alter table public.submissions add column if not exists student_id text;
-alter table public.submissions add column if not exists student_name text;
-alter table public.submissions add column if not exists test_title text;
-alter table public.submissions add column if not exists net_score int;
-alter table public.submissions add column if not exists max_score int;
-alter table public.submissions add column if not exists accuracy numeric;
-alter table public.submissions add column if not exists correct int;
-alter table public.submissions add column if not exists wrong int;
-alter table public.submissions add column if not exists lucky int;
-alter table public.submissions add column if not exists is_demo boolean default false;
-alter table public.submissions add column if not exists topic_stats jsonb;
-
-create table if not exists public.error_reports (id bigserial primary key, question_id text, user_id text, reason text, status text default 'open', created_at timestamptz default now());
-
-alter table public.students enable row level security;
-alter table public.submissions enable row level security;
-alter table public.error_reports enable row level security;
-drop policy if exists "students all" on public.students;
-create policy "students all" on public.students for all to anon using (true) with check (true);
-drop policy if exists "subs all" on public.submissions;
-create policy "subs all" on public.submissions for all to anon using (true) with check (true);
-drop policy if exists "reports all" on public.error_reports;
-create policy "reports all" on public.error_reports for all to anon using (true) with check (true);
+const SETUP_SQL = `alter table public.questions add column if not exists topic text;
+alter table public.questions add column if not exists subtopic text;
+alter table public.questions add column if not exists sub_topic text;
+alter table public.questions add column if not exists q_type text;
+alter table public.questions add column if not exists difficulty text;
+alter table public.questions add column if not exists options jsonb;
+alter table public.questions add column if not exists answer text;
+alter table public.questions add column if not exists correct_answer text;
+alter table public.questions add column if not exists correct int;
+alter table public.questions add column if not exists explanation text;
+alter table public.questions add column if not exists image_url text default '';
+alter table public.questions add column if not exists image_hint text default '';
 notify pgrst, 'reload schema';`;
 
 const actions = {
   refreshDash, extract, save, loadBank, loadAudits, loadReports, loadStudents, saveSettings, testConn, clearPdf, generateMcqs,
+  previewPastedJson, saveEditModal, bulkBankAssign, bulkBankDelete,
   addStudent: () => addStu(false),
   addDemo: () => addStu(true),
   copySql: async () => { try { await navigator.clipboard.writeText(SETUP_SQL); toast("SQL copied"); } catch { $("sql").select(); } },
@@ -883,7 +1266,7 @@ const actions = {
   toggleStu: t => { const r = stuRows.find(x => x.student_id === t.dataset.id); patchStu(t.dataset.id, { active: r?.active === false }); },
   extStu: t => { const r = stuRows.find(x => x.student_id === t.dataset.id), b = Math.max(Date.now(), r?.expires_at ? new Date(r.expires_at).getTime() : 0); patchStu(t.dataset.id, { expires_at: new Date(b + 7 * 864e5).toISOString(), active: true }); },
   delStu: t => delStu(t.dataset.id),
-  editBank: t => editBank(t.dataset.id),
+  editBank: t => openEditModal(t.dataset.id),
   delBank: t => delBank(t.dataset.id),
   resolveRep: async t => { try { await sb("error_reports?id=eq." + encodeURIComponent(t.dataset.id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ status:"resolved" }) }); toast("Report resolved"); loadReports(); } catch (e) { toast(e.message); } },
   dedupStage: () => {
@@ -897,10 +1280,18 @@ const actions = {
     const df = fixDiff(d) || "Medium";
     staged.forEach(q => q.difficulty = df); renderStage(); toast(`All set to ${df}`);
   },
-  addBlank() { staged.push({ question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, subtopic:$("txt-subtopic").value.trim(), q_type:"Clinical Case", difficulty:$("sel-diff").value, image_hint:"", sources:[] }); renderStage(); },
+  addBlank() {
+    staged.push({ id:null, question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, topic:$("txt-topic").value.trim(), subtopic:$("txt-subtopic").value.trim(), q_type:Q_TYPES[0], difficulty:$("sel-diff").value, image_url:"", image_hint:"", sources:[] });
+    renderStage();
+  },
   clearStage: async () => { if (await dialog("Clear staged", "Discard all staged questions?")) { staged = []; renderStage(); } },
-  dlJson: () => download("mbbs_questions.json", JSON.stringify(staged, null, 2), "application/json"),
-  dlBankCsv: () => download("mbbs_question_bank.csv", csv([["subject","question","option_a","option_b","option_c","option_d","correct","explanation"], ...bankRows.map(r => [r.subject, r.question, ...(r.options||[]), (r.answer||r.correct_answer||"ABCD"[r.correct]||""), r.explanation])]), "text/csv;charset=utf-8"),
+  dlJson: () => download("mbbs_staged_questions.json", JSON.stringify(staged, null, 2), "application/json"),
+  dlBankJson: () => download("mbbs_question_bank_full.json", JSON.stringify(bankRows.map(exportObject), null, 2), "application/json"),
+  dlBankCsv: () => {
+    const cols = ["id","subject","topic","subtopic","q_type","difficulty","question","option_a","option_b","option_c","option_d","correct","explanation","image_url","image_hint"];
+    const data = bankRows.map(r => { const o = exportObject(r); return cols.map(c => o[c]); });
+    download("mbbs_question_bank_full.csv", csv([cols, ...data]), "text/csv;charset=utf-8");
+  },
   dlAuditCsv: () => download("submissions_audit.csv", csv([["student","id","test","score","accuracy","time"], ...auditRows.map(auditMap)]), "text/csv;charset=utf-8"),
   addSubject: async () => { const n = await dialog("New subject", "Enter subject name", true); if (n?.trim() && !subjects.includes(n.trim())) { subjects.push(n.trim()); saveSubs(); } },
   delSubject: async t => { const i = +t.dataset.i; if (await dialog("Delete subject", `Delete "${subjects[i]}"?`)) { subjects.splice(i, 1); saveSubs(); } },
@@ -911,15 +1302,27 @@ document.addEventListener("click", e => {
   const n = e.target.closest("[data-tab]"); if (n) return setTab(n.dataset.tab);
   const b = e.target.closest("[data-act]"); if (b && actions[b.dataset.act]) actions[b.dataset.act](b);
 });
-$("bk-search").addEventListener("input", renderBank);
+document.addEventListener("change", e => {
+  if (e.target.id === "bk-check-all") {
+    document.querySelectorAll(".bk-chk").forEach(c => c.checked = e.target.checked);
+    updateBulkBar();
+  } else if (e.target.classList.contains("bk-chk")) {
+    updateBulkBar();
+  }
+});
+["bk-search","bk-topic","bk-subtopic"].forEach(id => $(id).addEventListener("input", renderBank));
+["bk-type","bk-diff"].forEach(id => $(id).addEventListener("change", renderBank));
 $("au-search").addEventListener("input", renderAudits);
+
 $("json-file").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const arr = parseJson(await f.text());
     if (!Array.isArray(arr)) throw Error("JSON must be an array.");
-    staged.push(...arr.map(q => normalize(q))); renderStage();
-    toast(`Loaded ${arr.length} questions from JSON`);
+    staged.push(...arr.map(q => normalize(q)));
+    renderStage();
+    log(`Loaded ${arr.length} item(s) from ${f.name} for validation preview. Nothing written to Supabase yet.`, "#047857");
+    $("stage").scrollIntoView({ behavior:"smooth" });
   } catch (err) { toast(err.message); }
   e.target.value = "";
 });
