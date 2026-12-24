@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#002147">
-<title>MBBS Admin Command Center — FMGE Edition</title>
+<title>MBBS Admin Command Center — AI Research Edition</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -47,12 +47,12 @@
       <div class="w-9 h-9 rounded-xl bg-[#002147] text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
       <div>
         <div class="text-sm font-bold text-slate-900 leading-none">MBBS Admin</div>
-        <div class="text-[10px] font-semibold text-[#165494] mt-1">FMGE Command Center</div>
+        <div class="text-[10px] font-semibold text-[#165494] mt-1">AI Research Center</div>
       </div>
     </div>
     <nav class="p-3 space-y-1 text-xs font-semibold" id="side-nav">
       <button data-tab="dash" class="side-on w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-chart-simple w-4"></i>Dashboard</button>
-      <button data-tab="importer" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-wand-magic-sparkles w-4"></i>AI &amp; JSON Importer</button>
+      <button data-tab="importer" class="side-off w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition"><i class="fa-solid fa-wand-magic-sparkles w-4"></i>AI Research &amp; Import</button>
       <button data-tab="bank" class="side-off w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition">
         <span class="flex items-center gap-3"><i class="fa-solid fa-database w-4"></i>Question Bank</span>
         <span id="side-q-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold mono">–</span>
@@ -96,7 +96,7 @@
   <header class="hidden md:flex h-16 bg-white border-b border-slate-200 px-6 items-center justify-between shrink-0">
     <div class="text-sm font-bold text-slate-900" id="desk-title">Dashboard</div>
     <div class="flex items-center gap-2">
-      <button data-tab="importer" class="btn b1"><i class="fa-solid fa-plus mr-1.5"></i>Add / Import MCQs</button>
+      <button data-tab="importer" class="btn b1"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Research &amp; Generate</button>
       <button data-tab="students" class="btn b2"><i class="fa-solid fa-bolt mr-1 text-amber-600"></i>New Trial ID</button>
     </div>
   </header>
@@ -138,52 +138,69 @@
       </div>
     </section>
 
-    <!-- 2. AI & JSON IMPORTER -->
+    <!-- 2. AI RESEARCH & IMPORTER -->
     <section id="tab-importer" class="sec">
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Target Subject</label><select id="sel-subject" class="w-full px-3 py-2.5 font-semibold"></select></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Sub-topic</label><input id="txt-subtopic" type="text" placeholder="e.g. Lower Limb" class="w-full px-3 py-2.5"></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Difficulty</label><select id="sel-diff" class="w-full px-3 py-2.5 font-semibold"><option>Medium</option><option>Easy</option><option>Hard</option></select></div>
-        </div>
-      </div>
-
-      <!-- Gemini Generator -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-wand-magic-sparkles text-[#165494] mr-1.5"></i>Generate MCQs with Gemini</h2>
-            <p class="text-xs text-slate-500">Creates FMGE-style MCQs and loads them into the staging preview below.</p>
+            <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-microscope text-[#165494] mr-1.5"></i>AI Research &amp; Multi-Type Generator</h2>
+            <p class="text-xs text-slate-500">Researches guidelines via Google Search grounding and generates tagged FMGE MCQs.</p>
           </div>
           <label class="btn b2 sm cursor-pointer">
             <i class="fa-solid fa-file-import mr-1 text-[#165494]"></i>Import JSON
             <input id="json-file" type="file" accept=".json,application/json" hidden>
           </label>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-          <div class="md:col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic</label><input id="gen-topic" type="text" placeholder="e.g. Brachial plexus, cardiac cycle, anemia" class="w-full px-3 py-2.5"></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Number of MCQs</label><input id="gen-count" type="number" min="1" max="25" value="5" class="w-full px-3 py-2.5"></div>
-          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty</label><select id="gen-diff" class="w-full px-3 py-2.5 font-semibold"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Target Subject</label><select id="sel-subject" class="w-full px-3 py-2.5 font-semibold"></select></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Sub-topic</label><input id="txt-subtopic" type="text" placeholder="e.g. Lower Limb" class="w-full px-3 py-2.5"></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Default Difficulty</label><select id="sel-diff" class="w-full px-3 py-2.5 font-semibold"><option>Medium</option><option>Easy</option><option>Hard</option></select></div>
         </div>
-        <div class="text-xs"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Extra Instructions (optional)</label><input id="gen-notes" type="text" placeholder="e.g. FMGE style clinical vignettes, focus on diagnosis" class="w-full px-3 py-2.5"></div>
-        <button class="btn b1" id="generate" data-act="generateMcqs"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Generate MCQs</button>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="md:col-span-2"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Topic to Research</label><input id="gen-topic" type="text" placeholder="e.g. Brachial plexus, Nephrotic syndrome, Beta-blocker toxicity" class="w-full px-3 py-2.5"></div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Question Type</label>
+            <select id="gen-type" class="w-full px-3 py-2.5 font-semibold">
+              <option value="Auto-Mix">Auto-Mix (All Types)</option>
+              <option value="Clinical Case">Clinical Case / Vignette</option>
+              <option value="One-Liner">One-Liner / Direct Recall</option>
+              <option value="EXCEPT">EXCEPT / Negative</option>
+              <option value="Image-Based">Image-Based Prompt (IBQ)</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <div class="w-20"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Count</label><input id="gen-count" type="number" min="1" max="20" value="6" class="w-full px-2.5 py-2.5"></div>
+            <div class="flex-1"><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Difficulty</label><select id="gen-diff" class="w-full px-2 py-2.5 font-semibold"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input id="use-search" type="checkbox" checked class="w-4 h-4 accent-[#002147]">
+            <span><i class="fa-brands fa-google text-[#165494] mr-1"></i>Live Web Research (Google Search Grounding)</span>
+          </label>
+          <button class="btn b1" id="generate" data-act="generateMcqs"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Research &amp; Generate MCQs</button>
+        </div>
+        <div class="text-xs"><input id="gen-notes" type="text" placeholder="Optional extra instructions (e.g. include lab values, focus on drug of choice)…" class="w-full px-3 py-2"></div>
       </div>
 
       <!-- PDF Dropzone + Raw Text -->
-      <div class="drop bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-[#165494] transition" id="drop">
-        <input id="pdf" type="file" accept="application/pdf" hidden>
-        <i class="fa-solid fa-file-pdf text-2xl text-[#165494] mb-1.5"></i>
-        <div id="pdf-label" class="text-xs font-bold text-slate-900">Click or drag a searchable PDF here</div>
-        <p class="text-[11px] text-slate-500 mt-1">PDF text is extracted locally in your browser.</p>
-        <button class="btn br sm mt-2" id="remove-pdf" data-act="clearPdf" style="display:none">Remove PDF</button>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3 text-xs">
-        <label class="block text-[10px] font-bold uppercase text-slate-500">Or paste questions / text</label>
-        <textarea id="raw" rows="4" placeholder="Paste MCQs, answer keys, or syllabus text…" class="w-full p-3"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button class="btn b1" id="extract" data-act="extract"><i class="fa-solid fa-microchip mr-1.5"></i>Run AI Extraction</button>
-          <button class="btn b2" data-act="addBlank">+ Add Question Manually</button>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="drop bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-[#165494] transition flex flex-col justify-center" id="drop">
+          <input id="pdf" type="file" accept="application/pdf" hidden>
+          <i class="fa-solid fa-file-pdf text-2xl text-[#165494] mb-1.5"></i>
+          <div id="pdf-label" class="text-xs font-bold text-slate-900">Click or drag a searchable PDF here</div>
+          <p class="text-[11px] text-slate-500 mt-1">Text is extracted locally in your browser.</p>
+          <button class="btn br sm mt-2 self-center" id="remove-pdf" data-act="clearPdf" style="display:none">Remove PDF</button>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs">
+          <textarea id="raw" rows="3" placeholder="Or paste raw MCQs / answer keys / syllabus notes…" class="w-full p-2.5"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn b1 sm" id="extract" data-act="extract"><i class="fa-solid fa-microchip mr-1"></i>Extract with AI</button>
+            <button class="btn b2 sm" data-act="addBlank">+ Add Manually</button>
+          </div>
         </div>
       </div>
 
@@ -192,15 +209,16 @@
       <!-- Staged Preview -->
       <div id="stage" style="display:none;flex-direction:column;gap:12px" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-          <h2 class="text-sm font-bold text-slate-900">Preview (<span id="q-count">0</span>)</h2>
-          <div class="flex flex-wrap gap-2">
+          <h2 class="text-sm font-bold text-slate-900">Review Preview (<span id="q-count">0</span>)</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="btn b2 sm" data-act="dedupStage"><i class="fa-solid fa-broom mr-1"></i>Remove Duplicates</button>
             <button class="btn b2 sm" data-act="bulkTag">Bulk Tag</button>
-            <button class="btn b2 sm" data-act="clearStage">Clear All</button>
-            <button class="btn b2 sm" data-act="dlJson">Download JSON</button>
+            <button class="btn b2 sm" data-act="dlJson">JSON</button>
+            <button class="btn br sm" data-act="clearStage">Clear</button>
             <button class="btn bg sm" id="save" data-act="save"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Save to Supabase</button>
           </div>
         </div>
-        <div id="q-list" class="space-y-3 max-h-[620px] overflow-y-auto cs"></div>
+        <div id="q-list" class="space-y-3 max-h-[650px] overflow-y-auto cs"></div>
       </div>
     </section>
 
@@ -294,7 +312,7 @@
 
       <details class="bg-white border border-slate-200 rounded-2xl p-4 text-xs">
         <summary class="font-bold text-[#002147] cursor-pointer">One-time Database Setup (SQL)</summary>
-        <p class="text-slate-500 mt-2 mb-2">Run once in Supabase SQL Editor to create <code>students</code>, <code>submissions</code>, <code>error_reports</code>, access policies, and <code>DEMO-001 / demo123</code>.</p>
+        <p class="text-slate-500 mt-2 mb-2">Run once in Supabase SQL Editor to create <code>students</code>, <code>submissions</code>, and <code>error_reports</code>.</p>
         <textarea id="sql" rows="8" readonly class="w-full p-3 mono text-[11px] bg-slate-50"></textarea>
         <button class="btn b2 sm mt-2" data-act="copySql">Copy SQL</button>
       </details>
@@ -403,7 +421,7 @@ async function countOf(t) {
   return +(r.headers.get("content-range") || "").split("/")[1] || 0;
 }
 
-const TAB_NAMES = { dash:"Dashboard", importer:"AI & JSON Importer", bank:"Question Bank", reports:"Error Reports", curriculum:"Subjects", audits:"Audits", students:"Students & Trials", settings:"Settings" };
+const TAB_NAMES = { dash:"Dashboard", importer:"AI Research & Import", bank:"Question Bank", reports:"Error Reports", curriculum:"Subjects", audits:"Audits", students:"Students & Trials", settings:"Settings" };
 function setTab(n) {
   document.querySelectorAll("#side-nav [data-tab]").forEach(b => {
     const on = b.dataset.tab === n;
@@ -458,51 +476,61 @@ function saveSettings() {
   toast("Settings saved");
 }
 
-/* ---------- GEMINI AI ---------- */
+/* ---------- GEMINI AI WITH GOOGLE SEARCH GROUNDING ---------- */
 const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
 async function sendGemini(key, model, payload) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   return fetch(url, { method:"POST", headers:{ "Content-Type":"application/json", "x-goog-api-key":key }, body:payload });
 }
-async function gemini(text) {
+async function gemini(prompt, useSearch=false) {
   const c = cfg();
   if (!c.keys.length) throw Error("Add a Gemini API key in Settings first.");
-  const prompt = `Extract multiple-choice questions from the source into ONLY a valid JSON array. Each item must be {"question":"...","options":["A text","B text","C text","D text"],"correct":0,"explanation":"brief rationale","subtopic":"specific topic","difficulty":"Easy or Medium or Hard"}. Exactly four options. correct is integer 0-3.\nSOURCE:\n${text}`;
-  const payload = JSON.stringify({ contents:[{ parts:[{ text:prompt }] }], generationConfig:{ temperature:.1, responseMimeType:"application/json" } });
+  const bodyObj = {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { temperature: useSearch ? 0.2 : 0.1 }
+  };
+  if (useSearch) bodyObj.tools = [{ google_search: {} }];
+  else bodyObj.generationConfig.responseMimeType = "application/json";
+
+  const payload = JSON.stringify(bodyObj);
   let last = "No request completed.";
   const models = [c.model, ...MODELS].filter((m, i, a) => a.indexOf(m) === i);
   for (let ki = 0; ki < c.keys.length; ki++) {
     for (const model of models) {
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          log(`Requesting ${model} (key ${ki+1}/${c.keys.length}, attempt ${attempt+1}/3)…`);
+          log(`Researching with ${model}${useSearch ? " + Google Search" : ""} (key ${ki+1}/${c.keys.length})…`);
           const res = await sendGemini(c.keys[ki], model, payload);
           if (res.ok) {
             const data = await res.json();
             const txt = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+            const chunks = data.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+            const sources = chunks.map(ch => ch.web?.title || ch.web?.uri).filter(Boolean).slice(0, 3);
             if (!txt) throw Error("Empty response from Gemini.");
-            return parseJson(txt);
+            const parsed = parseJson(txt);
+            return { items: Array.isArray(parsed) ? parsed : [parsed], sources };
           }
           let body = {}; try { body = await res.json(); } catch {}
-          last = `${model} / key ${ki+1}: HTTP ${res.status} — ${body.error?.message || ""}`;
-          if ([429,500,502,503].includes(res.status) && attempt < 2) { await wait(Math.min(1000 * 2 ** attempt, 5000)); continue; }
+          last = `${model}: HTTP ${res.status} — ${body.error?.message || ""}`;
+          if ([429,500,502,503].includes(res.status) && attempt < 1) { await wait(1200); continue; }
           break;
-        } catch (e) { last = e.message; if (attempt < 2) { await wait(800 * 2 ** attempt); continue; } break; }
+        } catch (e) { last = e.message; break; }
       }
     }
   }
   throw Error("All Gemini attempts failed. Last error: " + last);
 }
+
 function parseJson(s) {
   s = s.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
   try { return JSON.parse(s); } catch {
     const a = s.indexOf("["), b = s.lastIndexOf("]");
     if (a >= 0 && b > a) return JSON.parse(s.slice(a, b + 1));
-    throw Error("Could not parse JSON array.");
+    throw Error("Could not parse JSON array from AI response.");
   }
 }
 function fixDiff(d) { d = String(d || "").toLowerCase(); return d.includes("easy") ? "Easy" : d.includes("hard") ? "Hard" : d.includes("med") ? "Medium" : ""; }
-function normalize(q) {
+function normalize(q, sources=[]) {
   let opts = Array.isArray(q.options) ? q.options.slice(0, 4).map(x => String(x ?? "").replace(/^\s*[A-Da-d1-4][).:]\s*/, "").trim()) : [];
   while (opts.length < 4) opts.push("");
   let c = q.correct;
@@ -515,7 +543,10 @@ function normalize(q) {
     explanation: String(q.explanation || "").trim(),
     subject: q.subject || $("sel-subject").value,
     subtopic: String(q.subtopic || q.sub_topic || q.topic || $("txt-subtopic").value || "").trim(),
-    difficulty: fixDiff(q.difficulty) || $("sel-diff").value
+    q_type: String(q.q_type || q.type || "Clinical Case").trim(),
+    difficulty: fixDiff(q.difficulty) || $("sel-diff").value,
+    image_hint: String(q.image_hint || "").trim(),
+    sources: q.sources || sources
   };
 }
 const keyQ = q => q.question.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 120);
@@ -527,12 +558,19 @@ function renderStage() {
   $("q-list").innerHTML = staged.map((q, i) => {
     const k = keyQ(q), dup = seen.has(k); seen.add(k);
     const subOpts = (subjects.includes(q.subject) ? subjects : [...subjects, q.subject].filter(Boolean)).map(x => `<option ${x===q.subject?"selected":""}>${esc(x)}</option>`).join("");
+    const srcHtml = (q.sources && q.sources.length) ? `<div class="text-[10px] text-[#165494] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1"><i class="fa-brands fa-google mr-1"></i><b>Sources:</b> ${q.sources.map(esc).join(" • ")}</div>` : "";
+    const imgHtml = q.image_hint ? `<div class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1"><i class="fa-regular fa-image mr-1"></i><b>Suggested Image:</b> ${esc(q.image_hint)}</div>` : "";
     return `
       <div class="border border-slate-200 bg-slate-50 rounded-xl p-4 space-y-2.5 text-xs ${dup?"dup":""}">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><b class="text-slate-900">Q${i+1}</b>${dup?'<span class="chip text-amber-800 bg-amber-100 border-amber-300">Duplicate</span>':'<span class="chip text-emerald-800 bg-emerald-50 border-emerald-200">Ready</span>'}</div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <b class="text-slate-900">Q${i+1}</b>
+            <span class="chip text-[#002147] bg-white border-slate-300">${esc(q.q_type || "MCQ")}</span>
+            ${dup?'<span class="chip text-amber-800 bg-amber-100 border-amber-300">Duplicate</span>':'<span class="chip text-emerald-800 bg-emerald-50 border-emerald-200">Ready</span>'}
+          </div>
           <button class="btn br sm" data-act="delStage" data-i="${i}">Remove</button>
         </div>
+        ${srcHtml}${imgHtml}
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select data-f="subject" data-i="${i}" class="px-2.5 py-1.5">${subOpts}</select>
           <input type="text" data-f="subtopic" data-i="${i}" value="${esc(q.subtopic||"")}" placeholder="Topic" class="px-2.5 py-1.5">
@@ -571,9 +609,9 @@ async function extract() {
     const chunks = []; for (let i = 0; i < text.length; i += 12000) chunks.push(text.slice(i, i + 12000));
     let got = [];
     for (let i = 0; i < chunks.length; i++) {
-      log(`Extracting batch ${i+1}/${chunks.length}…`);
-      const r = await gemini(chunks[i]);
-      if (Array.isArray(r)) got.push(...r.map(normalize));
+      const prompt = `Extract multiple-choice questions from the source into ONLY a valid JSON array. Each item: {"question":"...","options":["A","B","C","D"],"correct":0,"explanation":"brief rationale","subtopic":"topic","q_type":"Clinical Case | One-Liner | EXCEPT | Image-Based","difficulty":"Easy | Medium | Hard"}.\nSOURCE:\n${chunks[i]}`;
+      const { items } = await gemini(prompt, false);
+      got.push(...items.map(q => normalize(q)));
       if (i < chunks.length - 1) await wait(900);
     }
     got = got.filter(q => q.question.length > 5);
@@ -585,19 +623,36 @@ async function extract() {
 
 async function generateMcqs() {
   const topic = $("gen-topic").value.trim();
-  if (topic.length < 2) return toast("Enter a topic first.");
-  const count = Math.max(1, Math.min(25, parseInt($("gen-count").value, 10) || 5));
-  const diff = $("gen-diff").value, sub = $("sel-subject").value, notes = $("gen-notes").value.trim();
+  if (topic.length < 2) return toast("Enter a topic to research first.");
+  const count = Math.max(1, Math.min(20, parseInt($("gen-count").value, 10) || 6));
+  const diff = $("gen-diff").value, sub = $("sel-subject").value, qtype = $("gen-type").value;
+  const notes = $("gen-notes").value.trim(), useSearch = $("use-search").checked;
   const btn = $("generate"); btn.disabled = true;
+
   try {
-    const prompt = `Create exactly ${count} original FMGE-style medical MCQs for MBBS students.\nSubject: ${sub}\nTopic: ${topic}\nDifficulty: ${diff}\nNotes: ${notes||"None"}.\nReturn ONLY a valid JSON array of {"question":"...","options":["A","B","C","D"],"correct":0,"explanation":"...","subtopic":"${topic}","difficulty":"${diff}"}.`;
-    const r = await gemini(prompt);
-    const qs = (Array.isArray(r) ? r : []).map(normalize).filter(q => q.question.length > 5);
-    qs.forEach(q => { q.subtopic = topic; q.difficulty = diff; });
+    const typeRule = qtype === "Auto-Mix"
+      ? `Mix question styles evenly across Clinical Case vignettes, One-Liner recall, EXCEPT/negative questions, and Image-Based prompts (include an "image_hint" describing the exact X-ray/ECG/slide to attach).`
+      : `Every question must be strictly "${qtype}" style.` + (qtype === "Image-Based" ? ` Include an "image_hint" describing the exact clinical image/ECG/X-ray to attach.` : "");
+
+    const prompt = `You are a medical exam author creating ${count} verified, high-yield FMGE-style MCQs for MBBS students.
+Subject: ${sub}
+Topic: ${topic}
+Difficulty: ${diff}
+Question Type Requirement: ${typeRule}
+Extra Instructions: ${notes || "None"}.
+
+Verify current medical consensus, drug of choice, and diagnostic criteria before writing each question.
+Return ONLY a valid JSON array (no markdown outside the array). Every item must be:
+{"question":"...","options":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Concise clinical rationale explaining why the answer is right and briefly ruling out the distractors.","subtopic":"${topic}","q_type":"Clinical Case | One-Liner | EXCEPT | Image-Based","difficulty":"${diff}","image_hint":""}`;
+
+    const { items, sources } = await gemini(prompt, useSearch);
+    const qs = items.map(q => normalize(q, sources)).filter(q => q.question.length > 5);
+    if (!qs.length) throw Error("AI returned no usable MCQs.");
+    qs.forEach(q => { q.subject = sub; q.subtopic = topic; q.difficulty = diff; });
     staged.push(...qs); renderStage();
-    log(`Generated ${qs.length} MCQs for "${topic}".`, "#047857");
+    log(`Researched & generated ${qs.length} MCQs for "${topic}"${sources.length ? " (grounded with Google Search)" : ""}. Review before saving.`, "#047857");
     $("stage").scrollIntoView({ behavior:"smooth" });
-  } catch (e) { log("Generation failed: " + e.message, "#b91c1c"); }
+  } catch (e) { log("AI research failed: " + e.message, "#b91c1c"); }
   finally { btn.disabled = false; }
 }
 
@@ -831,13 +886,18 @@ const actions = {
   editBank: t => editBank(t.dataset.id),
   delBank: t => delBank(t.dataset.id),
   resolveRep: async t => { try { await sb("error_reports?id=eq." + encodeURIComponent(t.dataset.id), { method:"PATCH", headers:{ Prefer:"return=minimal" }, body:JSON.stringify({ status:"resolved" }) }); toast("Report resolved"); loadReports(); } catch (e) { toast(e.message); } },
+  dedupStage: () => {
+    const seen = new Set(), before = staged.length;
+    staged = staged.filter(q => { const k = keyQ(q); if (seen.has(k)) return false; seen.add(k); return true; });
+    renderStage(); toast(`Removed ${before - staged.length} duplicate(s)`);
+  },
   bulkTag: async () => {
     const d = await dialog("Bulk Difficulty", "Set difficulty for all staged questions (Easy, Medium, Hard):", true, $("sel-diff").value);
     if (!d) return;
     const df = fixDiff(d) || "Medium";
     staged.forEach(q => q.difficulty = df); renderStage(); toast(`All set to ${df}`);
   },
-  addBlank() { staged.push({ question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, subtopic:$("txt-subtopic").value.trim(), difficulty:$("sel-diff").value }); renderStage(); },
+  addBlank() { staged.push({ question:"", options:["","","",""], correct:0, explanation:"", subject:$("sel-subject").value, subtopic:$("txt-subtopic").value.trim(), q_type:"Clinical Case", difficulty:$("sel-diff").value, image_hint:"", sources:[] }); renderStage(); },
   clearStage: async () => { if (await dialog("Clear staged", "Discard all staged questions?")) { staged = []; renderStage(); } },
   dlJson: () => download("mbbs_questions.json", JSON.stringify(staged, null, 2), "application/json"),
   dlBankCsv: () => download("mbbs_question_bank.csv", csv([["subject","question","option_a","option_b","option_c","option_d","correct","explanation"], ...bankRows.map(r => [r.subject, r.question, ...(r.options||[]), (r.answer||r.correct_answer||"ABCD"[r.correct]||""), r.explanation])]), "text/csv;charset=utf-8"),
@@ -858,7 +918,7 @@ $("json-file").addEventListener("change", async e => {
   try {
     const arr = parseJson(await f.text());
     if (!Array.isArray(arr)) throw Error("JSON must be an array.");
-    staged.push(...arr.map(normalize)); renderStage();
+    staged.push(...arr.map(q => normalize(q))); renderStage();
     toast(`Loaded ${arr.length} questions from JSON`);
   } catch (err) { toast(err.message); }
   e.target.value = "";
