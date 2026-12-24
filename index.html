@@ -133,7 +133,6 @@
 
     <!-- TAB 1: HOME -->
     <section id="tab-home" class="space-y-4">
-      <!-- Daily Goal Banner -->
       <div class="bg-[#002147] text-white rounded-2xl p-4 md:p-5 flex items-center justify-between shadow-sm">
         <div>
           <div class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Today's FMGE Goal</div>
@@ -147,7 +146,6 @@
         </svg>
       </div>
 
-      <!-- Action Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
@@ -179,7 +177,6 @@
         </button>
       </div>
 
-      <!-- Quick Subject Cards -->
       <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Subjects</h3>
@@ -193,8 +190,8 @@
     <section id="tab-subjects" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 md:p-6 border border-slate-200 shadow-sm">
         <h3 class="text-sm font-bold text-slate-900 mb-1">FMGE Custom Test Builder</h3>
-        <p class="text-[11px] text-slate-500 mb-4">Select a subject, topic, difficulty &amp; length to start your CBT session.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <p class="text-[11px] text-slate-500 mb-4">Select a subject, topic, question type, difficulty &amp; length to start your CBT session.</p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Subject</label>
             <select id="b-sub" onchange="switchSubject(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"></select>
@@ -202,6 +199,16 @@
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Topic</label>
             <select id="b-topic" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"><option value="">All topics</option></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Question Type</label>
+            <select id="b-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+              <option value="">All types</option>
+              <option value="Clinical Case / Vignette">Clinical Case / Vignette</option>
+              <option value="One-Liner / Direct Recall">One-Liner / Direct Recall</option>
+              <option value="EXCEPT / Negative">EXCEPT / Negative</option>
+              <option value="Image-Based Prompt (IBQ)">Image-Based Prompt (IBQ)</option>
+            </select>
           </div>
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Difficulty</label>
@@ -228,7 +235,7 @@
 
       <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-200 shadow-sm">
         <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide mb-3">Mixed Subjects Test</h4>
-        <div id="c-subs" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-medium mb-3"></div>
+        <div id="c-subs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs font-medium mb-3"></div>
         <button onclick="startCustomMixed()" class="w-full md:w-auto md:px-6 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800">Start Mixed Test (<span id="mixed-n">10</span> Qs)</button>
       </div>
     </section>
@@ -257,7 +264,6 @@
 
   <!-- ==================== LIVE CBT EXAM VIEW ==================== -->
   <section id="view-exam" class="hidden flex-1 flex flex-col bg-[#f4f6f9] h-screen fixed inset-0 z-30">
-    <!-- Exam Topbar -->
     <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0">
       <div class="min-w-0">
         <div id="ex-title" class="text-xs md:text-sm font-bold text-slate-900 truncate">Exam</div>
@@ -274,9 +280,7 @@
     </div>
     <div class="w-full h-1 bg-slate-200"><div id="ex-bar" class="h-full bg-[#002147] transition-all" style="width:0%"></div></div>
 
-    <!-- Split Grid -->
     <div class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <!-- Left: Question -->
       <div class="lg:col-span-8 xl:col-span-9 overflow-y-auto cs p-4 md:p-6 pb-28 lg:pb-8 space-y-3.5 max-w-4xl w-full mx-auto">
         <div class="flex items-center justify-between text-[11px]">
           <div class="flex gap-1 bg-white p-0.5 rounded-lg border border-slate-200">
@@ -288,11 +292,12 @@
 
         <div class="bg-white rounded-2xl p-4 md:p-6 border border-slate-200 shadow-sm">
           <div id="ex-tags" class="flex flex-wrap gap-1.5 mb-3"></div>
-          <p id="ex-q" class="text-[14px] md:text-[15.5px] leading-relaxed font-medium text-slate-900"></p>
-          <div id="ex-img-box" class="hidden mt-4 text-center">
+          <!-- Image renders ABOVE question when image_url is present; image_hint is NEVER shown to students -->
+          <div id="ex-img-box" class="hidden mb-4 text-center">
             <img id="ex-img" onclick="zoomImg(this.src)" src="" alt="Clinical image" class="max-h-64 mx-auto rounded-xl border border-slate-300 cursor-zoom-in">
             <div class="text-[10px] text-slate-500 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Tap image to zoom</div>
           </div>
+          <p id="ex-q" class="text-[14px] md:text-[15.5px] leading-relaxed font-medium text-slate-900"></p>
         </div>
 
         <div class="flex items-center justify-between text-[10px] font-bold">
@@ -326,7 +331,6 @@
         </div>
       </div>
 
-      <!-- Right: Desktop Question Palette -->
       <aside class="hidden lg:flex flex-col justify-between lg:col-span-4 xl:col-span-3 bg-white border-l border-slate-200 p-5">
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wide text-slate-700 mb-3">Question Palette</h4>
@@ -341,7 +345,6 @@
       </aside>
     </div>
 
-    <!-- Mobile / Tablet Exam Bottom Dock -->
     <div class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-3 pt-2.5 flex items-center gap-2 z-20" style="padding-bottom:max(.6rem,env(safe-area-inset-bottom))">
       <button id="btn-prev" onclick="step(-1)" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 disabled:opacity-40">Prev</button>
       <button onclick="openPalette()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs"><i class="fa-solid fa-table-cells mr-1"></i><span id="mx-badge">0/0</span></button>
@@ -449,6 +452,14 @@ const REST = "https://iafqcssktvejitssqawi.supabase.co/rest/v1";
 const KEY = "sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C";
 const H = { apikey: KEY, Authorization: "Bearer " + KEY };
 
+const SUBJECTS = [
+  "Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology",
+  "Microbiology", "Forensic Medicine", "Community Medicine", "Medicine",
+  "Surgery", "Obstetrics & Gynaecology", "Paediatrics", "Ophthalmology",
+  "ENT", "Orthopaedics", "Dermatology", "Psychiatry", "Radiology",
+  "Anaesthesiology", "Radiotherapy"
+];
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -456,9 +467,9 @@ const SV = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const shuf = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const DC = { Easy:"text-emerald-800 bg-emerald-50 border-emerald-200", Medium:"text-amber-800 bg-amber-50 border-amber-200", Hard:"text-red-800 bg-red-50 border-red-200" };
 const dchip = d => d ? `<span class="chip ${DC[d] || DC.Medium}">${esc(d)}</span>` : "";
-const tchip = t => `<span class="chip text-[#002147] bg-slate-100 border-slate-300">${esc(t || "General")}</span>`;
+const tchip = t => t ? `<span class="chip text-[#002147] bg-slate-100 border-slate-300">${esc(t)}</span>` : "";
 
-let SUBS = ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Pathology"];
+let SUBS = [...SUBJECTS];
 let subject = "Anatomy", user = null, formal = false, pickedN = 10, ex = {}, activeDrillTab = "mistakes";
 
 try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch {}
@@ -568,8 +579,11 @@ async function loadSubjects() {
     const r = await fetch(`${REST}/questions?select=subject&limit=2000`, { headers: H });
     const d = await r.json();
     if (Array.isArray(d) && d.length) {
-      const u = [...new Set(d.map(x => x.subject).filter(Boolean))].sort();
-      if (u.length) { SUBS = u; if (!SUBS.includes(subject)) subject = SUBS[0]; fillSubjects(); if (user) switchSubject(subject); }
+      const dbSubs = [...new Set(d.map(x => x.subject).filter(Boolean))];
+      SUBS = [...new Set([...SUBJECTS, ...dbSubs])];
+      if (!SUBS.includes(subject)) subject = SUBS[0];
+      fillSubjects();
+      if (user) switchSubject(subject);
     }
   } catch {}
 }
@@ -578,9 +592,12 @@ async function switchSubject(s) {
   subject = s;
   $("b-topic").innerHTML = '<option value="">All topics</option>';
   try {
-    const r = await fetch(`${REST}/questions?select=sub_topic&subject=eq.${encodeURIComponent(s)}&limit=2000`, { headers: H });
+    const r = await fetch(`${REST}/questions?select=topic,subtopic,sub_topic&subject=eq.${encodeURIComponent(s)}&limit=2000`, { headers: H });
     const d = await r.json(), c = {};
-    (Array.isArray(d) ? d : []).forEach(x => { const t = x.sub_topic || "General"; c[t] = (c[t] || 0) + 1; });
+    (Array.isArray(d) ? d : []).forEach(x => {
+      const t = (x.topic || x.subtopic || x.sub_topic || "General").trim();
+      c[t] = (c[t] || 0) + 1;
+    });
     const total = Object.values(c).reduce((a, b) => a + b, 0);
     $("b-topic").innerHTML = `<option value="">All topics (${total})</option>` + Object.keys(c).sort().map(t => `<option value="${esc(t)}">${esc(t)} (${c[t]})</option>`).join("");
   } catch {}
@@ -594,13 +611,13 @@ function pickN(n, el) {
 }
 
 /* ---------- QUESTION FETCH ---------- */
-async function fetchQs({ subs, topic, diff, n }) {
+async function fetchQs({ subs, topic, qtype, diff, n }) {
   let rows = [];
   if (user?.demo) n = Math.min(n, 10);
   try {
     let u = `${REST}/questions?select=*&limit=500&subject=in.(${subs.map(s => encodeURIComponent('"' + s + '"')).join(",")})`;
-    if (topic) u += "&sub_topic=eq." + encodeURIComponent(topic);
-    if (diff) u += "&difficulty=eq." + diff;
+    if (diff) u += "&difficulty=eq." + encodeURIComponent(diff);
+    if (qtype) u += "&q_type=eq." + encodeURIComponent(qtype);
     const d = await (await fetch(u, { headers: H })).json();
     if (Array.isArray(d)) rows = d;
   } catch {}
@@ -610,29 +627,36 @@ async function fetchQs({ subs, topic, diff, n }) {
         const d = await (await fetch(`${API}/api/questions?subject=${encodeURIComponent(s)}&limit=200`)).json();
         if (Array.isArray(d)) rows.push(...d);
       }
-      rows = rows.filter(q => (!topic || q.sub_topic === topic) && (!diff || q.difficulty === diff));
+      rows = rows.filter(q => (!diff || q.difficulty === diff) && (!qtype || q.q_type === qtype));
     } catch {}
+  }
+  if (topic) {
+    const tl = topic.toLowerCase();
+    rows = rows.filter(q => String(q.topic || q.subtopic || q.sub_topic || "").trim().toLowerCase() === tl);
   }
   return shuf(rows).slice(0, n);
 }
 
 function prep(q, i, meta) {
-  const opts = (Array.isArray(q.options) ? q.options : []).map(String);
+  const opts = (Array.isArray(q.options) ? q.options : [q.option_a || "", q.option_b || "", q.option_c || "", q.option_d || ""]).map(String);
   let ct = q.correctText;
   if (ct == null) {
-    const a = String(q.answer ?? q.correct_answer ?? q.correct ?? "").trim();
+    const a = String(q.correct ?? q.correct_answer ?? q.answer ?? "").trim();
     if (/^[A-Da-d]$/.test(a)) ct = opts["ABCD".indexOf(a.toUpperCase())];
-    else if (/^[0-3]$/.test(a) && q.answer == null && q.correct_answer == null) ct = opts[+a];
+    else if (/^[0-3]$/.test(a)) ct = opts[+a];
     if (!opts.includes(ct)) ct = opts.find(o => o.trim().toLowerCase() === a.toLowerCase());
     if (ct == null) ct = opts[0];
   }
+  // Never pass image_hint to student exam view
   return {
     id: q.id || "Q" + i,
-    topic: q.sub_topic || q.subtopic || q.topic || meta.topic || "General",
+    topic: q.topic || meta.topic || "General",
+    subtopic: q.subtopic || q.sub_topic || "",
+    q_type: q.q_type || "",
     diff: q.difficulty || "",
     subject: q.subject || "",
     question: q.question,
-    image_url: q.image_url || "",
+    image_url: String(q.image_url || "").trim(),
     options: shuf(opts),
     correctText: ct,
     explanation: q.explanation || "See standard medical textbooks."
@@ -655,14 +679,14 @@ function run(meta, list) {
 }
 
 async function startSubject() {
-  const topic = $("b-topic").value, diff = $("b-diff").value;
-  run({ title: subject + (topic ? " · " + topic : ""), topic: subject, retry: startSubject }, await fetchQs({ subs: [subject], topic, diff, n: pickedN }));
+  const topic = $("b-topic").value, qtype = $("b-type").value, diff = $("b-diff").value;
+  run({ title: subject + (topic ? " · " + topic : ""), topic: subject, retry: startSubject }, await fetchQs({ subs: [subject], topic, qtype, diff, n: pickedN }));
 }
 
 async function startCustomMixed() {
   const subs = [...document.querySelectorAll("input[name=cs]:checked")].map(x => x.value);
   if (!subs.length) return alert("Select at least one subject.");
-  run({ title: `Mixed FMGE (${pickedN} Qs)`, topic: "MIXED", retry: startCustomMixed }, await fetchQs({ subs, diff: $("b-diff").value, n: pickedN }));
+  run({ title: `Mixed FMGE (${pickedN} Qs)`, topic: "MIXED", retry: startCustomMixed }, await fetchQs({ subs, qtype: $("b-type").value, diff: $("b-diff").value, n: pickedN }));
 }
 
 function seeded() {
@@ -723,7 +747,7 @@ function render() {
   const q = ex.qs[ex.cur], c = ex.cur, done = c in ex.ans, ch = ex.ans[c], elim = ex.elim[c] || new Set();
   $("ex-idx").textContent = c + 1;
   $("ex-bar").style.width = ((c + 1) / ex.qs.length * 100) + "%";
-  $("ex-tags").innerHTML = (q.subject ? `<span class="chip text-white bg-[#002147] border-[#002147]">${esc(q.subject)}</span>` : "") + tchip(q.topic) + dchip(q.diff);
+  $("ex-tags").innerHTML = (q.subject ? `<span class="chip text-white bg-[#002147] border-[#002147]">${esc(q.subject)}</span>` : "") + tchip(q.topic) + tchip(q.q_type) + dchip(q.diff);
   $("ex-q").textContent = q.question;
   $("ex-flag-btn").innerHTML = ex.flag.has(c) ? '<i class="fa-solid fa-bookmark text-amber-600 mr-1"></i>Flagged' : '<i class="fa-regular fa-bookmark mr-1"></i>Flag';
   if (q.image_url) { $("ex-img").src = q.image_url; $("ex-img-box").classList.remove("hidden"); } else $("ex-img-box").classList.add("hidden");
@@ -800,14 +824,36 @@ function toggleFlag() { const c = ex.cur; if (ex.flag.has(c)) { ex.flag.delete(c
 function setConf(t) { ex.conf[ex.cur] = t; render(); }
 const nk = q => `note_${user.uid}_${btoa(unescape(encodeURIComponent(q.question))).slice(0, 40)}`;
 function saveNote() { const q = ex.qs[ex.cur], v = $("ex-note").value.trim(); v ? localStorage.setItem(nk(q), v) : localStorage.removeItem(nk(q)); $("ex-note-ok").classList.remove("hidden"); setTimeout(() => $("ex-note-ok").classList.add("hidden"), 1500); }
-function reportTypo() { alert("Thank you! This question has been flagged for admin review."); }
+
+async function reportTypo() {
+  const q = ex.qs[ex.cur];
+  const reason = prompt("What looks wrong with this question? (e.g. typo, wrong answer key)");
+  if (!reason || !reason.trim()) return;
+  try {
+    const r = await fetch(REST + "/error_reports", {
+      method: "POST",
+      headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        question_id: String(q.id),
+        user_id: user?.uid || "anonymous",
+        reason: reason.trim(),
+        status: "open"
+      })
+    });
+    if (!r.ok) throw Error();
+    alert("Reported! It will appear in the Admin Error Reports tab.");
+  } catch {
+    alert("Could not send report right now. Please try again later.");
+  }
+}
+
 function openPalette() { $("sheet-palette").classList.remove("hidden"); }
 function openLabs() { $("sheet-labs").classList.remove("hidden"); }
 function zoomImg(src) { $("lb-img").src = src; $("lightbox").classList.remove("hidden"); }
 function quitExam() { if (confirm("Quit this session? Progress will be lost.")) { stopTimers(); exitExam(); } }
 function exitExam() { stopTimers(); $("view-exam").classList.add("hidden"); $("view-result").classList.add("hidden"); counters(); }
 
-/* ---------- SUBMIT / RESULTS ---------- */
+/* ---------- SUBMIT / RESULTS (Clamped >= 0 for FMGE +1/0) ---------- */
 function promptSubmit() {
   recT();
   const a = Object.keys(ex.ans).length;
@@ -824,7 +870,7 @@ function finalize() {
     t[1]++; d[1]++;
     if (ok) { c++; t[0]++; d[0]++; if (ex.conf[i] === "guess") l++; } else if (at) w++;
   });
-  const total = ex.qs.length, net = c, acc = (c + w) ? Math.round(c / (c + w) * 100) : 0;
+  const total = ex.qs.length, net = Math.max(0, c), acc = (c + w) ? Math.round(c / (c + w) * 100) : 0;
   $("res-score").textContent = `${net} / ${total}`;
   $("res-acc").textContent = `${acc}% Accuracy (FMGE +1 / 0)`;
   $("res-meta").textContent = `${user.name} • ${user.uid} • ${new Date().toLocaleDateString()}`;
@@ -847,9 +893,9 @@ function openReview() {
   $("review-body").innerHTML = ex.qs.map((q, i) => {
     const ch = ex.ans[i], ok = ch === q.correctText;
     return `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
-      <div class="flex flex-wrap justify-between gap-2"><span class="flex gap-1.5 items-center"><b class="mono text-slate-500">Q${i+1}</b>${tchip(q.topic)}${dchip(q.diff)}</span><span class="chip ${ok?"text-emerald-800 bg-emerald-50 border-emerald-200":i in ex.ans?"text-red-800 bg-red-50 border-red-200":"text-slate-600 bg-slate-100 border-slate-300"}">${ok?"Correct +1":i in ex.ans?"Wrong 0":"Skipped"}</span></div>
-      <p class="font-medium text-slate-900">${esc(q.question)}</p>
+      <div class="flex flex-wrap justify-between gap-2"><span class="flex gap-1.5 items-center"><b class="mono text-slate-500">Q${i+1}</b>${tchip(q.topic)}${tchip(q.q_type)}${dchip(q.diff)}</span><span class="chip ${ok?"text-emerald-800 bg-emerald-50 border-emerald-200":i in ex.ans?"text-red-800 bg-red-50 border-red-200":"text-slate-600 bg-slate-100 border-slate-300"}">${ok?"Correct +1":i in ex.ans?"Wrong 0":"Skipped"}</span></div>
       ${q.image_url ? `<img src="${esc(q.image_url)}" class="max-h-40 rounded-lg border border-slate-300">` : ""}
+      <p class="font-medium text-slate-900">${esc(q.question)}</p>
       ${q.options.map(o => `<div class="p-2 rounded-lg border ${o===q.correctText?"border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold":o===ch?"border-red-400 bg-red-50 text-red-900":"border-slate-200 bg-white text-slate-600"}">${esc(o)}</div>`).join("")}
       <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"><b class="text-emerald-800">Rationale:</b> ${esc(q.explanation)}</div>
     </div>`;
@@ -925,7 +971,7 @@ async function histOf() {
   const loc = LS("cbt_hist_" + user.uid, []);
   try {
     const d = await (await fetch(`${REST}/submissions?student_id=eq.${encodeURIComponent(user.uid)}&select=*&order=created_at.desc&limit=100`, { headers: H })).json();
-    if (Array.isArray(d) && d.length >= loc.length) return d.reverse().map(r => ({ test: r.test_title || "Test", net: r.net_score || 0, acc: Math.round(+r.accuracy || 0), lucky: r.lucky || 0, topics: r.topic_stats || {}, ts: new Date(r.created_at).toLocaleDateString() }));
+    if (Array.isArray(d) && d.length >= loc.length) return d.reverse().map(r => ({ test: r.test_title || "Test", net: Math.max(0, Number(r.net_score) || 0), acc: Math.max(0, Math.round(+r.accuracy || 0)), lucky: r.lucky || 0, topics: r.topic_stats || {}, ts: new Date(r.created_at).toLocaleDateString() }));
   } catch {}
   return loc;
 }
@@ -947,7 +993,7 @@ function streakUI() {
 async function renderStats() {
   const h = await histOf(), n = h.length;
   const acc = n ? Math.round(h.reduce((a, b) => a + (b.acc || 0), 0) / n) : 0;
-  const net = h.reduce((a, b) => a + (b.net || 0), 0);
+  const net = h.reduce((a, b) => a + Math.max(0, Number(b.net) || 0), 0);
   const est300 = Math.round(acc * 3);
   const tp = {}; h.forEach(x => Object.entries(x.topics || {}).forEach(([k, [a, b]]) => { const t = tp[k] ??= [0, 0]; t[0] += a; t[1] += b; }));
   const weak = Object.entries(tp).filter(([, v]) => v[1] >= 2).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 6);
@@ -965,7 +1011,7 @@ async function renderStats() {
       <div class="bg-white rounded-2xl p-5 border border-slate-200 grid grid-cols-3 md:grid-cols-1 gap-2 text-center md:text-left">
         <div class="md:flex md:justify-between"><div class="text-[10px] uppercase font-bold text-slate-400">Tests</div><div class="font-bold mono">${n}</div></div>
         <div class="md:flex md:justify-between"><div class="text-[10px] uppercase font-bold text-slate-400">Total +1</div><div class="font-bold mono text-[#002147]">${net}</div></div>
-        <div class="md:flex md:justify-between"><div class="text-[10px] uppercase font-bold text-slate-400">Streak</div><div class="font-bold mono text-amber-700">${stk().streak}d</div></div>
+        <div class="md:flex md:justify-between"><div class="text-[10px] uppercase font-bold text-amber-700">Streak</div><div class="font-bold mono text-amber-700">${stk().streak}d</div></div>
       </div>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200">
