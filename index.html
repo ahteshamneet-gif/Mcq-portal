@@ -452,6 +452,28 @@ const REST = "https://iafqcssktvejitssqawi.supabase.co/rest/v1";
 const KEY = "sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C";
 const H = { apikey: KEY, Authorization: "Bearer " + KEY };
 
+// BUG 1 FIX: Paginated fetch helper using Range header (1000 rows per page, stable order=id.asc).
+async function restFetchAll(path, pageSize = 1000) {
+  const all = [];
+  let from = 0;
+  const hasOrder = /(?:[?&])order=/.test(path);
+  const sep = path.includes("?") ? "&" : "?";
+  const basePath = hasOrder ? path : `${path}${sep}order=id.asc`;
+  while (true) {
+    const to = from + pageSize - 1;
+    const r = await fetch(`${REST}/${basePath}`, {
+      headers: { ...H, "Range-Unit": "items", "Range": `${from}-${to}` }
+    });
+    if (!r.ok) throw Error("Supabase " + r.status);
+    const page = await r.json();
+    if (!Array.isArray(page) || page.length === 0) break;
+    all.push(...page);
+    if (page.length < pageSize) break;
+    from += pageSize;
+  }
+  return all;
+}
+
 const SUBJECTS = [
   "Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology",
   "Microbiology", "Forensic Medicine", "Community Medicine", "Medicine",
@@ -576,8 +598,8 @@ function openSub(s) {
 
 async function loadSubjects() {
   try {
-    const r = await fetch(`${REST}/questions?select=subject&limit=2000`, { headers: H });
-    const d = await r.json();
+    // BUG 1 FIX: Paginated fetch loads ALL rows so every subject is discovered even past 1000 rows
+    const d = await restFetchAll("questions?select=id,subject");
     if (Array.isArray(d) && d.length) {
       const dbSubs = [...new Set(d.map(x => x.subject).filter(Boolean))];
       SUBS = [...new Set([...SUBJECTS, ...dbSubs])];
@@ -592,8 +614,9 @@ async function switchSubject(s) {
   subject = s;
   $("b-topic").innerHTML = '<option value="">All topics</option>';
   try {
-    const r = await fetch(`${REST}/questions?select=topic,subtopic,sub_topic&subject=eq.${encodeURIComponent(s)}&limit=2000`, { headers: H });
-    const d = await r.json(), c = {};
+    // BUG 1 FIX: Paginated fetch loads ALL topics for the subject even if > 1000 questions
+    const d = await restFetchAll(`questions?select=id,topic,subtopic,sub_topic&subject=eq.${encodeURIComponent(s)}`);
+    const c = {};
     (Array.isArray(d) ? d : []).forEach(x => {
       const t = (x.topic || x.subtopic || x.sub_topic || "General").trim();
       c[t] = (c[t] || 0) + 1;
@@ -615,10 +638,11 @@ async function fetchQs({ subs, topic, qtype, diff, n }) {
   let rows = [];
   if (user?.demo) n = Math.min(n, 10);
   try {
-    let u = `${REST}/questions?select=*&limit=500&subject=in.(${subs.map(s => encodeURIComponent('"' + s + '"')).join(",")})`;
-    if (diff) u += "&difficulty=eq." + encodeURIComponent(diff);
-    if (qtype) u += "&q_type=eq." + encodeURIComponent(qtype);
-    const d = await (await fetch(u, { headers: H })).json();
+    // BUG 1 FIX: Paginated fetch loads ALL matching rows (no 500/1000 cap) across all selected subjects
+    let path = `questions?select=*&subject=in.(${subs.map(s => encodeURIComponent('"' + s + '"')).join(",")})`;
+    if (diff) path += "&difficulty=eq." + encodeURIComponent(diff);
+    if (qtype) path += "&q_type=eq." + encodeURIComponent(qtype);
+    const d = await restFetchAll(path);
     if (Array.isArray(d)) rows = d;
   } catch {}
   if (!rows.length) {
@@ -696,7 +720,13 @@ function seeded() {
 }
 
 async function startDaily() {
-  const all = await fetchQs({ subs: SUBS, n: 500 });
+  // BUG 1 FIX: Fetch the full question pool across all subjects so Daily 10 covers all 1054+ questions
+  let all = [];
+  try {
+    all = await restFetchAll("questions?select=*");
+  } catch {
+    all = await fetchQs({ subs: SUBS, n: 5000 });
+  }
   const key = "daily_" + user?.uid;
   let ids = LS(key, null), pick;
   if (ids && ids.d === new Date().toDateString()) pick = all.filter(q => ids.ids.includes(q.id));
