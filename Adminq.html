@@ -186,6 +186,37 @@
           <button class="btn b1" id="generate" data-act="generateMcqs"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Research &amp; Generate MCQs</button>
         </div>
         <div class="text-xs"><input id="gen-notes" type="text" placeholder="Optional extra instructions (e.g. include lab values, focus on drug of choice)…" class="w-full px-3 py-2"></div>
+
+        <!-- BUG 5: Collapsible Expected JSON Format -->
+        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
+          <summary class="font-bold text-[#002147] cursor-pointer select-none"><i class="fa-solid fa-code mr-1.5 text-[#165494]"></i>Expected JSON format</summary>
+          <div class="mt-3 space-y-2 text-[11px] text-slate-600">
+            <p>Provide a JSON array of objects. <b>id</b> is optional (only used in <i>Update by id</i> mode). <b>options</b> must be an array of exactly 4 strings with no <code>A./B.</code> prefixes.</p>
+            <p><b>Allowed <code>q_type</code> values:</b> <code>"Clinical Case / Vignette"</code>, <code>"One-Liner / Direct Recall"</code>, <code>"EXCEPT / Negative"</code>, <code>"Image-Based Prompt (IBQ)"</code></p>
+            <p><b>Allowed <code>difficulty</code> values:</b> <code>"Easy"</code>, <code>"Medium"</code>, <code>"Hard"</code> &nbsp;|&nbsp; <b><code>correct</code>:</b> integer <code>0</code>–<code>3</code></p>
+            <pre class="bg-white border border-slate-200 rounded-lg p-3 overflow-x-auto mono text-[10.5px] text-slate-800">[
+  {
+    "id": "optional-only-for-update-by-id",
+    "subject": "Pathology",
+    "topic": "General Pathology",
+    "subtopic": "Cell Injury",
+    "q_type": "Clinical Case / Vignette",
+    "difficulty": "Medium",
+    "question": "A 45-year-old man presents with...",
+    "options": [
+      "Coagulative necrosis",
+      "Liquefactive necrosis",
+      "Caseous necrosis",
+      "Fat necrosis"
+    ],
+    "correct": 0,
+    "explanation": "Brief high-yield rationale.",
+    "image_hint": "",
+    "image_url": ""
+  }
+]</pre>
+          </div>
+        </details>
       </div>
 
       <!-- PDF Dropzone + Raw Text / JSON Paste -->
@@ -215,6 +246,7 @@
           <div>
             <h2 class="text-sm font-bold text-slate-900">Import &amp; Review Preview (<span id="q-count">0</span>)</h2>
             <p id="stage-summary" class="text-[11px] text-slate-500 mt-0.5"></p>
+            <p id="stage-block-reason" class="hidden text-[11px] text-red-700 font-semibold mt-0.5"></p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <select id="import-mode" class="px-2.5 py-1.5 font-semibold text-xs">
@@ -514,11 +546,16 @@ const Q_TYPES = [
   "Image-Based Prompt (IBQ)"
 ];
 const DIFFS = ["Easy", "Medium", "Hard"];
-const GENERIC_TOPIC_RE = /^(|general|general\s+\w+|upper\s+limb|lower\s+limb|misc|miscellaneous|other|others|uncategorized|none|n\/?a)$/i;
+
+// BUG 3 FIX: Only count truly empty/generic/untagged topics or topics equal to the subject name.
+const GENERIC_EXACT_SET = new Set(["general", "generic", "misc", "miscellaneous", "other", "untagged"]);
 function isGenericTopic(r) {
-  const t = String(r.topic || "").trim();
-  const st = String(r.subtopic || r.sub_topic || "").trim();
-  return GENERIC_TOPIC_RE.test(t) || GENERIC_TOPIC_RE.test(st);
+  const t = String(r.topic || "").trim().toLowerCase();
+  const s = String(r.subject || "").trim().toLowerCase();
+  if (!t) return true;
+  if (GENERIC_EXACT_SET.has(t)) return true;
+  if (s && t === s) return true;
+  return false;
 }
 
 const DEF = { url:"https://iafqcssktvejitssqawi.supabase.co/rest/v1", anon:"sb_publishable_I6SvDlS24OOid9g9DiA9qQ_jquGYE4C", model:"gemini-3.8-flash", tq:"questions", ts:"submissions" };
@@ -536,6 +573,7 @@ try {
 } catch {}
 
 let staged = [], bankRows = [], auditRows = [], stuRows = [], reportRows = [], pdfFile = null, editingId = null;
+let subjectCounts = {}; // BUG 6: cached per-subject counts
 
 function toast(s) { $("toast").textContent = s; $("toast").style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").style.display = "none", 3600); }
 function log(s, color="#002147") { $("log").style.display = "block"; $("log").style.color = color; $("log").textContent = s; }
@@ -563,6 +601,27 @@ async function sb(path, opt={}) {
   if (!r.ok) throw Error("Supabase " + r.status + ": " + (await r.text()).slice(0, 240));
   return r;
 }
+
+// BUG 1 FIX: Paginated fetch helper using Range header (1000 rows per page, stable order=id.asc).
+async function sbFetchAll(table, queryParams = "select=*", pageSize = 1000) {
+  const all = [];
+  let from = 0;
+  const hasOrder = /(?:^|&)order=/.test(queryParams);
+  const baseQuery = hasOrder ? queryParams : (queryParams ? queryParams + "&order=id.asc" : "order=id.asc");
+  while (true) {
+    const to = from + pageSize - 1;
+    const r = await sb(table + "?" + baseQuery, {
+      headers: { "Range-Unit": "items", "Range": `${from}-${to}` }
+    });
+    const page = await r.json();
+    if (!Array.isArray(page) || page.length === 0) break;
+    all.push(...page);
+    if (page.length < pageSize) break;
+    from += pageSize;
+  }
+  return all;
+}
+
 async function countOf(t) {
   const r = await sb(t + "?select=*&limit=1", { headers: { Prefer: "count=exact" } });
   return +(r.headers.get("content-range") || "").split("/")[1] || 0;
@@ -635,7 +694,7 @@ function setTab(n) {
   if (n === "bank") loadBank();
   if (n === "reports") loadReports();
   if (n === "audits") loadAudits();
-  if (n === "curriculum") renderSubjects();
+  if (n === "curriculum") loadSubjectCounts();
   if (n === "settings") fillSettings();
 }
 
@@ -651,12 +710,31 @@ function fillSubjects() {
   $("bk-type").innerHTML = '<option value="">All types</option><option value="__BLANK__">(Blank / Not set)</option>' + qtypeOpts;
   $("ba-type").innerHTML = '<option value="">— Keep existing type —</option>' + qtypeOpts;
 }
+
+// BUG 6 FIX: Fetch live counts using paginated fetch and show per-subject question count.
+async function loadSubjectCounts() {
+  renderSubjects();
+  try {
+    const rows = await sbFetchAll(cfg().tq, "select=id,subject");
+    const m = {};
+    rows.forEach(r => { const s = r.subject || "Unknown"; m[s] = (m[s] || 0) + 1; });
+    subjectCounts = m;
+    renderSubjects();
+  } catch (e) { console.error(e); }
+}
+
 function renderSubjects() {
-  $("subject-list").innerHTML = subjects.map((s, i) => `
+  $("subject-list").innerHTML = subjects.map((s, i) => {
+    const cnt = subjectCounts[s] ?? 0;
+    return `
     <div class="bg-white border border-slate-200 rounded-xl p-4 flex justify-between items-center shadow-sm">
-      <b class="text-xs text-slate-900">${esc(s)}</b>
+      <div>
+        <b class="text-xs text-slate-900 block">${esc(s)}</b>
+        <span class="text-[11px] font-bold text-[#165494] mono">${cnt} questions</span>
+      </div>
       ${SUBJECTS.includes(s) ? '<span class="chip text-[#002147] bg-slate-100 border-slate-200">Master</span>' : `<button class="btn br sm" data-act="delSubject" data-i="${i}">Delete</button>`}
-    </div>`).join("");
+    </div>`;
+  }).join("");
 }
 function saveSubs() { store.set("sub_list", JSON.stringify(subjects)); fillSubjects(); renderSubjects(); }
 
@@ -732,9 +810,23 @@ function parseJson(s) {
   }
 }
 
+// BUG 2 FIX: Only strip leading list markers like "A. Heart", "a) Kidney", "1. Lung"
+// Never strip decimal numbers like "1.0", "0.7", "1.3 (lipogenesis)", "2.5 mg/kg".
+function cleanOptionLabel(val) {
+  const s = String(val ?? "").trim();
+  // Purely numeric / decimal value -> keep unchanged
+  if (/^-?\d+(?:\.\d+)?$/.test(s)) return s;
+  // Leading letter marker followed by punctuation and space: "A. ", "a) ", "B: "
+  if (/^[A-Da-d][).:]\s+\S/.test(s)) return s.replace(/^[A-Da-d][).:]\s+/, "").trim();
+  // Leading single-digit list marker 1-4 followed by punctuation and MANDATORY space: "1. Lung", "2) Heart"
+  // Because of the required \s+, "1.0", "1.3 (lipogenesis)", and "2.5 mg/kg" are untouched.
+  if (/^[1-4][).:]\s+\S/.test(s)) return s.replace(/^[1-4][).:]\s+/, "").trim();
+  return s;
+}
+
 function normalize(q, sources=[]) {
   let opts = Array.isArray(q.options)
-    ? q.options.slice(0, 4).map(x => String(x ?? "").replace(/^\s*[A-Da-d1-4][).:]\s*/, "").trim())
+    ? q.options.slice(0, 4).map(cleanOptionLabel)
     : [q.option_a || "", q.option_b || "", q.option_c || "", q.option_d || ""].map(x => String(x ?? "").trim());
   while (opts.length < 4) opts.push("");
   const ci = fixCorrect(q.correct ?? q.correct_answer ?? q.answer);
@@ -806,6 +898,19 @@ function renderStage() {
   }).join("");
 
   $("stage-summary").textContent = `${validCount} valid · ${errCount} with errors · ${dupCount} duplicate warning(s)`;
+
+  // BUG 4 FIX: Block Confirm Import when any staged item has validation errors.
+  const saveBtn = $("save");
+  const blockEl = $("stage-block-reason");
+  if (errCount > 0) {
+    saveBtn.disabled = true;
+    blockEl.textContent = `Confirm Import disabled: fix or remove ${errCount} invalid item(s) before importing.`;
+    blockEl.classList.remove("hidden");
+  } else {
+    saveBtn.disabled = staged.length === 0;
+    blockEl.textContent = "";
+    blockEl.classList.add("hidden");
+  }
 }
 
 $("q-list").addEventListener("input", e => {
@@ -818,6 +923,7 @@ $("q-list").addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.f === "correct") { staged[+t.dataset.i].correct = +t.dataset.j; renderStage(); }
   else if (["subject","q_type","difficulty","image_url"].includes(t.dataset.f)) renderStage();
+  else if (["topic","subtopic","question","explanation","opt"].includes(t.dataset.f)) renderStage();
 });
 
 function previewPastedJson() {
@@ -911,6 +1017,11 @@ function toDbPayload(q) {
 
 async function save() {
   if (!staged.length) return;
+  const anyErr = staged.some(q => validateQuestion(q, false).length > 0);
+  if (anyErr) {
+    renderStage();
+    return toast("Fix or remove invalid items before importing.");
+  }
   const mode = $("import-mode").value;
   let inserted = 0, updated = 0, skipped = 0, failed = 0;
   const seen = new Set();
@@ -952,12 +1063,12 @@ async function save() {
 /* ========== QUESTION BANK, FULL EDIT & BULK ASSIGN ========== */
 async function loadBank() {
   const sub = $("bk-subject").value;
-  let path = cfg().tq + "?select=*&limit=1000";
-  if (sub) path += "&subject=eq." + encodeURIComponent(sub);
-  $("bk-info").textContent = "Loading…";
+  let qp = "select=*&order=id.asc";
+  if (sub) qp += "&subject=eq." + encodeURIComponent(sub);
+  $("bk-info").textContent = "Loading all rows…";
   try {
-    let r; try { r = await sb(path + "&order=id.desc"); } catch { r = await sb(path); }
-    const d = await r.json(); bankRows = Array.isArray(d) ? d : [];
+    // BUG 1 FIX: Paginated fetch loads ALL rows (no 1000-row cap)
+    bankRows = await sbFetchAll(cfg().tq, qp);
   } catch (x) { bankRows = []; $("bk-info").textContent = x.message; return; }
   renderBank();
 }
@@ -1167,8 +1278,11 @@ async function refreshDash() {
     try { $("st-s").textContent = await countOf(cfg().ts); } catch { $("st-s").textContent = "0"; }
     $("st-c").textContent = "Online"; $("st-c").style.color = "#047857";
     $("st-c-side").textContent = "Connected"; $("st-c-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-600";
-    const rows = await (await sb(cfg().tq + "?select=subject&limit=5000")).json(), m = {};
+    // BUG 1 & BUG 6 FIX: Fetch ALL rows across all pages to compute accurate per-subject counts
+    const rows = await sbFetchAll(cfg().tq, "select=id,subject"), m = {};
     rows.forEach(r => m[r.subject || "Unknown"] = (m[r.subject || "Unknown"] || 0) + 1);
+    subjectCounts = m;
+    renderSubjects();
     $("st-sub").innerHTML = Object.entries(m).sort().map(([s, n]) => `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-xs text-slate-500 font-medium">${esc(s)}</div><div class="text-xl font-bold text-[#002147] mono mt-1">${n}</div></div>`).join("") || '<p class="text-xs text-slate-400">No questions yet.</p>';
     try {
       const a = await (await sb(cfg().ts + "?select=accuracy&limit=200")).json();
